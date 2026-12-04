@@ -43,7 +43,7 @@ def _visual_markup(scene: dict[str, Any]) -> str:
         return (
             '<div class="area-model"><div class="area-grid">' + grid
             + '</div><div class="area-equation">10,000 × 10,000 = 100,000,000</div>'
-            '<div class="visual-caption">一万个一万，合起来就是一亿</div></div>'
+            '<div class="visual-caption">示意图：每格代表100万个，100格合计1亿</div></div>'
         )
     if component == "NumberLine":
         return (
@@ -83,6 +83,7 @@ class HyperFramesCompositionBuilder:
         voice_audio: Path,
         style_tokens: dict[str, Any] | None = None,
         font_file: Path | None = None,
+        resolution: dict[str, int] | None = None,
     ) -> Path:
         project_dir = Path(project_dir).resolve()
         scenes = storyboard.get("scenes", [])
@@ -119,6 +120,12 @@ class HyperFramesCompositionBuilder:
             font_family = "EduMotionCJK"
 
         duration = float(timeline["total_duration_seconds"])
+        resolution = resolution or {}
+        width = int(resolution.get("width", 1920))
+        height = int(resolution.get("height", 1080))
+        fps = int(timeline.get("fps", resolution.get("fps", 30)))
+        if width < 320 or height < 240 or fps < 1 or fps > 120:
+            raise CompositionError("invalid output resolution or frame rate")
         scene_markup = []
         animation_lines = []
         for index, (scene, timed) in enumerate(zip(scenes, timed_scenes, strict=True), start=1):
@@ -203,7 +210,7 @@ h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spa
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{_fmt(duration)}" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="main" data-start="0" data-duration="{_fmt(duration)}" data-width="{width}" data-height="{height}" data-fps="{fps}">
 {''.join(scene_markup)}
 <audio id="voiceover" class="clip" data-start="0" data-duration="{_fmt(duration)}" data-track-index="1" src="assets/voiceover.mp3"></audio>
 {''.join(caption_markup)}

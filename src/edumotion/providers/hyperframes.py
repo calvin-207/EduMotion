@@ -1,0 +1,114 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+from typing import Any
+
+
+class HyperFramesError(RuntimeError):
+    """HyperFrames CLI failed or returned an invalid result."""
+
+
+class HyperFramesRunner:
+    """Pinned, non-interactive HyperFrames CLI adapter."""
+
+    def __init__(
+        self,
+        version: str | None = None,
+        executable: str | None = None,
+        timeout_seconds: int = 3600,
+    ) -> None:
+        self.version = version or os.getenv("HYPERFRAMES_CLI_VERSION", "0.10.13")
+        self.executable = executable or os.getenv("HYPERFRAMES_EXECUTABLE", "npx")
+        self.timeout_seconds = timeout_seconds
+        if not self.version or any(char.isspace() for char in self.version):
+            raise HyperFramesError("HYPERFRAMES_CLI_VERSION must be an exact version string")
+
+    def _argv(self, *arguments: str) -> list[str]:
+        executable_name = Path(self.executable).name.lower()
+        if executable_name in {"npx", "npx.cmd"}:
+            return [self.executable, "--yes", f"hyperframes@{self.version}", *arguments]
+        return [self.executable, *arguments]
+
+    def run(self, project_dir: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
+        project_dir = Path(project_dir).resolve()
+        if not project_dir.is_dir():
+            raise HyperFramesError(f"HyperFrames project directory does not exist: {project_dir}")
+        command = self._argv(*arguments)
+        environment = os.environ.copy()
+        environment.setdefault("HYPERFRAMES_AGENT", "1")
+        environment.setdefault("HYPERFRAMES_NO_TELEMETRY", "1")
+        try:
+            result = subprocess.run(
+                command,
+                cwd=project_dir,
+                env=environment,
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_seconds,
+                check=False,
+            )
+        except FileNotFoundError as exc:
+            raise HyperFramesError(f"cannot find executable: {command[0]}") from exc
+        except subprocess.TimeoutExpired as exc:
+            raise HyperFramesError(f"HyperFrames command timed out after {self.timeout_seconds}s") from exc
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout or "no diagnostic output").strip()
+            raise HyperFramesError(
+                f"HyperFrames command failed ({result.returncode}): "
+                f"{' '.join(command)}\\n{detail[-4000:]}"
+            )
+        return result
+
+    def lint_and_check(self, project_dir: Path) -> dict[str, Any]:
+        lint = self.run(project_dir, "lint", "--json")
+        check = self.run(project_dir, "check", "--json")
+        try:
+            check_result = json.loads(check.stdout)
+        except json.JSONDecodeError as exc:
+            raise HyperFramesError("HyperFrames check did not return valid JSON") from exc
+        if check_result.get("ok") is False:
+            raise HyperFramesError(f"HyperFrames check rejected the composition: {check_result}")
+        return {
+            "version": self.version,
+            "lint_stdout": lint.stdout[-2000:],
+            "check": check_result,
+        }
+
+    def render(
+        self,
+        project_dir: Path,
+        output_path: Path,
+        fps: int = 30,
+        quality: str = "delivery",
+    ) -> dict[str, Any]:
+        project_dir = Path(project_dir).resolve()
+        output_path = Path(output_path)
+        if not output_path.is_absolute():
+            output_path = project_dir / output_path
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        result = self.run(
+            project_dir,
+            "render",
+            "--output",
+            str(output_path),
+            "--fps",
+            str(fps),
+            "--quality",
+            quality,
+            "--json",
+        )
+        if not output_path.is_file() or output_path.stat().st_size == 0:
+            raise HyperFramesError("HyperFrames reported success but the MP4 output is missing or empty")
+        try:
+            metadata = json.loads(result.stdout) if result.stdout.strip() else {}
+        except json.JSONDecodeError:
+            metadata = {"stdout": result.stdout[-2000:]}
+        return {
+            "output_path": str(output_path),
+            "bytes": output_path.stat().st_size,
+            "version": self.version,
+            "result": metadata,
+        }

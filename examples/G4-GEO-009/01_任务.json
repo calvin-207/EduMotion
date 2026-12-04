@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-GEO-009",
+  "title": "三角形内角和为什么是180°？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "图形与几何",
+  "duration_seconds": 75,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "通过拼接或剪拼理解内角和。"
+  ],
+  "prerequisites": "认识平角和三角形",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

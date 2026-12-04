@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-GEO-005",
+  "title": "什么是平行，什么是垂直？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "图形与几何",
+  "duration_seconds": 62,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "识别平行线和垂线，理解垂直关系。"
+  ],
+  "prerequisites": "认识直线、直角",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,90 @@
+{
+  "project_id": "G4-THINK-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "先数头和腿",
+      "learning_objective": "通过假设和调整建立数量关系。",
+      "narration": {
+        "spoken_text": "有鸡和兔共五只，腿一共有十四条。鸡有两条腿，兔有四条腿。怎样知道各有几只？",
+        "display_text": "5个头，14条腿"
+      },
+      "visual": {
+        "component": "QuizPrompt",
+        "props": {
+          "question": "怎样求鸡兔各有几只？",
+          "options": [
+            "先猜全是鸡",
+            "先猜全是兔",
+            "列举并检查"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "先假设全是鸡",
+      "learning_objective": "通过假设和调整建立数量关系。",
+      "narration": {
+        "spoken_text": "如果五只都是鸡，应有五乘二等于十条腿。实际有十四条，多出四条。",
+        "display_text": "14 − 10 = 4"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "5 × 2 = 10",
+            "14 − 10 = 4"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "把鸡换成兔",
+      "learning_objective": "通过假设和调整建立数量关系。",
+      "narration": {
+        "spoken_text": "每把一只鸡换成一只兔，就多两条腿。多出的四条腿，说明有两只兔，所以剩下三只鸡。",
+        "display_text": "把鸡换成兔"
+      },
+      "visual": {
+        "component": "BalanceModel",
+        "props": {
+          "heads": 5,
+          "legs": 14
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "把结果代回去检查",
+      "learning_objective": "通过假设和调整建立数量关系。",
+      "narration": {
+        "spoken_text": "三只鸡有六条腿，两只兔有八条腿，总腿数十四，总头数五。两个条件都符合。",
+        "display_text": "3×2 + 2×4 = 14"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "3 + 2 = 5",
+            "3×2 + 2×4 = 14"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

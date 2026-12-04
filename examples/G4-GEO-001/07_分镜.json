@@ -1,0 +1,82 @@
+{
+  "project_id": "G4-GEO-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "两头都停下来",
+      "learning_objective": "区分端点数量与延伸方向。",
+      "narration": {
+        "spoken_text": "从家到学校，可以用一条线段表示两个位置之间的直线路径。线段有两个端点，能量出长度。",
+        "display_text": "两头都停下来"
+      },
+      "visual": {
+        "component": "GeometryLine",
+        "props": {
+          "kind": "segment"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "一头开始，一头不停",
+      "learning_objective": "区分端点数量与延伸方向。",
+      "narration": {
+        "spoken_text": "手电筒的光可以帮助想象射线：它有一个起点，朝一个方向无限延伸。箭头表示还可以继续，不是一个端点。",
+        "display_text": "一头开始，一头不停"
+      },
+      "visual": {
+        "component": "GeometryLine",
+        "props": {
+          "kind": "ray"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 20,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "两头都不停",
+      "learning_objective": "区分端点数量与延伸方向。",
+      "narration": {
+        "spoken_text": "直线向两个方向无限延伸，没有端点，也不能量出整条直线的长度。纸上只画出了其中一小段。",
+        "display_text": "两头都不停"
+      },
+      "visual": {
+        "component": "GeometryLine",
+        "props": {
+          "kind": "line"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "数端点来判断",
+      "learning_objective": "区分端点数量与延伸方向。",
+      "narration": {
+        "spoken_text": "看见图形先找端点，再看延伸方向：两个端点是线段，一个端点是射线，没有端点的这种直线是直线。",
+        "display_text": "直线：0个端点"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "线段：2个端点",
+            "射线：1个端点",
+            "直线：0个端点"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

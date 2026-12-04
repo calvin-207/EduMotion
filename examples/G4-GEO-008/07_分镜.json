@@ -1,0 +1,96 @@
+{
+  "project_id": "G4-GEO-008",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "三、四、五可以围起来",
+      "learning_objective": "理解任意两边之和大于第三边。",
+      "narration": {
+        "spoken_text": "拿三根长度分别是三、四、五的小棒。较短的两根相加是七，比最长的五大，可以围成三角形。",
+        "display_text": "三边：3、4、5"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            3,
+            4,
+            5
+          ],
+          "angles": false
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "刚好相等也不行",
+      "learning_objective": "理解任意两边之和大于第三边。",
+      "narration": {
+        "spoken_text": "两根长度二和三的小棒连起来正好是五，三根小棒会排成一条线，不能围出有面积的三角形。",
+        "display_text": "三边：2、3、5"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            2,
+            3,
+            5
+          ],
+          "angles": false
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "太短更不行",
+      "learning_objective": "理解任意两边之和大于第三边。",
+      "narration": {
+        "spoken_text": "长度一和二加起来只有三，比最长的四还短，两个末端碰不到。",
+        "display_text": "三边：1、2、4"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            1,
+            2,
+            4
+          ],
+          "angles": false
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "用最长边检查",
+      "learning_objective": "理解任意两边之和大于第三边。",
+      "narration": {
+        "spoken_text": "三条边都是正数时，只要比较较短两边之和与最长边，严格大于才可以围成三角形。",
+        "display_text": "等于或小于都不行"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "较短两边之和 > 最长边",
+            "等于或小于都不行"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "project_id": "G4-GEO-008",
+  "questions": [
+    {
+      "question": "2、3、4能围成三角形吗？",
+      "options": [
+        "能",
+        "不能"
+      ],
+      "correct_index": 0,
+      "explanation": "2+3=5>4。",
+      "id": "Q1"
+    },
+    {
+      "question": "2、3、5能围成吗？",
+      "options": [
+        "能",
+        "不能"
+      ],
+      "correct_index": 1,
+      "explanation": "2+3=5，不满足严格大于。",
+      "id": "Q2"
+    },
+    {
+      "question": "1、2、4能围成吗？",
+      "options": [
+        "能",
+        "不能"
+      ],
+      "correct_index": 1,
+      "explanation": "1+2<4。",
+      "id": "Q3"
+    }
+  ]
+}

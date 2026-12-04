@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-GEO-009",
+  "questions": [
+    {
+      "question": "三角形内角和是？",
+      "options": [
+        "90°",
+        "180°",
+        "360°"
+      ],
+      "correct_index": 1,
+      "explanation": "三个角拼成平角。",
+      "id": "Q1"
+    },
+    {
+      "question": "已知两个角为50°、60°，第三个角？",
+      "options": [
+        "60°",
+        "70°",
+        "80°"
+      ],
+      "correct_index": 1,
+      "explanation": "180−50−60=70。",
+      "id": "Q2"
+    },
+    {
+      "question": "放大同一个三角形，内角和怎样？",
+      "options": [
+        "变大",
+        "变小",
+        "不变"
+      ],
+      "correct_index": 2,
+      "explanation": "每个角的角度不随放大改变。",
+      "id": "Q3"
+    }
+  ]
+}

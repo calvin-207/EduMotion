@@ -1,0 +1,37 @@
+{
+  "project_id": "G4-GEO-005",
+  "questions": [
+    {
+      "question": "同一平面内两条永不相交的直线？",
+      "options": [
+        "平行",
+        "垂直",
+        "相交"
+      ],
+      "correct_index": 0,
+      "explanation": "平行线的定义。",
+      "id": "Q1"
+    },
+    {
+      "question": "两直线相交成60°，是否垂直？",
+      "options": [
+        "是",
+        "否"
+      ],
+      "correct_index": 1,
+      "explanation": "垂直必须形成90°。",
+      "id": "Q2"
+    },
+    {
+      "question": "互相垂直的两条直线形成几个直角？",
+      "options": [
+        "1个",
+        "2个",
+        "4个"
+      ],
+      "correct_index": 2,
+      "explanation": "四个角均为90°。",
+      "id": "Q3"
+    }
+  ]
+}

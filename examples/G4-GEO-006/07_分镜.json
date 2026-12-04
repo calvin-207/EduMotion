@@ -1,0 +1,84 @@
+{
+  "project_id": "G4-GEO-006",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "两组对边都平行",
+      "learning_objective": "认识平行四边形与梯形的特征。",
+      "narration": {
+        "spoken_text": "这个四边形的上、下边平行，左、右边也平行。两组对边分别平行的四边形叫平行四边形。",
+        "display_text": "两组对边都平行"
+      },
+      "visual": {
+        "component": "ParallelLines",
+        "props": {
+          "kind": "parallelogram"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "只剩一组对边平行",
+      "learning_objective": "认识平行四边形与梯形的特征。",
+      "narration": {
+        "spoken_text": "这个四边形只有上、下两边平行，另外两边不平行。按小学常用定义，它是梯形。",
+        "display_text": "只剩一组对边平行"
+      },
+      "visual": {
+        "component": "ParallelLines",
+        "props": {
+          "kind": "trapezoid"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "不要只看斜不斜",
+      "learning_objective": "认识平行四边形与梯形的特征。",
+      "narration": {
+        "spoken_text": "长方形的两组对边分别平行，所以长方形是特殊的平行四边形。斜不斜不是判断依据。",
+        "display_text": "梯形：只有一组对边平行"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "平行四边形：两组对边平行",
+            "梯形：只有一组对边平行"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "检验方法",
+      "learning_objective": "认识平行四边形与梯形的特征。",
+      "narration": {
+        "spoken_text": "延长对边，检查它们是否平行。只有一组与两组是这两类图形的关键区别。",
+        "display_text": "再按定义分类"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "先数平行的对边组数",
+            "再按定义分类"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

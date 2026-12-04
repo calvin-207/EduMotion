@@ -1,0 +1,37 @@
+{
+  "project_id": "G4-DATA-002",
+  "questions": [
+    {
+      "question": "2、4、6的平均数？",
+      "options": [
+        "3",
+        "4",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "总和12÷3=4。",
+      "id": "Q1"
+    },
+    {
+      "question": "1、3、5、7的平均数？",
+      "options": [
+        "4",
+        "5",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "16÷4=4。",
+      "id": "Q2"
+    },
+    {
+      "question": "平均数必须是某个实际数据吗？",
+      "options": [
+        "必须",
+        "不一定"
+      ],
+      "correct_index": 1,
+      "explanation": "平均数描述整体水平。",
+      "id": "Q3"
+    }
+  ]
+}

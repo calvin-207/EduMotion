@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-GEO-002",
+  "questions": [
+    {
+      "question": "角有几个顶点？",
+      "options": [
+        "1个",
+        "2个",
+        "3个"
+      ],
+      "correct_index": 0,
+      "explanation": "两条射线有一个公共端点。",
+      "id": "Q1"
+    },
+    {
+      "question": "把角的两条边画得更长，角度怎样？",
+      "options": [
+        "变大",
+        "变小",
+        "不变"
+      ],
+      "correct_index": 2,
+      "explanation": "只要方向不变，张开程度不变。",
+      "id": "Q2"
+    },
+    {
+      "question": "45°和90°哪个更大？",
+      "options": [
+        "45°",
+        "90°",
+        "一样大"
+      ],
+      "correct_index": 1,
+      "explanation": "90大于45。",
+      "id": "Q3"
+    }
+  ]
+}

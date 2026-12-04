@@ -1,0 +1,94 @@
+{
+  "project_id": "G4-GEO-009",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "先测一个三角形",
+      "learning_objective": "通过拼接或剪拼理解内角和。",
+      "narration": {
+        "spoken_text": "三、四、五组成的三角形有一个直角。另两个角合起来也是九十度。三个内角合起来是一百八十度。",
+        "display_text": "三边：3、4、5"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            3,
+            4,
+            5
+          ],
+          "angles": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "把三个角移到一起",
+      "learning_objective": "通过拼接或剪拼理解内角和。",
+      "narration": {
+        "spoken_text": "想象把三角形三个角剪下来，保持每个角的大小不变，再把它们的顶点靠在一起，边与边依次贴合。",
+        "display_text": "三个角拼成一个平角"
+      },
+      "visual": {
+        "component": "TriangleAngleSum",
+        "props": {
+          "angles": [
+            50,
+            60,
+            70
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "换个钝角三角形",
+      "learning_objective": "通过拼接或剪拼理解内角和。",
+      "narration": {
+        "spoken_text": "即使三角形中有一个钝角，三个内角依次拼合仍是平角。一百二十加三十再加三十，仍为一百八十。",
+        "display_text": "120° + 30° + 30° = 180°"
+      },
+      "visual": {
+        "component": "TriangleAngleSum",
+        "props": {
+          "angles": [
+            120,
+            30,
+            30
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "知道两个角求第三个",
+      "learning_objective": "通过拼接或剪拼理解内角和。",
+      "narration": {
+        "spoken_text": "一个三角形的两个内角是五十和六十，第三个角就是一百八十减五十再减六十，得到七十度。",
+        "display_text": "= 70°"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "180° − 50° − 60°",
+            "= 70°"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

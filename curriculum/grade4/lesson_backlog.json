@@ -393,8 +393,11 @@
           ],
           "visual_component_candidate": "GeometryLine",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-002",
@@ -405,8 +408,11 @@
           ],
           "visual_component_candidate": "Angle",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-003",
@@ -417,8 +423,11 @@
           ],
           "visual_component_candidate": "Angle",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-003",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-004",
@@ -429,8 +438,11 @@
           ],
           "visual_component_candidate": "Angle",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-004",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-005",
@@ -441,8 +453,11 @@
           ],
           "visual_component_candidate": "ParallelLines",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-005",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-006",
@@ -453,8 +468,11 @@
           ],
           "visual_component_candidate": "ParallelLines",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-006",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-007",
@@ -465,8 +483,11 @@
           ],
           "visual_component_candidate": "Triangle",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-007",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-008",
@@ -477,8 +498,11 @@
           ],
           "visual_component_candidate": "Triangle",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-008",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-GEO-009",
@@ -489,8 +513,11 @@
           ],
           "visual_component_candidate": "Triangle",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-009",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },
@@ -507,8 +534,11 @@
           ],
           "visual_component_candidate": "BarChart",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DATA-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DATA-002",
@@ -519,8 +549,11 @@
           ],
           "visual_component_candidate": "MeanModel",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DATA-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DATA-003",
@@ -531,8 +564,11 @@
           ],
           "visual_component_candidate": "BarChart",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DATA-003",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },
@@ -549,8 +585,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DEC-002",
@@ -561,8 +600,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DEC-003",
@@ -573,8 +615,11 @@
           ],
           "visual_component_candidate": "NumberLine",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-003",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DEC-004",
@@ -585,8 +630,11 @@
           ],
           "visual_component_candidate": "ArithmeticExpression",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-004",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },
@@ -603,8 +651,11 @@
           ],
           "visual_component_candidate": "FlowDiagram",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-THINK-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-THINK-002",
@@ -615,8 +666,11 @@
           ],
           "visual_component_candidate": "BalanceModel",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-THINK-002",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     }

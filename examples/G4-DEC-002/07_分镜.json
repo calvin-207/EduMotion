@@ -1,0 +1,82 @@
+{
+  "project_id": "G4-DEC-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "先看0.3",
+      "learning_objective": "认识小数部分的数位和计数单位。",
+      "narration": {
+        "spoken_text": "三列各有十格，一共三十格，表示三个十分之一，写成零点三。小数点右边第一位叫十分位。",
+        "display_text": "30/100 = 0.3"
+      },
+      "visual": {
+        "component": "DecimalGrid",
+        "props": {
+          "hundredths": 30
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "再看0.03",
+      "learning_objective": "认识小数部分的数位和计数单位。",
+      "narration": {
+        "spoken_text": "只有三个小格，表示三个百分之一，写成零点零三。小数点右边第二位叫百分位。",
+        "display_text": "3/100 = 0.03"
+      },
+      "visual": {
+        "component": "DecimalGrid",
+        "props": {
+          "hundredths": 3
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "同一个数字，不同的位置",
+      "learning_objective": "认识小数部分的数位和计数单位。",
+      "narration": {
+        "spoken_text": "零点三五中，三在十分位，表示三个十分之一；五在百分位，表示五个百分之一。",
+        "display_text": "0.35 = 0.3 + 0.05"
+      },
+      "visual": {
+        "component": "DecimalPlace",
+        "props": {
+          "number": "0.35",
+          "focus": "百分位"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "每相邻两位之间是十进关系",
+      "learning_objective": "认识小数部分的数位和计数单位。",
+      "narration": {
+        "spoken_text": "一个十分之一等于十个百分之一。写数时，小数点把整数部分和小数部分分开。",
+        "display_text": "0.35 = 0.30 + 0.05"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "0.1 = 10 × 0.01",
+            "0.35 = 0.30 + 0.05"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

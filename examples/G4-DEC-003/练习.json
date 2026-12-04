@@ -1,0 +1,36 @@
+{
+  "project_id": "G4-DEC-003",
+  "questions": [
+    {
+      "question": "0.8与0.75哪个更大？",
+      "options": [
+        "0.8",
+        "0.75"
+      ],
+      "correct_index": 0,
+      "explanation": "0.8=0.80，80>75。",
+      "id": "Q1"
+    },
+    {
+      "question": "0.5与0.50的关系？",
+      "options": [
+        "0.5大",
+        "0.50大",
+        "相等"
+      ],
+      "correct_index": 2,
+      "explanation": "小数末尾添0不改变大小。",
+      "id": "Q2"
+    },
+    {
+      "question": "1.2与1.19哪个大？",
+      "options": [
+        "1.2",
+        "1.19"
+      ],
+      "correct_index": 0,
+      "explanation": "十分位2>1。",
+      "id": "Q3"
+    }
+  ]
+}

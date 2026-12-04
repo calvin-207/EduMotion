@@ -1,0 +1,82 @@
+{
+  "project_id": "G4-GEO-003",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "第一步：对中心",
+      "learning_objective": "掌握中心点、零刻度线与读数方法。",
+      "narration": {
+        "spoken_text": "把量角器的中心点与角的顶点重合。圆弧上的数字只是刻度，不能直接拿来猜角。",
+        "display_text": "中心对准顶点"
+      },
+      "visual": {
+        "component": "Protractor",
+        "props": {
+          "degrees": 60,
+          "stage": 1
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "第二步：对零线",
+      "learning_objective": "掌握中心点、零刻度线与读数方法。",
+      "narration": {
+        "spoken_text": "把角的一条边与量角器的零度刻度线重合。从这条边对应的零开始读，而不是随便选一圈数字。",
+        "display_text": "零刻度线对准一条边"
+      },
+      "visual": {
+        "component": "Protractor",
+        "props": {
+          "degrees": 60,
+          "stage": 2
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "第三步：读另一条边",
+      "learning_objective": "掌握中心点、零刻度线与读数方法。",
+      "narration": {
+        "spoken_text": "沿着刚才选定的零度方向，找到另一条边指向的位置。它指到六十度。另一个刻度一百二十不是这次要读的值。",
+        "display_text": "60°，不是120°"
+      },
+      "visual": {
+        "component": "Protractor",
+        "props": {
+          "degrees": 60,
+          "stage": 3
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 21,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "先判断，再检查",
+      "learning_objective": "掌握中心点、零刻度线与读数方法。",
+      "narration": {
+        "spoken_text": "如果角张开超过直角，就要读大于九十的刻度。这个角是一百二十度，选择从零开始的那圈。",
+        "display_text": "120°"
+      },
+      "visual": {
+        "component": "Protractor",
+        "props": {
+          "degrees": 120,
+          "stage": 3
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

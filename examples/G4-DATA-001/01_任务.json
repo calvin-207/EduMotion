@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DATA-001",
+  "title": "条形统计图如何把数据讲清楚？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "统计与数据",
+  "duration_seconds": 69,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解横轴、纵轴、单位和刻度。"
+  ],
+  "prerequisites": "认识整数刻度与大小比较",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

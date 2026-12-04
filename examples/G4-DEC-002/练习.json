@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DEC-002",
+  "questions": [
+    {
+      "question": "小数点右边第一位叫？",
+      "options": [
+        "十位",
+        "十分位",
+        "百分位"
+      ],
+      "correct_index": 1,
+      "explanation": "第一位的计数单位是十分之一。",
+      "id": "Q1"
+    },
+    {
+      "question": "0.35中的5表示？",
+      "options": [
+        "5个一",
+        "5个十分之一",
+        "5个百分之一"
+      ],
+      "correct_index": 2,
+      "explanation": "5位于百分位。",
+      "id": "Q2"
+    },
+    {
+      "question": "一个0.1等于几个0.01？",
+      "options": [
+        "1",
+        "10",
+        "100"
+      ],
+      "correct_index": 1,
+      "explanation": "0.1÷0.01=10。",
+      "id": "Q3"
+    }
+  ]
+}

@@ -70,6 +70,13 @@ class Pipeline:
             approval_artifact = spec.get("approval_artifact")
             if approval_artifact:
                 self._safe_relative_path(approval_artifact)
+            required_status = spec.get("required_status")
+            if required_status:
+                if not isinstance(required_status, dict):
+                    raise PipelineError(f"{name}: required_status must be a mapping")
+                self._safe_relative_path(required_status.get("artifact", ""))
+                if not required_status.get("field") or "equals" not in required_status:
+                    raise PipelineError(f"{name}: required_status needs field and equals")
         visiting: set[str] = set()
         visited: set[str] = set()
 
@@ -269,6 +276,22 @@ class Pipeline:
             if errors:
                 raise PipelineError(f"contract validation failed for {validator['artifact']}: " + "; ".join(errors))
 
+    def _validate_stage_conditions(self, project: Path, stage: str) -> None:
+        condition = self.stages[stage].get("required_status")
+        if not condition:
+            return
+        path = self._project_artifact(project, condition["artifact"])
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise PipelineError(f"cannot read stage condition artifact {condition['artifact']}: {exc}") from exc
+        actual = payload.get(condition["field"])
+        if actual != condition["equals"]:
+            raise PipelineError(
+                f"{stage} blocked: {condition['artifact']}.{condition['field']} "
+                f"is {actual!r}, expected {condition['equals']!r}"
+            )
+
     def complete(self, project: Path, stage: str) -> dict[str, Any]:
         if stage not in self.stages:
             raise PipelineError(f"unknown stage: {stage}")
@@ -284,6 +307,7 @@ class Pipeline:
             if missing:
                 raise PipelineError(f"missing required artifacts: {', '.join(missing)}")
             self._validate_contracts(project, stage)
+            self._validate_stage_conditions(project, stage)
             entry.update({
                 "status": "completed",
                 "output_hash": self.output_hash(project, stage),

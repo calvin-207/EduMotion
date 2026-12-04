@@ -179,7 +179,7 @@ def build_storyboard_preview(
     style = """
 :root{color-scheme:light;--bg:__BG__;--primary:__PRIMARY__;--accent:__ACCENT__;--ink:__INK__}
 *{box-sizing:border-box}
-body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font-family:"__FONT__","Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font-family:"__FONT__","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
 main{max-width:1180px;margin:0 auto}
 h1{font-size:30px;margin:0 0 8px}
 .lead{color:#66718a;margin:0 0 24px}
@@ -419,7 +419,7 @@ class HyperFramesCompositionBuilder:
 {font_css}
 :root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};}}
 *{{box-sizing:border-box}}
-html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}","Microsoft YaHei","PingFang SC",sans-serif}}
+html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 80% 15%,#ffffff 0%,var(--bg) 58%,#e9efff 100%)}}
 .scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
 .scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}

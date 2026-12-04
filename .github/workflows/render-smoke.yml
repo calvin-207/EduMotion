@@ -1,0 +1,36 @@
+name: Real render smoke
+on:
+  push:
+    paths:
+      - '.github/workflows/render-smoke.yml'
+      - 'scripts/real_render_smoke.py'
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -e ".[dev]"
+      - name: Install media runtime and CJK fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Run real HyperFrames smoke
+        run: python scripts/real_render_smoke.py
+      - name: Upload real rendering evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-render-smoke
+          path: |
+            build/render-smoke/*.mp4
+            build/render-smoke/*.png
+            build/render-smoke/*.json
+          if-no-files-found: warn

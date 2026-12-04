@@ -144,8 +144,11 @@
           ],
           "visual_component_candidate": "AreaModel",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MEAS-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-MEAS-002",
@@ -156,8 +159,11 @@
           ],
           "visual_component_candidate": "AreaModel",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MEAS-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-MEAS-003",
@@ -168,8 +174,11 @@
           ],
           "visual_component_candidate": "UnitConversion",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MEAS-003",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },
@@ -186,8 +195,11 @@
           ],
           "visual_component_candidate": "ArithmeticLongMultiplication",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-MUL-002",
@@ -198,8 +210,11 @@
           ],
           "visual_component_candidate": "ShoppingTotal",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-MUL-003",
@@ -210,8 +225,11 @@
           ],
           "visual_component_candidate": "ArithmeticLongMultiplication",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-003",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-MUL-004",
@@ -222,8 +240,11 @@
           ],
           "visual_component_candidate": "AreaModel",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-004",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },
@@ -240,8 +261,11 @@
           ],
           "visual_component_candidate": "ArithmeticLongDivision",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DIV-002",
@@ -252,8 +276,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DIV-003",
@@ -264,8 +291,11 @@
           ],
           "visual_component_candidate": "ArithmeticLongDivision",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-003",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-DIV-004",
@@ -276,8 +306,11 @@
           ],
           "visual_component_candidate": "ArithmeticLongDivision",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-004",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },
@@ -294,8 +327,11 @@
           ],
           "visual_component_candidate": "ArithmeticExpression",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-001",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-OP-002",
@@ -306,8 +342,11 @@
           ],
           "visual_component_candidate": "ArithmeticExpression",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-002",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-OP-003",
@@ -318,8 +357,11 @@
           ],
           "visual_component_candidate": "ArithmeticExpression",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-003",
+          "scene_count": 4,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-OP-004",
@@ -330,8 +372,11 @@
           ],
           "visual_component_candidate": "AreaModel",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-004",
+          "scene_count": 4,
+          "exercise_count": 3
         }
       ]
     },

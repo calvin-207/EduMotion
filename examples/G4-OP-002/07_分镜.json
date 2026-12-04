@@ -1,0 +1,91 @@
+{
+  "project_id": "G4-OP-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "交换两堆积木",
+      "learning_objective": "理解并运用加法交换律、结合律。",
+      "narration": {
+        "spoken_text": "左边二十七块，右边七十三块。先数左边或右边都得到一百块，交换加数不改变和。",
+        "display_text": "73 + 27 = 100"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "27 + 73 = 100",
+            "73 + 27 = 100"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "三个数先合谁",
+      "learning_objective": "理解并运用加法交换律、结合律。",
+      "narration": {
+        "spoken_text": "二十七加四十加七十三，可以先把二十七和七十三合成一百，再加四十。",
+        "display_text": "100 + 40 = 140"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "27 + 40 + 73",
+            "(27 + 73) + 40",
+            "100 + 40 = 140"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "区分两条规律",
+      "learning_objective": "理解并运用加法交换律、结合律。",
+      "narration": {
+        "spoken_text": "交换律改变加数的位置；结合律改变先算哪两个。它们可以一起帮助我们凑整。",
+        "display_text": "(a + b) + c = a + (b + c)"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "a + b = b + a",
+            "(a + b) + c = a + (b + c)"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "减法不能随便换",
+      "learning_objective": "理解并运用加法交换律、结合律。",
+      "narration": {
+        "spoken_text": "十减三等于七，三减十在当前正整数范围内不能这样交换。加法规律不能直接套到减法。",
+        "display_text": "不能随意交换减数与被减数"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "10 − 3 = 7",
+            "不能随意交换减数与被减数"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

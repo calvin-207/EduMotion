@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MEAS-003",
+  "questions": [
+    {
+      "question": "教室面积通常用什么单位？",
+      "options": [
+        "米",
+        "平方米",
+        "平方千米"
+      ],
+      "correct_index": 1,
+      "explanation": "教室面积用平方米更直观。",
+      "id": "Q1"
+    },
+    {
+      "question": "2万平方米等于？",
+      "options": [
+        "2公顷",
+        "20公顷",
+        "2平方千米"
+      ],
+      "correct_index": 0,
+      "explanation": "20000÷10000=2。",
+      "id": "Q2"
+    },
+    {
+      "question": "描述一个城市行政区面积，通常用？",
+      "options": [
+        "平方厘米",
+        "平方米",
+        "平方千米"
+      ],
+      "correct_index": 2,
+      "explanation": "平方千米适合大区域。",
+      "id": "Q3"
+    }
+  ]
+}

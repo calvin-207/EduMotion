@@ -1,0 +1,88 @@
+{
+  "project_id": "G4-MEAS-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "从熟悉的面积开始",
+      "learning_objective": "理解1公顷=10000平方米。",
+      "narration": {
+        "spoken_text": "边长十米的正方形，面积是多少？十乘十是一百平方米。现在把边长变成一百米。",
+        "display_text": "10×10=100"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 10,
+          "width": 10,
+          "unit": "米",
+          "show_grid": false
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "一百米见方",
+      "learning_objective": "理解1公顷=10000平方米。",
+      "narration": {
+        "spoken_text": "想象一块边长一百米的正方形草地。面积是一百乘一百，也就是一万平方米。",
+        "display_text": "100×100=10000"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 100,
+          "width": 100,
+          "unit": "米",
+          "show_grid": false
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "给大面积换个名字",
+      "learning_objective": "理解1公顷=10000平方米。",
+      "narration": {
+        "spoken_text": "一万平方米有个专门的计量单位，叫一公顷。公顷是面积单位，不是长度单位。",
+        "display_text": "1公顷 = 10000平方米"
+      },
+      "visual": {
+        "component": "UnitConversion",
+        "props": {
+          "left": "1公顷",
+          "right": "10000平方米"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "两公顷是多少",
+      "learning_objective": "理解1公顷=10000平方米。",
+      "narration": {
+        "spoken_text": "两公顷就是两个一万平方米。试着把答案说出来。",
+        "display_text": "20000平方米"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "2 × 10000",
+            "20000平方米"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

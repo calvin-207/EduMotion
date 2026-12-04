@@ -1,0 +1,87 @@
+{
+  "project_id": "G4-DIV-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "把247本书装箱",
+      "learning_objective": "理解试商和调商的基本思路。",
+      "narration": {
+        "spoken_text": "每箱二十三本，二百四十七本能装满多少箱？先把二十三看作接近二十，试一个大致的商。",
+        "display_text": "23 × 10 = 230"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "247 ÷ 23",
+            "23 × 10 = 230"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "试商要验证",
+      "learning_objective": "理解试商和调商的基本思路。",
+      "narration": {
+        "spoken_text": "试十箱，能装二百三十本，剩十七本。如果试十一箱，需要二百五十三本，超过总数。",
+        "display_text": "230 ≤ 247 < 253"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "23 × 10 = 230",
+            "23 × 11 = 253",
+            "230 ≤ 247 < 253"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "确定商和余数",
+      "learning_objective": "理解试商和调商的基本思路。",
+      "narration": {
+        "spoken_text": "商是十，余数是十七。十七小于二十三，不能再装满一箱，说明商合适。",
+        "display_text": "247÷23"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 247,
+          "b": 23
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "换一道题",
+      "learning_objective": "理解试商和调商的基本思路。",
+      "narration": {
+        "spoken_text": "一百五十六除以十二，试十三。十二乘十三正好是一百五十六，所以没有余数。",
+        "display_text": "156÷12"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 156,
+          "b": 12
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

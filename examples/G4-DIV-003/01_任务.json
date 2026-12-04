@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DIV-003",
+  "title": "余数为什么一定比除数小？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "整数除法",
+  "duration_seconds": 62,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解有余数除法的意义与检验。"
+  ],
+  "prerequisites": "平均分和有余数除法",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

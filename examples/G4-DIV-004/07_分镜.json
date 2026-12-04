@@ -1,0 +1,85 @@
+{
+  "project_id": "G4-DIV-004",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "分成相同的小组",
+      "learning_objective": "探索并解释商不变规律。",
+      "narration": {
+        "spoken_text": "二十四块积木，每组六块，可以分成四组。",
+        "display_text": "24÷6"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 24,
+          "b": 6
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "数量与每组都翻倍",
+      "learning_objective": "探索并解释商不变规律。",
+      "narration": {
+        "spoken_text": "把总数翻倍成四十八，每组也翻倍成十二。仍然分成四组，因为每一组和总量同时变了。",
+        "display_text": "48÷12"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 48,
+          "b": 12
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "用等式表达",
+      "learning_objective": "探索并解释商不变规律。",
+      "narration": {
+        "spoken_text": "被除数和除数同时乘或除以同一个非零数，在整数整除的情形下，商不变。",
+        "display_text": "12 ÷ 3 = 4"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "24 ÷ 6 = 4",
+            "48 ÷ 12 = 4",
+            "12 ÷ 3 = 4"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "不是只改变一个数",
+      "learning_objective": "探索并解释商不变规律。",
+      "narration": {
+        "spoken_text": "如果只把总数翻倍，每组仍然六块，就可以分成八组。改变一个数，商不一定不变。",
+        "display_text": "48÷6"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 48,
+          "b": 6
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

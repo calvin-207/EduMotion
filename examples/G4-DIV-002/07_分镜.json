@@ -1,0 +1,86 @@
+{
+  "project_id": "G4-DIV-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "三位数除两位数",
+      "learning_objective": "通过被除数前几位与除数比较判断商的位数。",
+      "narration": {
+        "spoken_text": "六百三十除以二十一，先看被除数的前两位六十三。六十三已经大于等于二十一。",
+        "display_text": "63 ≥ 21"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "630 ÷ 21",
+            "63 ≥ 21"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "最高商位是十位",
+      "learning_objective": "通过被除数前几位与除数比较判断商的位数。",
+      "narration": {
+        "spoken_text": "二十一能从六个百和三个十中取出若干组十个二十一。商最高位是十位，商有两位。",
+        "display_text": "630÷21"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 630,
+          "b": 21
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "前两位不够怎么办",
+      "learning_objective": "通过被除数前几位与除数比较判断商的位数。",
+      "narration": {
+        "spoken_text": "一百六十八除以二十四，前两位十六小于二十四，必须用全部三位来除，商只有一位。",
+        "display_text": "16 < 24"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "168 ÷ 24",
+            "16 < 24"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "验证判断",
+      "learning_objective": "通过被除数前几位与除数比较判断商的位数。",
+      "narration": {
+        "spoken_text": "二十四乘七等于一百六十八，商的确只有一位。先判断商的位数，能帮你检查竖式有没有写错位置。",
+        "display_text": "168÷24"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 168,
+          "b": 24
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

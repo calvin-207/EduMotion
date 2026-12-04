@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MUL-001",
+  "questions": [
+    {
+      "question": "123×4等于？",
+      "options": [
+        "492",
+        "246",
+        "4920"
+      ],
+      "correct_index": 0,
+      "explanation": "123×4=492。",
+      "id": "Q1"
+    },
+    {
+      "question": "123×24中十位对应部分积？",
+      "options": [
+        "246",
+        "2460",
+        "492"
+      ],
+      "correct_index": 1,
+      "explanation": "2在十位，表示20。",
+      "id": "Q2"
+    },
+    {
+      "question": "123×24等于？",
+      "options": [
+        "738",
+        "2952",
+        "29520"
+      ],
+      "correct_index": 1,
+      "explanation": "492+2460=2952。",
+      "id": "Q3"
+    }
+  ]
+}

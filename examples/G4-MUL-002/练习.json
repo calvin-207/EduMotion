@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MUL-002",
+  "questions": [
+    {
+      "question": "49×21的合理估算？",
+      "options": [
+        "100",
+        "1000",
+        "10000"
+      ],
+      "correct_index": 1,
+      "explanation": "50×20=1000。",
+      "id": "Q1"
+    },
+    {
+      "question": "49×21精确值？",
+      "options": [
+        "1000",
+        "1029",
+        "1209"
+      ],
+      "correct_index": 1,
+      "explanation": "49×20+49=1029。",
+      "id": "Q2"
+    },
+    {
+      "question": "98×31约多少？",
+      "options": [
+        "3000",
+        "300",
+        "30000"
+      ],
+      "correct_index": 0,
+      "explanation": "100×30=3000。",
+      "id": "Q3"
+    }
+  ]
+}

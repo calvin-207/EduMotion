@@ -1,0 +1,86 @@
+{
+  "project_id": "G4-DIV-003",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "给每袋装五个球",
+      "learning_objective": "理解有余数除法的意义与检验。",
+      "narration": {
+        "spoken_text": "有二十三个球，每袋装五个。如果只装三袋，就剩八个。八个还能装一袋，因此三袋不是最终答案。",
+        "display_text": "8 ≥ 5"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "23 − 3×5 = 8",
+            "8 ≥ 5"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "装满四袋",
+      "learning_objective": "理解有余数除法的意义与检验。",
+      "narration": {
+        "spoken_text": "四袋用二十个球，剩三个。三个不够再装一袋，因此商四余三。",
+        "display_text": "23÷5"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 23,
+          "b": 5
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "用乘法检查",
+      "learning_objective": "理解有余数除法的意义与检验。",
+      "narration": {
+        "spoken_text": "被除数等于除数乘商再加余数，而且余数必须大于等于零、小于除数。",
+        "display_text": "0 ≤ 3 < 5"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "5 × 4 + 3 = 23",
+            "0 ≤ 3 < 5"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "再分一次",
+      "learning_objective": "理解有余数除法的意义与检验。",
+      "narration": {
+        "spoken_text": "三十一支笔，每盒六支。装满五盒剩一支，余数一小于六。",
+        "display_text": "31÷6"
+      },
+      "visual": {
+        "component": "ArithmeticLongDivision",
+        "props": {
+          "a": 31,
+          "b": 6
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

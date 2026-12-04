@@ -1,0 +1,91 @@
+{
+  "project_id": "G4-MUL-004",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "三排四个格子",
+      "learning_objective": "探索乘数变化与积变化的关系。",
+      "narration": {
+        "spoken_text": "每排四个格子，有三排，总共十二个格子。",
+        "display_text": "4×3=12"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 4,
+          "width": 3,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "排数翻倍",
+      "learning_objective": "探索乘数变化与积变化的关系。",
+      "narration": {
+        "spoken_text": "每排仍四个，把三排变成六排。现在有二十四格，是十二的两倍。",
+        "display_text": "4×6=24"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 4,
+          "width": 6,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "把规律说出来",
+      "learning_objective": "探索乘数变化与积变化的关系。",
+      "narration": {
+        "spoken_text": "一个乘数不变，另一个乘数乘以一个数，积也乘以同一个数。这里三变六，积十二变二十四。",
+        "display_text": "24 = 12 × 2"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "4 × 3 = 12",
+            "4 × 6 = 24",
+            "24 = 12 × 2"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "两个因数同时变",
+      "learning_objective": "探索乘数变化与积变化的关系。",
+      "narration": {
+        "spoken_text": "如果四变八，三变六，两个乘数都扩大两倍，积扩大四倍。",
+        "display_text": "48 ÷ 12 = 4"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "8 × 6 = 48",
+            "48 ÷ 12 = 4"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

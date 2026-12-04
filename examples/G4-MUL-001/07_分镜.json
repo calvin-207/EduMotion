@@ -1,0 +1,87 @@
+{
+  "project_id": "G4-MUL-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "计算一批图书",
+      "learning_objective": "理解竖式中不同数位的乘积和对位。",
+      "narration": {
+        "spoken_text": "每个箱子有一百二十三本书，二十四箱一共多少本？先把二十四拆成二十和四。",
+        "display_text": "123 × (20 + 4)"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "123 × 24",
+            "123 × (20 + 4)"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "先乘个位",
+      "learning_objective": "理解竖式中不同数位的乘积和对位。",
+      "narration": {
+        "spoken_text": "先算四箱：一百二十三乘四，等于四百九十二。",
+        "display_text": "123×24"
+      },
+      "visual": {
+        "component": "ArithmeticLongMultiplication",
+        "props": {
+          "a": 123,
+          "b": 24,
+          "stage": 1
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "再乘十位",
+      "learning_objective": "理解竖式中不同数位的乘积和对位。",
+      "narration": {
+        "spoken_text": "十位上的二表示二十，所以第二个部分积是二千四百六十，不是二百四十六。",
+        "display_text": "123×24"
+      },
+      "visual": {
+        "component": "ArithmeticLongMultiplication",
+        "props": {
+          "a": 123,
+          "b": 24,
+          "stage": 2
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "合并部分积",
+      "learning_objective": "理解竖式中不同数位的乘积和对位。",
+      "narration": {
+        "spoken_text": "把四百九十二和二千四百六十相加，得到二千九百五十二。竖式每个部分积都要对齐相同数位。",
+        "display_text": "123×24"
+      },
+      "visual": {
+        "component": "ArithmeticLongMultiplication",
+        "props": {
+          "a": 123,
+          "b": 24,
+          "stage": 3
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

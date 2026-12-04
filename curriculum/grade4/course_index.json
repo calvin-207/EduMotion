@@ -1,0 +1,204 @@
+{
+  "scope": "跨版本候审内容",
+  "lessons": [
+    {
+      "id": "G4-NUM-001",
+      "title": "十个一万为什么是十万？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-001"
+    },
+    {
+      "id": "G4-NUM-002",
+      "title": "大数为什么每四位分一级？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-002"
+    },
+    {
+      "id": "G4-NUM-003",
+      "title": "大数中的零到底怎么读？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-003"
+    },
+    {
+      "id": "G4-NUM-004",
+      "title": "听到大数，怎样写得一个零都不错？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-004"
+    },
+    {
+      "id": "G4-NUM-005",
+      "title": "比较大数，不必把所有数字都看完",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-005"
+    },
+    {
+      "id": "G4-NUM-006",
+      "title": "把大数换成以万为单位，大小变了吗？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-006"
+    },
+    {
+      "id": "G4-NUM-007",
+      "title": "四舍五入，为什么五要往上进？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-007"
+    },
+    {
+      "id": "G4-NUM-008",
+      "title": "一亿有多大？",
+      "scenes": 8,
+      "path": "examples/MATH-G4-001",
+      "status": "content_draft",
+      "exercises": 3
+    },
+    {
+      "id": "G4-MEAS-001",
+      "title": "认识公顷",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MEAS-001",
+      "module": "面积单位与测量"
+    },
+    {
+      "id": "G4-MEAS-002",
+      "title": "认识平方千米",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MEAS-002",
+      "module": "面积单位与测量"
+    },
+    {
+      "id": "G4-MEAS-003",
+      "title": "怎样选择面积单位",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MEAS-003",
+      "module": "面积单位与测量"
+    },
+    {
+      "id": "G4-MUL-001",
+      "title": "三位数乘两位数",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MUL-001",
+      "module": "整数乘法"
+    },
+    {
+      "id": "G4-MUL-002",
+      "title": "乘法估算：先判断结果范围",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MUL-002",
+      "module": "整数乘法"
+    },
+    {
+      "id": "G4-MUL-003",
+      "title": "乘数末尾有零，怎么简算",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MUL-003",
+      "module": "整数乘法"
+    },
+    {
+      "id": "G4-MUL-004",
+      "title": "积的变化规律",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-MUL-004",
+      "module": "整数乘法"
+    },
+    {
+      "id": "G4-DIV-001",
+      "title": "除数是两位数时，怎样试商",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-DIV-001",
+      "module": "整数除法"
+    },
+    {
+      "id": "G4-DIV-002",
+      "title": "不计算，怎样判断商的位数",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-DIV-002",
+      "module": "整数除法"
+    },
+    {
+      "id": "G4-DIV-003",
+      "title": "余数为什么一定比除数小？",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-DIV-003",
+      "module": "整数除法"
+    },
+    {
+      "id": "G4-DIV-004",
+      "title": "商不变规律",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-DIV-004",
+      "module": "整数除法"
+    },
+    {
+      "id": "G4-OP-001",
+      "title": "四则混合运算的顺序",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-OP-001",
+      "module": "运算律与混合运算"
+    },
+    {
+      "id": "G4-OP-002",
+      "title": "加法交换律与结合律",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-OP-002",
+      "module": "运算律与混合运算"
+    },
+    {
+      "id": "G4-OP-003",
+      "title": "乘法交换律与结合律",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-OP-003",
+      "module": "运算律与混合运算"
+    },
+    {
+      "id": "G4-OP-004",
+      "title": "乘法分配律：拆成两块再算",
+      "scenes": 4,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-OP-004",
+      "module": "运算律与混合运算"
+    }
+  ]
+}

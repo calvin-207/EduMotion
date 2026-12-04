@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DIV-003",
+  "questions": [
+    {
+      "question": "23÷5的余数？",
+      "options": [
+        "3",
+        "5",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "23=5×4+3。",
+      "id": "Q1"
+    },
+    {
+      "question": "除数是6，哪一个可能是余数？",
+      "options": [
+        "6",
+        "7",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "余数必须小于6。",
+      "id": "Q2"
+    },
+    {
+      "question": "31÷6结果？",
+      "options": [
+        "4余7",
+        "5余1",
+        "6余5"
+      ],
+      "correct_index": 1,
+      "explanation": "31=6×5+1。",
+      "id": "Q3"
+    }
+  ]
+}

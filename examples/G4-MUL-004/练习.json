@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MUL-004",
+  "questions": [
+    {
+      "question": "4×3=12，4×6等于？",
+      "options": [
+        "14",
+        "24",
+        "48"
+      ],
+      "correct_index": 1,
+      "explanation": "第二个因数扩大2倍。",
+      "id": "Q1"
+    },
+    {
+      "question": "一个因数扩大3倍，另一个不变，积怎样变？",
+      "options": [
+        "增加3",
+        "扩大3倍",
+        "不变"
+      ],
+      "correct_index": 1,
+      "explanation": "每组相同，组数乘3。",
+      "id": "Q2"
+    },
+    {
+      "question": "两个因数均扩大2倍，积扩大？",
+      "options": [
+        "2倍",
+        "4倍",
+        "8倍"
+      ],
+      "correct_index": 1,
+      "explanation": "2×2=4。",
+      "id": "Q3"
+    }
+  ]
+}

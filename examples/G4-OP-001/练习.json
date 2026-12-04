@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-OP-001",
+  "questions": [
+    {
+      "question": "8+3×4等于？",
+      "options": [
+        "44",
+        "20",
+        "32"
+      ],
+      "correct_index": 1,
+      "explanation": "先乘再加。",
+      "id": "Q1"
+    },
+    {
+      "question": "(8+3)×4等于？",
+      "options": [
+        "20",
+        "44",
+        "35"
+      ],
+      "correct_index": 1,
+      "explanation": "先括号内。",
+      "id": "Q2"
+    },
+    {
+      "question": "24÷6×2等于？",
+      "options": [
+        "2",
+        "8",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "乘除同级从左到右。",
+      "id": "Q3"
+    }
+  ]
+}

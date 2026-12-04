@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DIV-001",
+  "title": "除数是两位数时，怎样试商",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "整数除法",
+  "duration_seconds": 66,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解试商和调商的基本思路。"
+  ],
+  "prerequisites": "乘法估算、除法和余数",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

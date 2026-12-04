@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-OP-004",
+  "questions": [
+    {
+      "question": "5×(4+2)等于？",
+      "options": [
+        "5×4+2",
+        "5×4+5×2",
+        "5+4×2"
+      ],
+      "correct_index": 1,
+      "explanation": "乘数5分别乘4和2。",
+      "id": "Q1"
+    },
+    {
+      "question": "12×(10+3)等于？",
+      "options": [
+        "123",
+        "156",
+        "1203"
+      ],
+      "correct_index": 1,
+      "explanation": "120+36=156。",
+      "id": "Q2"
+    },
+    {
+      "question": "4×5+2×5等于？",
+      "options": [
+        "(4+2)×5",
+        "4+2+5",
+        "4×2×5"
+      ],
+      "correct_index": 0,
+      "explanation": "提取相同因数5。",
+      "id": "Q3"
+    }
+  ]
+}

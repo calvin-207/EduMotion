@@ -1,0 +1,90 @@
+{
+  "project_id": "G4-MUL-003",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "先看两个乘数",
+      "learning_objective": "理解末尾零与数位对齐。",
+      "narration": {
+        "spoken_text": "一百二十乘三十，可以把一百二十写成十二乘十，把三十写成三乘十。",
+        "display_text": "12 × 10 × 3 × 10"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "120 × 30",
+            "12 × 10 × 3 × 10"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "先算非零部分",
+      "learning_objective": "理解末尾零与数位对齐。",
+      "narration": {
+        "spoken_text": "利用乘法交换律和结合律，先算十二乘三是三十六，再乘一百。",
+        "display_text": "36 × 100 = 3600"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "12 × 3 = 36",
+            "10 × 10 = 100",
+            "36 × 100 = 3600"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "用部分积检查",
+      "learning_objective": "理解末尾零与数位对齐。",
+      "narration": {
+        "spoken_text": "按数位计算，个位上的零产生零，十位的三表示三十，结果三千六百。",
+        "display_text": "120×30"
+      },
+      "visual": {
+        "component": "ArithmeticLongMultiplication",
+        "props": {
+          "a": 120,
+          "b": 30,
+          "stage": 3
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "再试一个",
+      "learning_objective": "理解末尾零与数位对齐。",
+      "narration": {
+        "spoken_text": "二百零四乘二十，先算二百零四乘二，再乘十。中间的零是数位的一部分，不可以随意删。",
+        "display_text": "408 × 10 = 4080"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "204 × 2 = 408",
+            "408 × 10 = 4080"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

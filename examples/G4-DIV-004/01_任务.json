@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DIV-004",
+  "title": "商不变规律",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "整数除法",
+  "duration_seconds": 63,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "探索并解释商不变规律。"
+  ],
+  "prerequisites": "乘除法互逆、倍数",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

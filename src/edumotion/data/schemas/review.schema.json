@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["approved","blocking","suggestions"],
+  "properties":{
+    "approved":{"type":"boolean"},
+    "blocking":{"type":"string"},
+    "suggestions":{"type":"string"},
+    "reviewer":{"type":"string"},
+    "reviewed_at":{"type":"string"}
+  },
+  "additionalProperties":true
+}

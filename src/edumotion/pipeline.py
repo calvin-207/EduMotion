@@ -160,7 +160,7 @@ class Pipeline:
         target = project / "manifest.json"
         if target.is_symlink():
             raise PipelineError("manifest.json must not be a symlink")
-        payload = json.dumps(data, ensure_ascii=False, indent=2) + "\\n"
+        payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
         descriptor, temporary = tempfile.mkstemp(prefix=".manifest-", suffix=".tmp", dir=project)
         try:
             with os.fdopen(descriptor, "w", encoding="utf-8") as handle:

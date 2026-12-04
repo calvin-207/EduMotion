@@ -207,6 +207,7 @@ def compose(
     project: Path,
     font_file: Path | None = typer.Option(None, help="Optional licensed local CJK font file."),
 ):
+    task = _read_json(project / "01_任务.json")
     storyboard = _read_json(project / "07_分镜.json")
     timeline = _read_json(project / "09_时间轴.json")
     tokens = _read_json(_style_tokens_path())
@@ -218,6 +219,7 @@ def compose(
             project / "08_旁白.mp3",
             style_tokens=tokens,
             font_file=font_file,
+            resolution=task.get("resolution"),
         )
     except (OSError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc

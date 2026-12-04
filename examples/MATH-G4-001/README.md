@@ -1,3 +1,7 @@
-# MATH-G4-001 demo
+# MATH-G4-001：一亿有多大？
 
-This is a deliberately non-approved sample for contract and workflow testing. The textbook edition is unresolved, the review has a P0 issue, and the final script is not approved. No provider audio or rendered video is fabricated.
+这是一个面向小学四年级的独立拓展微课样板，不绑定某个出版社或教材页码。内容包含数学核验、逐幕旁白、人工审稿页面、候审定稿和八幕分镜。
+
+**当前状态：候审，未批准。** 未经家长/教师实际审核，不得生成正式旁白或发布成片。真实 MP3、字符时间戳、HyperFrames 工程、MP4 和人工审片报告尚未生成。
+
+素材顺序：01任务 → 02资源 → 03疑问 → 04初稿 → 05改稿/审核意见 → 06候审定稿 → 07分镜 → 08旁白与对齐 → 09时间轴 → 10动画工程 → 11质检与交付。

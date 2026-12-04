@@ -27,7 +27,7 @@ class HyperFramesRunner:
         self.executable = executable or os.getenv("HYPERFRAMES_EXECUTABLE", "npx")
         self.npm_executable = npm_executable or os.getenv("NPM_EXECUTABLE", "npm")
         self.timeout_seconds = timeout_seconds
-        if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?", self.version):
+        if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", self.version):
             raise HyperFramesError("HYPERFRAMES_CLI_VERSION must be an exact semantic version")
 
     @staticmethod

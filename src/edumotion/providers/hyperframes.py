@@ -141,6 +141,10 @@ class HyperFramesRunner:
     ) -> dict[str, Any]:
         project_dir = Path(project_dir).resolve()
         self.install_dependencies(project_dir)
+        if quality not in {"draft", "looks", "delivery", "standard", "high"}:
+            raise HyperFramesError(f"unsupported HyperFrames quality preset: {quality}")
+        if fps < 1 or fps > 240:
+            raise HyperFramesError("fps must be between 1 and 240")
         output_path = Path(output_path)
         if not output_path.is_absolute():
             output_path = project_dir / output_path

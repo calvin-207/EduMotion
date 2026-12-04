@@ -37,7 +37,7 @@ class Pipeline:
 
     @staticmethod
     def _safe_relative_path(value: str) -> PurePosixPath:
-        if not isinstance(value, str) or not value or "\\\\" in value or "\\x00" in value:
+        if not isinstance(value, str) or not value or "\\" in value or "\x00" in value:
             raise PipelineError(f"unsafe artifact path: {value!r}")
         path = PurePosixPath(value)
         if path.is_absolute() or PureWindowsPath(value).is_absolute() or any(part in {"", ".", ".."} for part in value.split("/")):

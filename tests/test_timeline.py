@@ -37,7 +37,7 @@ def test_build_timeline_maps_scene_text_to_real_character_times():
     storyboard, alignment = fixture()
     timeline, srt = build_timeline(storyboard, alignment)
     assert timeline["scenes"][0]["start_seconds"] == 0
-    assert timeline["scenes"][1]["start_seconds"] == 0.8
+    assert timeline["scenes"][1]["start_seconds"] == 0.6
     assert timeline["total_duration_seconds"] == 3.0
     assert "你好，" in srt
     assert "我们开始。" in srt

@@ -10,3 +10,16 @@ build/
 *.egg-info/
 projects/*/audio/*.mp3
 projects/*/output/*.mp4
+
+# EduMotion generated workspaces and media
+node_modules/
+projects/*/.edumotion.lock
+projects/*/manifest.json
+projects/*/08_旁白.mp3
+projects/*/08_旁白原始对齐.json
+projects/*/08_旁白对齐.json
+projects/*/11_预览.mp4
+projects/*/11_封面.png
+projects/*/10_hyperframes/node_modules/
+projects/*/10_hyperframes/.hyperframes/
+projects/*/output/

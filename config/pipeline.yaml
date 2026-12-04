@@ -37,10 +37,10 @@ stages:
       - {artifact: 07_分镜.json, schema: schemas/storyboard.schema.json}
   voice:
     depends_on: [storyboard]
-    required: [08_旁白.mp3, 08_旁白对齐.json]
+    required: [08_旁白.mp3, 08_旁白原始对齐.json]
     approval: false
     validators:
-      - {artifact: 08_旁白对齐.json, schema: schemas/alignment.schema.json}
+      - {artifact: 08_旁白原始对齐.json, schema: schemas/alignment.schema.json}
   alignment:
     depends_on: [voice]
     required: [08_旁白对齐.json]

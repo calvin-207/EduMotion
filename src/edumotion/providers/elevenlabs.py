@@ -152,7 +152,7 @@ class ElevenLabsTTS:
             "normalized_alignment": result.get("normalized_alignment"),
             "audio_sha256": hashlib.sha256(audio_bytes).hexdigest(),
         }
-        alignment_bytes = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+        alignment_bytes = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         try:
             self._atomic_write_many([
                 (audio_path, audio_bytes),

@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["schema_version","status","checks","video"],
+  "properties":{
+    "schema_version":{"type":"integer","const":1},
+    "status":{"type":"string","enum":["passed","failed","needs_human_review"]},
+    "checks":{"type":"array","items":{
+      "type":"object",
+      "required":["name","status"],
+      "properties":{
+        "name":{"type":"string"},
+        "status":{"type":"string","enum":["passed","failed","skipped"]},
+        "details":{"type":"string"}
+      },
+      "additionalProperties":true
+    }},
+    "video":{"type":"object","required":["duration_seconds","width","height","fps","has_audio","has_video"]},
+    "notes":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":true
+}

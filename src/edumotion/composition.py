@@ -233,7 +233,7 @@ window.__timelines["main"]=tl;
             },
         }
         (project_dir / "package.json").write_text(
-            json.dumps(package, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         notes = (
             "# Render notes\n\nInstall pinned dependencies with npm install. "

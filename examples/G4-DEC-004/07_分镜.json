@@ -1,0 +1,89 @@
+{
+  "project_id": "G4-DEC-004",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "把钱的单位想清楚",
+      "learning_objective": "理解相同数位对齐的算理。",
+      "narration": {
+        "spoken_text": "十二点五元加三点七五元。元、角、分要分别对齐，就像整数的十位、个位要对齐一样。",
+        "display_text": "12.50 + 3.75"
+      },
+      "visual": {
+        "component": "DecimalArithmetic",
+        "props": {
+          "a": "12.50",
+          "b": "3.75",
+          "op": "+",
+          "stage": 1
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "相同数位相加",
+      "learning_objective": "理解相同数位对齐的算理。",
+      "narration": {
+        "spoken_text": "十二点五写成十二点五零。先从百分位相加，再处理十分位的进位，得到十六点二五。",
+        "display_text": "12.50 + 3.75 = 16.25"
+      },
+      "visual": {
+        "component": "DecimalArithmetic",
+        "props": {
+          "a": "12.50",
+          "b": "3.75",
+          "op": "+"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "减法也一样",
+      "learning_objective": "理解相同数位对齐的算理。",
+      "narration": {
+        "spoken_text": "八点二元减三点四五元，写成八点二零减三点四五，相同数位对齐，再按退位规则计算。",
+        "display_text": "8.20 − 3.45 = 4.75"
+      },
+      "visual": {
+        "component": "DecimalArithmetic",
+        "props": {
+          "a": "8.20",
+          "b": "3.45",
+          "op": "-"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "记住算理",
+      "learning_objective": "理解相同数位对齐的算理。",
+      "narration": {
+        "spoken_text": "小数点对齐，是为了让相同计数单位对齐。不是为了让算式看起来整齐。",
+        "display_text": "按进位、退位规则计算"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "相同数位对齐",
+            "不够位数可以补0",
+            "按进位、退位规则计算"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

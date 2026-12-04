@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-NUM-003",
+  "title": "大数中的零到底怎么读？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识",
+  "duration_seconds": 76,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "按数级读亿以内的整数，正确处理连续零和数级末尾零。"
+  ],
+  "prerequisites": "掌握万以内数的读法与四位分级。",
+  "scope": "独立微课，教材版本未核对",
+  "style_id": "math-lab-v1"
+}

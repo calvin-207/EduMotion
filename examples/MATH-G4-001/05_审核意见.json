@@ -1,1 +1,8 @@
-{"blocking":"教材版本未确认；需确认是否符合当前单元教学进度。","suggestions":"逐级展示10、100、1000、10000，再建立一万个一万的关系。","approved":false,"status":"draft"}
+{
+  "approved": false,
+  "blocking": "待家长或教师完成人工审核；审核前不得进入正式语音生产。",
+  "suggestions": "重点检查四位分级、100组×100万模型、估算假设和四年级学生理解难度。",
+  "reviewer": "",
+  "reviewed_at": "",
+  "scope": "standalone_enrichment_not_textbook_mapped"
+}

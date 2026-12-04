@@ -1,0 +1,91 @@
+{
+  "project_id": "G4-OP-004",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "一块六乘五的地",
+      "learning_objective": "理解乘法分配律的模型与使用条件。",
+      "narration": {
+        "spoken_text": "六列五行的格子，共三十格。把六列想成四列加两列。",
+        "display_text": "6×5=30"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 6,
+          "width": 5,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "左边四列",
+      "learning_objective": "理解乘法分配律的模型与使用条件。",
+      "narration": {
+        "spoken_text": "左边四列，每列五格，一共二十格。",
+        "display_text": "4×5=20"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 4,
+          "width": 5,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "右边两列",
+      "learning_objective": "理解乘法分配律的模型与使用条件。",
+      "narration": {
+        "spoken_text": "右边两列，每列五格，一共十格。两部分合起来就是原来的三十格。",
+        "display_text": "2×5=10"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 2,
+          "width": 5,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "写成分配律",
+      "learning_objective": "理解乘法分配律的模型与使用条件。",
+      "narration": {
+        "spoken_text": "五乘括号内的四加二，等于五乘四加五乘二。五要分别乘四和二，不能漏掉任何一项。",
+        "display_text": "20 + 10 = 30"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "5 × (4 + 2)",
+            "5 × 4 + 5 × 2",
+            "20 + 10 = 30"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

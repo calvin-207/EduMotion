@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-GEO-004",
+  "questions": [
+    {
+      "question": "120°是什么角？",
+      "options": [
+        "锐角",
+        "钝角",
+        "直角"
+      ],
+      "correct_index": 1,
+      "explanation": "90°<120°<180°。",
+      "id": "Q1"
+    },
+    {
+      "question": "1个平角等于几个直角？",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "180÷90=2。",
+      "id": "Q2"
+    },
+    {
+      "question": "转完一整圈是多少度？",
+      "options": [
+        "90°",
+        "180°",
+        "360°"
+      ],
+      "correct_index": 2,
+      "explanation": "一个周角为360°。",
+      "id": "Q3"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+"""Real renderer integration test with synthetic silence; NOT an approved lesson."""
+import json
+from pathlib import Path
+import subprocess
+
+from edumotion.composition import HyperFramesCompositionBuilder
+from edumotion.providers.hyperframes import HyperFramesRunner
+from edumotion.media import inspect_video, extract_cover
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "build/render-smoke"
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    audio = OUT / "synthetic-test-audio.mp3"
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+        "-i", "anullsrc=r=44100:cl=stereo", "-t", "8", "-c:a", "libmp3lame", str(audio)
+    ], check=True)
+    scene = {
+        "scene_id": "S001",
+        "title": "技术测试 · 非正式课",
+        "learning_objective": "验证数学图形、中文字体和真实渲染",
+        "narration": {"spoken_text": "测试", "display_text": "一亿 = 100000000"},
+        "visual": {"component": "PlaceValue", "props": {"focus": "100000000"}}
+    }
+    scene2 = {
+        "scene_id": "S002",
+        "title": "技术测试 · 三角形",
+        "learning_objective": "验证 SVG 数学图形",
+        "narration": {"spoken_text": "测试", "display_text": "内角和 180°"},
+        "visual": {"component": "TriangleAngleSum", "props": {"angles": [50, 60, 70]}}
+    }
+    timeline = {"total_duration_seconds": 8, "fps": 30,
+                "scenes": [{"scene_id": "S001", "start_seconds": 0, "end_seconds": 4},
+                           {"scene_id": "S002", "start_seconds": 4, "end_seconds": 8}],
+                "captions": []}
+    project = OUT / "hyperframes"
+    HyperFramesCompositionBuilder().build(
+        project, {"project_id": "SMOKE-ONLY", "scenes": [scene, scene2]}, timeline, audio,
+        resolution={"width": 1280, "height": 720, "fps": 30})
+    runner = HyperFramesRunner(timeout_seconds=300)
+    result = runner.lint_and_check(project)
+    (OUT / "lint-check.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    video = OUT / "technical-test-not-a-lesson.mp4"
+    runner.render(project, video, fps=30, quality="draft")
+    report = inspect_video(video, expected_width=1280, expected_height=720, expected_fps=30, expected_duration=8)
+    report["fixture"] = "synthetic silent audio; not a teaching lesson; not ElevenLabs"
+    (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    extract_cover(video, OUT / "frame.png", at_seconds=2)
+    assert report["status"] == "needs_human_review", report
+    print("Real HyperFrames media checks passed; this is a synthetic test only.")
+
+
+if __name__ == "__main__":
+    main()

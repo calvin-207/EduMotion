@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DIV-002",
+  "questions": [
+    {
+      "question": "630÷21的商有几位？",
+      "options": [
+        "一位",
+        "两位",
+        "三位"
+      ],
+      "correct_index": 1,
+      "explanation": "63≥21，商至少10且小于100。",
+      "id": "Q1"
+    },
+    {
+      "question": "168÷24的商有几位？",
+      "options": [
+        "一位",
+        "两位",
+        "三位"
+      ],
+      "correct_index": 0,
+      "explanation": "16<24。",
+      "id": "Q2"
+    },
+    {
+      "question": "125÷12的商有几位？",
+      "options": [
+        "一位",
+        "两位",
+        "三位"
+      ],
+      "correct_index": 1,
+      "explanation": "12≥12，商是10余5。",
+      "id": "Q3"
+    }
+  ]
+}

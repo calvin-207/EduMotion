@@ -3,11 +3,43 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
+      - run: python -m build --wheel
       - run: ruff check --select E4,E7,E9,F --ignore E701,E702 .
       - run: pytest -q
+      - name: Build offline learning previews
+        if: matrix.python-version == '3.12'
+        run: python scripts/build_course_previews.py
+      - name: Install real browser for visual smoke test
+        if: matrix.python-version == '3.12'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match "Noto Sans CJK SC"
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise previews in Chromium
+        if: matrix.python-version == '3.12'
+        run: python scripts/check_learning_previews.py
+      - name: Upload learning previews
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-previews
+          path: build/learning-previews/
+      - name: Upload visual evidence
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-preview-screenshots
+          path: build/learning-screenshots/
+          if-no-files-found: ignore

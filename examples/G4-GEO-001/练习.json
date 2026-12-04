@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-GEO-001",
+  "questions": [
+    {
+      "question": "有两个端点的是？",
+      "options": [
+        "直线",
+        "线段",
+        "射线"
+      ],
+      "correct_index": 1,
+      "explanation": "线段在两个端点处停止。",
+      "id": "Q1"
+    },
+    {
+      "question": "射线能向几个方向无限延伸？",
+      "options": [
+        "0个",
+        "1个",
+        "2个"
+      ],
+      "correct_index": 1,
+      "explanation": "射线从一个端点向一个方向延伸。",
+      "id": "Q2"
+    },
+    {
+      "question": "能量出整条长度的是？",
+      "options": [
+        "线段",
+        "射线",
+        "直线"
+      ],
+      "correct_index": 0,
+      "explanation": "线段有限长。",
+      "id": "Q3"
+    }
+  ]
+}

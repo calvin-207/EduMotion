@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "grade": 4,
+  "scope": "cross-edition candidate topic pool; not an official textbook table of contents",
+  "textbook_mapping": "pending actual publisher, edition, volume and school pacing confirmation",
+  "lesson_count": 41,
+  "modules": [
+    {
+      "module_id": "G4-NUM",
+      "module_name": "大数的认识",
+      "lessons": [
+        {
+          "lesson_id": "G4-NUM-001",
+          "title": "计数单位和数位",
+          "core_question": "10个一万为什么是十万？",
+          "learning_objectives": [
+            "认识计数单位与数位的关系。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-001",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-002",
+          "title": "数位顺序表与四位分级",
+          "core_question": "大数为什么每四位分成一级？",
+          "learning_objectives": [
+            "理解个级、万级、亿级的分组方式。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-002",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-003",
+          "title": "亿以内数的读法",
+          "core_question": "中间有零的大数应该怎样读？",
+          "learning_objectives": [
+            "按数级读数，正确处理零的读法。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-003",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-004",
+          "title": "亿以内数的写法",
+          "core_question": "听到一个大数，怎样把它写准确？",
+          "learning_objectives": [
+            "按数级写数并检查数位。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-004",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-005",
+          "title": "大数的组成与比较",
+          "core_question": "两个位数相同的大数，怎样比较大小？",
+          "learning_objectives": [
+            "用数位和数级比较整数大小。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-005",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-006",
+          "title": "大数改写成万作单位",
+          "core_question": "怎样把一个大数改写成以万为单位的数？",
+          "learning_objectives": [
+            "理解计数单位改写，保持数值相等。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-006",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-007",
+          "title": "近似数与四舍五入",
+          "core_question": "生活中为什么常常使用近似数？",
+          "learning_objectives": [
+            "根据指定数位求近似数并解释精确程度。"
+          ],
+          "visual_component_candidate": "NumberLine",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-007",
+          "scene_count": 5,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-NUM-008",
+          "title": "一亿有多大",
+          "core_question": "一亿里面有多少个一万？",
+          "learning_objectives": [
+            "理解1亿=10000个1万，并用图示和估算建立数量感。"
+          ],
+          "visual_component_candidate": "TenThousandGrid",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/MATH-G4-001",
+          "scene_count": 8,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-MEAS",
+      "module_name": "面积单位与测量",
+      "lessons": [
+        {
+          "lesson_id": "G4-MEAS-001",
+          "title": "公顷是什么",
+          "core_question": "一块边长100米的正方形有多大？",
+          "learning_objectives": [
+            "理解1公顷=10000平方米。"
+          ],
+          "visual_component_candidate": "AreaModel",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MEAS-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-MEAS-002",
+          "title": "平方千米是什么",
+          "core_question": "一平方千米和一公顷有什么关系？",
+          "learning_objectives": [
+            "理解平方千米与公顷、平方米的换算。"
+          ],
+          "visual_component_candidate": "AreaModel",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MEAS-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-MEAS-003",
+          "title": "选择合适的面积单位",
+          "core_question": "操场、公园和城市应该用什么单位表示面积？",
+          "learning_objectives": [
+            "结合对象大小选择面积单位。"
+          ],
+          "visual_component_candidate": "UnitConversion",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MEAS-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-MUL",
+      "module_name": "整数乘法",
+      "lessons": [
+        {
+          "lesson_id": "G4-MUL-001",
+          "title": "三位数乘两位数",
+          "core_question": "怎样把三位数乘两位数算准确？",
+          "learning_objectives": [
+            "理解竖式中不同数位的乘积和对位。"
+          ],
+          "visual_component_candidate": "ArithmeticLongMultiplication",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-MUL-002",
+          "title": "乘法估算",
+          "core_question": "购物或统计时，什么时候先估一估？",
+          "learning_objectives": [
+            "用取整估算判断结果范围。"
+          ],
+          "visual_component_candidate": "ShoppingTotal",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-MUL-003",
+          "title": "乘数末尾有零的乘法",
+          "core_question": "乘数末尾有零，竖式怎样写更简便？",
+          "learning_objectives": [
+            "理解末尾零与数位对齐。"
+          ],
+          "visual_component_candidate": "ArithmeticLongMultiplication",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-MUL-004",
+          "title": "积的变化规律",
+          "core_question": "一个乘数不变，另一个乘数变大，积会怎样？",
+          "learning_objectives": [
+            "探索乘数变化与积变化的关系。"
+          ],
+          "visual_component_candidate": "AreaModel",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-MUL-004",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-DIV",
+      "module_name": "整数除法",
+      "lessons": [
+        {
+          "lesson_id": "G4-DIV-001",
+          "title": "两位数除法如何试商",
+          "core_question": "除数是两位数时，怎样快速找到商？",
+          "learning_objectives": [
+            "理解试商和调商的基本思路。"
+          ],
+          "visual_component_candidate": "ArithmeticLongDivision",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DIV-002",
+          "title": "商的位数怎么判断",
+          "core_question": "不计算，怎样判断商是几位数？",
+          "learning_objectives": [
+            "通过被除数前几位与除数比较判断商的位数。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DIV-003",
+          "title": "除法中的余数",
+          "core_question": "为什么余数一定要比除数小？",
+          "learning_objectives": [
+            "理解有余数除法的意义与检验。"
+          ],
+          "visual_component_candidate": "ArithmeticLongDivision",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DIV-004",
+          "title": "商不变规律",
+          "core_question": "被除数和除数同时扩大，商会怎样？",
+          "learning_objectives": [
+            "探索并解释商不变规律。"
+          ],
+          "visual_component_candidate": "ArithmeticLongDivision",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DIV-004",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-OP",
+      "module_name": "运算律与混合运算",
+      "lessons": [
+        {
+          "lesson_id": "G4-OP-001",
+          "title": "四则混合运算顺序",
+          "core_question": "一道算式里有加减乘除，先算哪一步？",
+          "learning_objectives": [
+            "掌握含括号与不含括号的运算顺序。"
+          ],
+          "visual_component_candidate": "ArithmeticExpression",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-OP-002",
+          "title": "加法交换律和结合律",
+          "core_question": "为什么调换加数顺序，和不变？",
+          "learning_objectives": [
+            "理解并运用加法交换律、结合律。"
+          ],
+          "visual_component_candidate": "ArithmeticExpression",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-OP-003",
+          "title": "乘法交换律和结合律",
+          "core_question": "怎样把几个数相乘算得更快？",
+          "learning_objectives": [
+            "理解并运用乘法交换律、结合律。"
+          ],
+          "visual_component_candidate": "ArithmeticExpression",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-OP-004",
+          "title": "乘法分配律",
+          "core_question": "一个数乘两个数的和，怎样拆开计算？",
+          "learning_objectives": [
+            "理解乘法分配律的模型与使用条件。"
+          ],
+          "visual_component_candidate": "AreaModel",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-OP-004",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-GEO",
+      "module_name": "图形与几何",
+      "lessons": [
+        {
+          "lesson_id": "G4-GEO-001",
+          "title": "线段、射线和直线",
+          "core_question": "它们都像线，有什么不同？",
+          "learning_objectives": [
+            "区分端点数量与延伸方向。"
+          ],
+          "visual_component_candidate": "GeometryLine",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-002",
+          "title": "角是什么",
+          "core_question": "角的大小由什么决定？",
+          "learning_objectives": [
+            "认识角的顶点、边和大小。"
+          ],
+          "visual_component_candidate": "Angle",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-003",
+          "title": "量角器怎么用",
+          "core_question": "怎样准确量出一个角的度数？",
+          "learning_objectives": [
+            "掌握中心点、零刻度线与读数方法。"
+          ],
+          "visual_component_candidate": "Angle",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-004",
+          "title": "平角和周角",
+          "core_question": "180度和360度的角长什么样？",
+          "learning_objectives": [
+            "认识锐角、直角、钝角、平角和周角。"
+          ],
+          "visual_component_candidate": "Angle",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-004",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-005",
+          "title": "平行与垂直",
+          "core_question": "两条直线怎样才算平行或垂直？",
+          "learning_objectives": [
+            "识别平行线和垂线，理解垂直关系。"
+          ],
+          "visual_component_candidate": "ParallelLines",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-005",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-006",
+          "title": "平行四边形和梯形",
+          "core_question": "怎样根据边的关系区分这两种图形？",
+          "learning_objectives": [
+            "认识平行四边形与梯形的特征。"
+          ],
+          "visual_component_candidate": "ParallelLines",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-006",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-007",
+          "title": "三角形的分类",
+          "core_question": "三角形可以按角或边怎样分类？",
+          "learning_objectives": [
+            "按角、边对三角形分类。"
+          ],
+          "visual_component_candidate": "Triangle",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-007",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-008",
+          "title": "三角形的三边关系",
+          "core_question": "任意三根小棒都能围成三角形吗？",
+          "learning_objectives": [
+            "理解任意两边之和大于第三边。"
+          ],
+          "visual_component_candidate": "Triangle",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-008",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-GEO-009",
+          "title": "三角形内角和",
+          "core_question": "三个内角加起来为什么是180度？",
+          "learning_objectives": [
+            "通过拼接或剪拼理解内角和。"
+          ],
+          "visual_component_candidate": "Triangle",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-GEO-009",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-DATA",
+      "module_name": "统计与数据",
+      "lessons": [
+        {
+          "lesson_id": "G4-DATA-001",
+          "title": "条形统计图怎么看",
+          "core_question": "怎样从条形图中快速读出数据？",
+          "learning_objectives": [
+            "理解横轴、纵轴、单位和刻度。"
+          ],
+          "visual_component_candidate": "BarChart",
+          "priority": "P1",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DATA-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DATA-002",
+          "title": "平均数是什么",
+          "core_question": "平均分配以后，每份有多少？",
+          "learning_objectives": [
+            "理解平均数表示一组数据的平均水平。"
+          ],
+          "visual_component_candidate": "MeanModel",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DATA-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DATA-003",
+          "title": "用数据作比较",
+          "core_question": "怎样用统计图支持一个判断？",
+          "learning_objectives": [
+            "从数据中提取信息并避免以偏概全。"
+          ],
+          "visual_component_candidate": "BarChart",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DATA-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-DEC",
+      "module_name": "小数",
+      "lessons": [
+        {
+          "lesson_id": "G4-DEC-001",
+          "title": "小数的意义",
+          "core_question": "0.1为什么表示十分之一？",
+          "learning_objectives": [
+            "理解小数与十进分数的关系。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DEC-002",
+          "title": "小数数位与计数单位",
+          "core_question": "十分位和百分位分别表示什么？",
+          "learning_objectives": [
+            "认识小数部分的数位和计数单位。"
+          ],
+          "visual_component_candidate": "PlaceValue",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DEC-003",
+          "title": "小数大小比较",
+          "core_question": "位数不同的小数怎样比较？",
+          "learning_objectives": [
+            "利用数位和计数单位比较小数。"
+          ],
+          "visual_component_candidate": "NumberLine",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-003",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-DEC-004",
+          "title": "小数加减法",
+          "core_question": "小数加减为什么要把小数点对齐？",
+          "learning_objectives": [
+            "理解相同数位对齐的算理。"
+          ],
+          "visual_component_candidate": "ArithmeticExpression",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-DEC-004",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    },
+    {
+      "module_id": "G4-THINK",
+      "module_name": "数学思维与拓展",
+      "lessons": [
+        {
+          "lesson_id": "G4-THINK-001",
+          "title": "统筹安排与优化",
+          "core_question": "怎样安排做事顺序才能节省时间？",
+          "learning_objectives": [
+            "用列表或流程图寻找较优安排。"
+          ],
+          "visual_component_candidate": "FlowDiagram",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-THINK-001",
+          "scene_count": 4,
+          "exercise_count": 3
+        },
+        {
+          "lesson_id": "G4-THINK-002",
+          "title": "鸡兔同笼入门",
+          "core_question": "怎样用假设法解决鸡兔同笼？",
+          "learning_objectives": [
+            "通过假设和调整建立数量关系。"
+          ],
+          "visual_component_candidate": "BalanceModel",
+          "priority": "P2",
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-THINK-002",
+          "scene_count": 4,
+          "exercise_count": 3
+        }
+      ]
+    }
+  ]
+}

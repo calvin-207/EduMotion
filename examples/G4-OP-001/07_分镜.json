@@ -1,0 +1,90 @@
+{
+  "project_id": "G4-OP-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "买三盒彩笔",
+      "learning_objective": "掌握含括号与不含括号的运算顺序。",
+      "narration": {
+        "spoken_text": "每盒八支，再加五支散装彩笔。三乘八加五，应该先算三盒有几支。",
+        "display_text": "24 + 5 = 29"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "3 × 8 + 5",
+            "24 + 5 = 29"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "乘除先于加减",
+      "learning_objective": "掌握含括号与不含括号的运算顺序。",
+      "narration": {
+        "spoken_text": "八加三乘四，先算三乘四是十二，再加八，得到二十。",
+        "display_text": "8 + 12 = 20"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "8 + 3 × 4",
+            "8 + 12 = 20"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "括号改变顺序",
+      "learning_objective": "掌握含括号与不含括号的运算顺序。",
+      "narration": {
+        "spoken_text": "如果括号把八加三括起来，就先算十一，再乘四，得到四十四。",
+        "display_text": "11 × 4 = 44"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "(8 + 3) × 4",
+            "11 × 4 = 44"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "同一级从左到右",
+      "learning_objective": "掌握含括号与不含括号的运算顺序。",
+      "narration": {
+        "spoken_text": "只有乘除或只有加减时，通常按从左到右计算。二十四除以六乘二，先除再乘。",
+        "display_text": "4 × 2 = 8"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "24 ÷ 6 × 2",
+            "4 × 2 = 8"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

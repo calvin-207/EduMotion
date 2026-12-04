@@ -1,0 +1,69 @@
+{
+  "scope": "跨版本候审内容",
+  "lessons": [
+    {
+      "id": "G4-NUM-001",
+      "title": "十个一万为什么是十万？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-001"
+    },
+    {
+      "id": "G4-NUM-002",
+      "title": "大数为什么每四位分一级？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-002"
+    },
+    {
+      "id": "G4-NUM-003",
+      "title": "大数中的零到底怎么读？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-003"
+    },
+    {
+      "id": "G4-NUM-004",
+      "title": "听到大数，怎样写得一个零都不错？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-004"
+    },
+    {
+      "id": "G4-NUM-005",
+      "title": "比较大数，不必把所有数字都看完",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-005"
+    },
+    {
+      "id": "G4-NUM-006",
+      "title": "把大数换成以万为单位，大小变了吗？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-006"
+    },
+    {
+      "id": "G4-NUM-007",
+      "title": "四舍五入，为什么五要往上进？",
+      "scenes": 5,
+      "exercises": 3,
+      "status": "content_draft",
+      "path": "examples/G4-NUM-007"
+    },
+    {
+      "id": "G4-NUM-008",
+      "title": "一亿有多大？",
+      "scenes": 8,
+      "path": "examples/MATH-G4-001",
+      "status": "content_draft",
+      "exercises": 3
+    }
+  ]
+}

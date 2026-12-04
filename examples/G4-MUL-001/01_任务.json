@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-MUL-001",
+  "title": "三位数乘两位数",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "整数乘法",
+  "duration_seconds": 64,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解竖式中不同数位的乘积和对位。"
+  ],
+  "prerequisites": "两位数乘法、数位与分配思想",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,78 @@
+{
+  "project_id": "G4-GEO-004",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "不到四分之一圈",
+      "learning_objective": "认识锐角、直角、钝角、平角和周角。",
+      "narration": {
+        "spoken_text": "从一条射线转到四十五度，小于九十度，是锐角。",
+        "display_text": "45°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 45
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "正好四分之一圈",
+      "learning_objective": "认识锐角、直角、钝角、平角和周角。",
+      "narration": {
+        "spoken_text": "转到九十度，得到直角。如果继续转到一百二十度，就超过直角。",
+        "display_text": "90°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 90
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "正好半圈",
+      "learning_objective": "认识锐角、直角、钝角、平角和周角。",
+      "narration": {
+        "spoken_text": "转到一百八十度，两条边方向相反，这叫平角。一个平角等于两个直角。",
+        "display_text": "180°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 180
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "完整的一圈",
+      "learning_objective": "认识锐角、直角、钝角、平角和周角。",
+      "narration": {
+        "spoken_text": "继续同方向旋转一整圈，回到开始的方向。这是三百六十度的周角，不是没有转动。",
+        "display_text": "360°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 360
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

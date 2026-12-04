@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-GEO-003",
+  "questions": [
+    {
+      "question": "量角器中心应对准？",
+      "options": [
+        "角的顶点",
+        "任意边的末端",
+        "90°刻度"
+      ],
+      "correct_index": 0,
+      "explanation": "中心对准公共端点。",
+      "id": "Q1"
+    },
+    {
+      "question": "读刻度从哪里开始？",
+      "options": [
+        "与一条边重合的0°",
+        "固定从外圈",
+        "固定从内圈"
+      ],
+      "correct_index": 0,
+      "explanation": "哪圈的0°与起始边重合就读哪圈。",
+      "id": "Q2"
+    },
+    {
+      "question": "一个钝角可能读成？",
+      "options": [
+        "60°",
+        "90°",
+        "120°"
+      ],
+      "correct_index": 2,
+      "explanation": "钝角大于90°且小于180°。",
+      "id": "Q3"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DIV-001",
+  "questions": [
+    {
+      "question": "23×11=253，大于247，说明商11怎样？",
+      "options": [
+        "太大",
+        "太小",
+        "合适"
+      ],
+      "correct_index": 0,
+      "explanation": "装11箱需要超过247本。",
+      "id": "Q1"
+    },
+    {
+      "question": "247÷23的商与余数？",
+      "options": [
+        "10余17",
+        "11余6",
+        "9余40"
+      ],
+      "correct_index": 0,
+      "explanation": "23×10+17=247且17<23。",
+      "id": "Q2"
+    },
+    {
+      "question": "156÷12等于？",
+      "options": [
+        "12",
+        "13",
+        "14"
+      ],
+      "correct_index": 1,
+      "explanation": "12×13=156。",
+      "id": "Q3"
+    }
+  ]
+}

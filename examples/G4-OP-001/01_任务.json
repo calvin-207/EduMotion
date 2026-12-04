@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-OP-001",
+  "title": "四则混合运算的顺序",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "运算律与混合运算",
+  "duration_seconds": 58,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "掌握含括号与不含括号的运算顺序。"
+  ],
+  "prerequisites": "加减乘除与括号",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DIV-004",
+  "questions": [
+    {
+      "question": "24÷6=4，48÷12等于？",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correct_index": 1,
+      "explanation": "总量和每组同时×2。",
+      "id": "Q1"
+    },
+    {
+      "question": "24÷6=4，48÷6等于？",
+      "options": [
+        "4",
+        "8",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "只将被除数扩大2倍。",
+      "id": "Q2"
+    },
+    {
+      "question": "120÷30可简化为？",
+      "options": [
+        "12÷3",
+        "12÷30",
+        "120÷3"
+      ],
+      "correct_index": 0,
+      "explanation": "两数同时除以10。",
+      "id": "Q3"
+    }
+  ]
+}

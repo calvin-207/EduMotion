@@ -1,0 +1,96 @@
+{
+  "project_id": "G4-NUM-003",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "两个零读两次吗",
+      "learning_objective": "激发思考",
+      "narration": {
+        "spoken_text": "今天我们来读数。三四零五零零零零，如果把每个数字挨个念出来，那是在报号码，不是在读这个数。",
+        "display_text": "3405 | 0000"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "34050000"
+        },
+        "description": "以PlaceValue呈现：3405 | 0000"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S002",
+      "title": "先读万级",
+      "learning_objective": "按数级读亿以内的整数，正确处理连续零和数级末尾零。",
+      "narration": {
+        "spoken_text": "先看万级，三四零五读三千四百零五，再加一个万字。个级全是零，不读。",
+        "display_text": "三千四百零五万"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "34050000"
+        },
+        "description": "以PlaceValue呈现：三千四百零五万"
+      },
+      "estimated_duration_seconds": 13,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S003",
+      "title": "低一级开头的零",
+      "learning_objective": "按数级读亿以内的整数，正确处理连续零和数级末尾零。",
+      "narration": {
+        "spoken_text": "再看三零五零和零四二零。万级读三千零五十万；个级开头缺少千位，要补读一个零，然后读四百二十。",
+        "display_text": "三千零五十万零四百二十"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "30500420"
+        },
+        "description": "以PlaceValue呈现：三千零五十万零四百二十"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S004",
+      "title": "连续零合读一次",
+      "learning_objective": "按数级读亿以内的整数，正确处理连续零和数级末尾零。",
+      "narration": {
+        "spoken_text": "八零零零这一组读八千，加上万。个级是三零零五，读三千零五。三个零不必机械地逐个念。",
+        "display_text": "八千万三千零五"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "80003005"
+        },
+        "description": "以PlaceValue呈现：八千万三千零五"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S005",
+      "title": "读出一个新数",
+      "learning_objective": "迁移验证",
+      "narration": {
+        "spoken_text": "请先读四零零零零零零八。万级是四千，个级只有八，所以读四千万零八。",
+        "display_text": "四千万零八"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "40000008"
+        },
+        "description": "以PlaceValue呈现：四千万零八"
+      },
+      "estimated_duration_seconds": 13,
+      "transition": "在关键数字处停留，切换至下一步"
+    }
+  ]
+}

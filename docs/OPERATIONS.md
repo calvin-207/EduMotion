@@ -1,21 +1,29 @@
 # Operations runbook
 
-## Create a project
-Copy a project brief into 01_任务.json, validate it against schemas/task.schema.json, then create the project workspace. Never infer the textbook edition from grade/location.
+## First-time setup
+1. Install Python 3.11+, Node.js 22.19+, npm, FFmpeg and FFprobe.
+2. Install EduMotion with `pip install -e ".[dev]"`.
+3. Copy `.env.example` to `.env`; set ElevenLabs API key and voice ID locally.
+4. Confirm `HYPERFRAMES_CLI_VERSION=0.10.13`; do not float to latest in a reproducible pipeline.
+5. Provide a licensed local CJK font with `edumotion compose --font-file <font>` if the host does not have a verified Chinese font.
 
-## Run a stage
-1. Check stage prerequisites and current manifest.
-2. Confirm all required inputs exist and upstream states are approved/completed.
-3. Run the responsible WorkBuddy skill.
-4. Validate every output against its schema/checklist.
-5. Record stage state and artifact hash.
-6. Stop at human approval gates.
+## Stage execution
+- Start a stage before running its work.
+- Verify prerequisites and approval states.
+- Execute the responsible WorkBuddy Skill.
+- Validate outputs and complete the stage.
+- Stop at approval gates. Never approve on behalf of a human.
+- Use `edumotion status <project>` after every transition.
 
-## Recover
-- Preserve failed output and logs under the stage's logs directory.
-- Mark failed stage as failed with error summary.
-- Correct the cause, invalidate affected downstream stages, and rerun.
-- Never delete or overwrite the last approved artifact; write revisions with explicit versioning.
+## Recovery
+- Preserve failed output and logs.
+- Use `edumotion fail <project> <stage> "<reason>"` for a running failed stage.
+- Correct the cause, then `edumotion invalidate <project> <stage>` and rerun.
+- If a process crashed and left `.edumotion.lock`, verify no EduMotion process is running before removing the stale lock file.
+- Never overwrite the last approved artifact. TTS refuses overwrite unless the explicit overwrite flag is supplied.
 
 ## Provider outage
 Keep provider-dependent stages blocked; do not create fake MP3/MP4 placeholders. Continue only with independent research/script work where dependencies permit.
+
+## Render acceptance
+Run HyperFrames lint, check and review snapshots before render. After rendering, FFprobe must confirm video/audio streams, expected dimensions, frame rate, duration and A/V drift. Human review must still check pedagogy, formula correctness, CJK font rendering, clipping, pacing and subtitle readability.

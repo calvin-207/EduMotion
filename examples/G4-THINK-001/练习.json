@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-THINK-001",
+  "questions": [
+    {
+      "question": "5分钟烧水、2分钟洗杯、1分钟备茶串行需要？",
+      "options": [
+        "5分钟",
+        "6分钟",
+        "8分钟"
+      ],
+      "correct_index": 2,
+      "explanation": "5+2+1=8。",
+      "id": "Q1"
+    },
+    {
+      "question": "烧水同时完成2+1分钟准备，最少多久？",
+      "options": [
+        "3分钟",
+        "5分钟",
+        "8分钟"
+      ],
+      "correct_index": 1,
+      "explanation": "并行任务的完成时间取较长者。",
+      "id": "Q2"
+    },
+    {
+      "question": "准备阶段5分钟，之后泡茶1分钟，总时间？",
+      "options": [
+        "5分钟",
+        "6分钟",
+        "7分钟"
+      ],
+      "correct_index": 1,
+      "explanation": "有依赖的任务要依次完成。",
+      "id": "Q3"
+    }
+  ]
+}

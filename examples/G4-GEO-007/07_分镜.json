@@ -1,0 +1,98 @@
+{
+  "project_id": "G4-GEO-007",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "按边分类：三边相等",
+      "learning_objective": "按角、边对三角形分类。",
+      "narration": {
+        "spoken_text": "三条边都是四，这个三角形是等边三角形。它也满足至少两边相等，所以属于等腰三角形。",
+        "display_text": "三边：4、4、4"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            4,
+            4,
+            4
+          ],
+          "angles": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "两条边相等",
+      "learning_objective": "按角、边对三角形分类。",
+      "narration": {
+        "spoken_text": "两条边是五，另一条边是六，这是等腰三角形。它的三条边不全相等，因此不是等边三角形。",
+        "display_text": "三边：6、5、5"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            6,
+            5,
+            5
+          ],
+          "angles": false
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "按角分类：直角",
+      "learning_objective": "按角、边对三角形分类。",
+      "narration": {
+        "spoken_text": "三、四、五这组三边组成直角三角形。按角分类时，只看是否有直角、钝角，或三个角都是锐角。",
+        "display_text": "三边：3、4、5"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            3,
+            4,
+            5
+          ],
+          "angles": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "出现一个钝角",
+      "learning_objective": "按角、边对三角形分类。",
+      "narration": {
+        "spoken_text": "三、三、五组成的三角形有一个钝角，属于钝角三角形，同时也是等腰三角形。分类标准不同，名称可以同时成立。",
+        "display_text": "三边：5、3、3"
+      },
+      "visual": {
+        "component": "Triangle",
+        "props": {
+          "sides": [
+            5,
+            3,
+            3
+          ],
+          "angles": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 21,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

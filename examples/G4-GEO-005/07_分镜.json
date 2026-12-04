@@ -1,0 +1,81 @@
+{
+  "project_id": "G4-GEO-005",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "想象铁轨",
+      "learning_objective": "识别平行线和垂线，理解垂直关系。",
+      "narration": {
+        "spoken_text": "在同一平面里，两条直线永远不相交，就叫互相平行。铁轨的直线部分可以帮助想象。",
+        "display_text": "想象铁轨"
+      },
+      "visual": {
+        "component": "ParallelLines",
+        "props": {
+          "kind": "parallel"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "路口的直角",
+      "learning_objective": "识别平行线和垂线，理解垂直关系。",
+      "narration": {
+        "spoken_text": "两条直线相交，形成直角，才称为互相垂直。相交不一定垂直。",
+        "display_text": "路口的直角"
+      },
+      "visual": {
+        "component": "ParallelLines",
+        "props": {
+          "kind": "perpendicular"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "不是所有相交都垂直",
+      "learning_objective": "识别平行线和垂线，理解垂直关系。",
+      "narration": {
+        "spoken_text": "如果相交时形成六十度的角，就没有形成直角。我们必须用九十度来判断垂直。",
+        "display_text": "60°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 60
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "两条判断规则",
+      "learning_objective": "识别平行线和垂线，理解垂直关系。",
+      "narration": {
+        "spoken_text": "平行要看同一平面内的直线是否相交。垂直要看相交时是否形成直角。",
+        "display_text": "垂直：相交成90°"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "平行：同一平面内不相交",
+            "垂直：相交成90°"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

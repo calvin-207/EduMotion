@@ -1,0 +1,81 @@
+{
+  "project_id": "G4-DEC-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "把一张纸当作1",
+      "learning_objective": "理解小数与十进分数的关系。",
+      "narration": {
+        "spoken_text": "把一个正方形平均分成一百个小格。涂十个小格，就是一百份中的十份，也等于十分之一，写作零点一。",
+        "display_text": "10/100 = 0.1"
+      },
+      "visual": {
+        "component": "DecimalGrid",
+        "props": {
+          "hundredths": 10
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 20,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "只涂一个小格",
+      "learning_objective": "理解小数与十进分数的关系。",
+      "narration": {
+        "spoken_text": "一百份中的一份，写成一百分之一，也写成零点零一。这个量比零点一小。",
+        "display_text": "1/100 = 0.01"
+      },
+      "visual": {
+        "component": "DecimalGrid",
+        "props": {
+          "hundredths": 1
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "二十五个小格",
+      "learning_objective": "理解小数与十进分数的关系。",
+      "narration": {
+        "spoken_text": "涂二十五格，表示一百分之二十五。写成小数是零点二五。",
+        "display_text": "25/100 = 0.25"
+      },
+      "visual": {
+        "component": "DecimalGrid",
+        "props": {
+          "hundredths": 25
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "分数和小数是同一个量",
+      "learning_objective": "理解小数与十进分数的关系。",
+      "narration": {
+        "spoken_text": "十分之一等于百分之十，也等于零点一。小数和十进分数是在用不同方式表示同一个量。",
+        "display_text": "1/100 = 0.01"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "1/10 = 10/100 = 0.1",
+            "1/100 = 0.01"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

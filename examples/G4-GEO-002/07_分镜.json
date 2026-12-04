@@ -1,0 +1,82 @@
+{
+  "project_id": "G4-GEO-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "打开一本书",
+      "learning_objective": "认识角的顶点、边和大小。",
+      "narration": {
+        "spoken_text": "把书从合拢到打开，书脊附近像角的顶点，两边张开形成角。图上两条射线的公共端点叫顶点。",
+        "display_text": "45°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 45
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "打开到直角",
+      "learning_objective": "认识角的顶点、边和大小。",
+      "narration": {
+        "spoken_text": "把两条边张得更开，角变成九十度。角的大小取决于两条边张开的程度，不取决于画出的边有多长。",
+        "display_text": "90°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 90
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "张开得更多",
+      "learning_objective": "认识角的顶点、边和大小。",
+      "narration": {
+        "spoken_text": "这个角是一百二十度，比九十度大。我们比较张开的程度，而不是两条边的长度。",
+        "display_text": "120°"
+      },
+      "visual": {
+        "component": "Angle",
+        "props": {
+          "degrees": 120
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "想象把边画长",
+      "learning_objective": "认识角的顶点、边和大小。",
+      "narration": {
+        "spoken_text": "保持两条射线的方向不变，把纸上画出的边延长，角的大小仍不变。",
+        "display_text": "角的大小不变"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "角有1个顶点、2条边",
+            "边的方向不变",
+            "角的大小不变"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

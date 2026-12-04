@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-NUM-002",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "12345678的正确分级是？",
+      "options": [
+        "123|45678",
+        "1234|5678",
+        "12|345|678"
+      ],
+      "correct_index": 1,
+      "explanation": "从右向左每四个数位分一级。"
+    },
+    {
+      "id": "Q2",
+      "question": "30500420的个级是？",
+      "options": [
+        "0420",
+        "4200",
+        "3050"
+      ],
+      "correct_index": 0,
+      "explanation": "最右侧四位是0420。"
+    },
+    {
+      "id": "Q3",
+      "question": "100000000最左边的1属于？",
+      "options": [
+        "个级",
+        "万级",
+        "亿级"
+      ],
+      "correct_index": 2,
+      "explanation": "右边已有两个完整的四位数级。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-THINK-002",
+  "questions": [
+    {
+      "question": "5只全按鸡算有几条腿？",
+      "options": [
+        "10",
+        "14",
+        "20"
+      ],
+      "correct_index": 0,
+      "explanation": "5×2=10。",
+      "id": "Q1"
+    },
+    {
+      "question": "每把一只鸡换成兔，多几条腿？",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "4−2=2。",
+      "id": "Q2"
+    },
+    {
+      "question": "5个头14条腿，鸡兔各几只？",
+      "options": [
+        "鸡2兔3",
+        "鸡3兔2",
+        "鸡4兔1"
+      ],
+      "correct_index": 1,
+      "explanation": "(14−10)÷2=2只兔，其余3只鸡。",
+      "id": "Q3"
+    }
+  ]
+}

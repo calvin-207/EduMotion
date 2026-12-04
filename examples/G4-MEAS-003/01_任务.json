@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-MEAS-003",
+  "title": "怎样选择面积单位",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "面积单位与测量",
+  "duration_seconds": 65,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "结合对象大小选择面积单位。"
+  ],
+  "prerequisites": "认识平方米、公顷、平方千米",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

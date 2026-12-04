@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-NUM-005",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "99999与100000谁大？",
+      "options": [
+        "99999",
+        "100000",
+        "一样大"
+      ],
+      "correct_index": 1,
+      "explanation": "正整数位数更多的更大。"
+    },
+    {
+      "id": "Q2",
+      "question": "4567800与4576800第一个不同的数位？",
+      "options": [
+        "千位",
+        "万位",
+        "十万位"
+      ],
+      "correct_index": 1,
+      "explanation": "最高两位相同，万位6与7不同。"
+    },
+    {
+      "id": "Q3",
+      "question": "6200000与6199999谁大？",
+      "options": [
+        "6200000",
+        "6199999",
+        "一样大"
+      ],
+      "correct_index": 0,
+      "explanation": "十万位2大于1。"
+    }
+  ]
+}

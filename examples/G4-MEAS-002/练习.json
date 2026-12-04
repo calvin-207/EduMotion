@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MEAS-002",
+  "questions": [
+    {
+      "question": "1平方千米是多少平方米？",
+      "options": [
+        "1000",
+        "1000000",
+        "10000"
+      ],
+      "correct_index": 1,
+      "explanation": "1000米×1000米=1000000平方米。",
+      "id": "Q1"
+    },
+    {
+      "question": "1平方千米等于多少公顷？",
+      "options": [
+        "10",
+        "100",
+        "1000"
+      ],
+      "correct_index": 1,
+      "explanation": "1000000÷10000=100。",
+      "id": "Q2"
+    },
+    {
+      "question": "2平方千米等于多少公顷？",
+      "options": [
+        "200",
+        "20",
+        "2000"
+      ],
+      "correct_index": 0,
+      "explanation": "2×100=200。",
+      "id": "Q3"
+    }
+  ]
+}

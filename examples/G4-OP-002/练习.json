@@ -1,0 +1,37 @@
+{
+  "project_id": "G4-OP-002",
+  "questions": [
+    {
+      "question": "27+73与73+27体现？",
+      "options": [
+        "交换律",
+        "分配律",
+        "商不变"
+      ],
+      "correct_index": 0,
+      "explanation": "改变加数位置。",
+      "id": "Q1"
+    },
+    {
+      "question": "27+40+73怎样凑整？",
+      "options": [
+        "先算27+73",
+        "先算40+73",
+        "把73减去"
+      ],
+      "correct_index": 0,
+      "explanation": "27+73=100。",
+      "id": "Q2"
+    },
+    {
+      "question": "10−3可以交换成3−10吗？",
+      "options": [
+        "可以",
+        "不可以"
+      ],
+      "correct_index": 1,
+      "explanation": "减法不满足加法交换律。",
+      "id": "Q3"
+    }
+  ]
+}

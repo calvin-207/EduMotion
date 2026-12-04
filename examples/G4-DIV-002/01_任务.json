@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DIV-002",
+  "title": "不计算，怎样判断商的位数",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "整数除法",
+  "duration_seconds": 69,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "通过被除数前几位与除数比较判断商的位数。"
+  ],
+  "prerequisites": "整数位值及除法",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

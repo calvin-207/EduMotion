@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-NUM-005",
+  "title": "比较大数，不必把所有数字都看完",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识",
+  "duration_seconds": 76,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "先比较整数位数；位数相同时，从最高位开始比较。"
+  ],
+  "prerequisites": "认识整数数位。",
+  "scope": "独立微课，教材版本未核对",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MEAS-001",
+  "questions": [
+    {
+      "question": "1公顷等于多少平方米？",
+      "options": [
+        "100",
+        "1000",
+        "10000"
+      ],
+      "correct_index": 2,
+      "explanation": "100×100=10000平方米。",
+      "id": "Q1"
+    },
+    {
+      "question": "边长100米的正方形面积？",
+      "options": [
+        "100米",
+        "1公顷",
+        "100公顷"
+      ],
+      "correct_index": 1,
+      "explanation": "面积为10000平方米。",
+      "id": "Q2"
+    },
+    {
+      "question": "3公顷是多少平方米？",
+      "options": [
+        "30000",
+        "3000",
+        "300"
+      ],
+      "correct_index": 0,
+      "explanation": "3×10000=30000。",
+      "id": "Q3"
+    }
+  ]
+}

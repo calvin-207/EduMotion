@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-NUM-004",
+  "title": "听到大数，怎样写得一个零都不错？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识",
+  "duration_seconds": 70,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "先写万级、再写个级，用0占位并检查数位。"
+  ],
+  "prerequisites": "认识数级并会读万以内数。",
+  "scope": "独立微课，教材版本未核对",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["schema_version","provider","voice_id","model_id","text","alignment","audio_sha256"],
+  "properties":{
+    "schema_version":{"type":"integer","const":1},
+    "provider":{"type":"string","const":"elevenlabs"},
+    "voice_id":{"type":"string","minLength":1},
+    "model_id":{"type":"string","minLength":1},
+    "text":{"type":"string","minLength":1},
+    "audio_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "audio_duration_seconds":{"type":"number","exclusiveMinimum":0},
+    "alignment":{
+      "type":"object",
+      "required":["characters","character_start_times_seconds","character_end_times_seconds"],
+      "properties":{
+        "characters":{"type":"array","items":{"type":"string"}},
+        "character_start_times_seconds":{"type":"array","items":{"type":"number","minimum":0}},
+        "character_end_times_seconds":{"type":"array","items":{"type":"number","minimum":0}}
+      },
+      "additionalProperties":true
+    }
+  },
+  "additionalProperties":true
+}

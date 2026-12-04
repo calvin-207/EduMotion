@@ -1,0 +1,37 @@
+{
+  "project_id": "G4-GEO-006",
+  "questions": [
+    {
+      "question": "两组对边分别平行的是？",
+      "options": [
+        "梯形",
+        "平行四边形",
+        "三角形"
+      ],
+      "correct_index": 1,
+      "explanation": "定义要求两组对边分别平行。",
+      "id": "Q1"
+    },
+    {
+      "question": "只有一组对边平行的是？",
+      "options": [
+        "长方形",
+        "梯形",
+        "正方形"
+      ],
+      "correct_index": 1,
+      "explanation": "这里采用小学常用的排他式梯形定义。",
+      "id": "Q2"
+    },
+    {
+      "question": "长方形是特殊的平行四边形吗？",
+      "options": [
+        "是",
+        "否"
+      ],
+      "correct_index": 0,
+      "explanation": "长方形两组对边分别平行。",
+      "id": "Q3"
+    }
+  ]
+}

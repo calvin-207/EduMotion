@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-GEO-008",
+  "title": "为什么有些三根小棒围不成三角形？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "图形与几何",
+  "duration_seconds": 67,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解任意两边之和大于第三边。"
+  ],
+  "prerequisites": "认识三角形与加法",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

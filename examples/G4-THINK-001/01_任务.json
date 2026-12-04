@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-THINK-001",
+  "title": "怎样安排顺序，才能少等几分钟？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "数学思维与拓展",
+  "duration_seconds": 73,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "用列表或流程图寻找较优安排。"
+  ],
+  "prerequisites": "认识时间和加法",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,113 @@
+{
+  "project_id": "G4-DATA-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "三个人的积木",
+      "learning_objective": "理解平均数表示一组数据的平均水平。",
+      "narration": {
+        "spoken_text": "三个人分别有两块、四块、六块积木。每个人的数量不同。假如重新平均分，每人会得到多少？",
+        "display_text": "三个人的积木"
+      },
+      "visual": {
+        "component": "BarChart",
+        "props": {
+          "values": [
+            2,
+            4,
+            6
+          ],
+          "labels": [
+            "甲",
+            "乙",
+            "丙"
+          ],
+          "unit": "块"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "平均分成三份",
+      "learning_objective": "理解平均数表示一组数据的平均水平。",
+      "narration": {
+        "spoken_text": "把积木合起来共十二块，再平均分给三人，每人四块。平均数表示这组数据的平均水平。",
+        "display_text": "平均分成三份"
+      },
+      "visual": {
+        "component": "MeanModel",
+        "props": {
+          "values": [
+            2,
+            4,
+            6
+          ],
+          "labels": [
+            "甲",
+            "乙",
+            "丙"
+          ],
+          "unit": "块"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "先求和，再除以个数",
+      "learning_objective": "理解平均数表示一组数据的平均水平。",
+      "narration": {
+        "spoken_text": "求平均数时，用数据总和除以数据的个数。平均数不一定就是某个实际数据。",
+        "display_text": "12 ÷ 3 = 4"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "(2 + 4 + 6) ÷ 3",
+            "12 ÷ 3 = 4"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "平均数也可能不在数据中",
+      "learning_objective": "理解平均数表示一组数据的平均水平。",
+      "narration": {
+        "spoken_text": "四个数据是一、三、五、七，总和十六，除以四得到四。原来的数据中并没有四。",
+        "display_text": "平均数也可能不在数据中"
+      },
+      "visual": {
+        "component": "MeanModel",
+        "props": {
+          "values": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "labels": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "unit": "个"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

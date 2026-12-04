@@ -1,0 +1,118 @@
+{
+  "project_id": "G4-THINK-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "把事情排成一条线",
+      "learning_objective": "用列表或流程图寻找较优安排。",
+      "narration": {
+        "spoken_text": "假设烧水五分钟，洗杯两分钟，准备茶叶一分钟。如果全部串行，总共需要八分钟。",
+        "display_text": "把事情排成一条线"
+      },
+      "visual": {
+        "component": "FlowDiagram",
+        "props": {
+          "lanes": [
+            [
+              [
+                "烧水",
+                5
+              ],
+              [
+                "洗杯",
+                2
+              ],
+              [
+                "准备茶叶",
+                1
+              ]
+            ]
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "利用等待时间",
+      "learning_objective": "用列表或流程图寻找较优安排。",
+      "narration": {
+        "spoken_text": "水烧着的时候，可以在安全条件下由成人照看，同时洗杯和准备茶叶。烧水五分钟与另两件事三分钟并行，总时间是五分钟。",
+        "display_text": "利用等待时间"
+      },
+      "visual": {
+        "component": "FlowDiagram",
+        "props": {
+          "lanes": [
+            [
+              [
+                "烧水（成人照看）",
+                5
+              ]
+            ],
+            [
+              [
+                "洗杯",
+                2
+              ],
+              [
+                "准备茶叶",
+                1
+              ]
+            ]
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 23,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "不是任何事情都能并行",
+      "learning_objective": "用列表或流程图寻找较优安排。",
+      "narration": {
+        "spoken_text": "需要热水之后才能泡茶。如果泡茶需要一分钟，那就必须等烧水完成，再加一分钟。",
+        "display_text": "总计6分钟"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "并行准备：5分钟",
+            "泡茶：1分钟",
+            "总计6分钟"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "安排前先问三个问题",
+      "learning_objective": "用列表或流程图寻找较优安排。",
+      "narration": {
+        "spoken_text": "哪些事情必须先做？哪些能安全地同时做？总时间由哪条最长的必要任务链决定？",
+        "display_text": "检查安全与总用时"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "找前后依赖",
+            "找可并行任务",
+            "检查安全与总用时"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

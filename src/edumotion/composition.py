@@ -32,29 +32,43 @@ def _visual_markup(scene: dict[str, Any]) -> str:
     display = scene.get("narration", {}).get("display_text", "")
 
     if component == "PlaceValue":
-        raw = "".join(char for char in str(props.get("focus", "100000000")) if char.isdigit())
-        raw = raw or "100000000"
+        raw = str(props.get("focus", "100000000"))
+        if not re.fullmatch(r"[0-9]{1,12}", raw) or (len(raw) > 1 and raw.startswith("0")):
+            raise CompositionError("PlaceValue requires a nonnegative integer of up to 12 digits")
         groups = []
-        while raw:
-            groups.insert(0, raw[-4:])
-            raw = raw[:-4]
+        remaining = raw
+        while remaining:
+            groups.insert(0, remaining[-4:])
+            remaining = remaining[:-4]
         labels = ["个级", "万级", "亿级"]
         markup = []
         for index, value in enumerate(reversed(groups)):
-            group_label = labels[index] if index < len(labels) else f"更高数级{index + 1}"
-            digits = value if index == 0 else value.zfill(4)
             markup.append(
-                f'<div class="number-group"><span class="group-label">{_esc(group_label)}</span>'
-                f'<strong class="number-digits">{_esc(digits)}</strong></div>'
+                f'<div class="number-group"><span class="group-label">{labels[index]}</span>'
+                f'<strong class="number-digits">{_esc(value)}</strong></div>'
             )
         markup.reverse()
+        caption = " | ".join(groups)
+        if raw == "100000000":
+            caption += " = 一亿"
         return (
             '<div class="place-value"><div class="place-groups">' + "".join(markup)
             + '</div><div class="number-meaning">从右往左，每四个数位分成一级</div>'
-            '<div class="visual-caption">1 | 0000 | 0000 = 一亿</div></div>'
+            f'<div class="visual-caption">{_esc(caption)}</div></div>'
         )
 
-    if component in {"TenThousandGrid", "AreaModel"}:
+    if component in {"DigitTable", "CompareNumbers", "NumberLine", "MathSteps", "UnitExchange"}:
+        from .math_visuals import render_math_visual
+        return render_math_visual(component, props)
+
+    if component in {"AreaModel", "ArithmeticLongMultiplication", "ArithmeticLongDivision", "GeometryLine", "Angle", "Triangle", "ParallelLines", "BarChart", "MeanModel", "DecimalGrid", "UnitConversion", "FlowDiagram", "BalanceModel", "Protractor", "TriangleAngleSum", "DecimalPlace", "DecimalCompare", "DecimalArithmetic"}:
+        from .topic_visuals import render_topic_visual
+        return render_topic_visual(component, props)
+
+    if component == "TenThousandGrid":
+        expected = {"groups": 100, "items_per_group": 100, "value_per_item": 10000, "total": 100000000}
+        if any(props.get(key, value) != value for key, value in expected.items()):
+            raise CompositionError("TenThousandGrid represents exactly one hundred million")
         clusters = "".join('<div class="cluster">100万</div>' for _ in range(100))
         dots = "".join('<i class="mini-dot"></i>' for _ in range(100))
         return (
@@ -68,25 +82,35 @@ def _visual_markup(scene: dict[str, Any]) -> str:
             '<span>每个小点代表1万</span></div></div>'
         )
 
-    if component in {"DailyCountCalendar", "NumberLine"}:
+    if component == "DailyCountCalendar":
         days = int(props.get("days", props.get("value", 10000)))
-        years = float(props.get("years", days / 365))
+        years = days / 365
+        if days <= 0 or abs(float(props.get("years", years)) - years) > 0.05:
+            raise CompositionError("inconsistent days-to-years estimate")
         bars = "".join('<i></i>' for _ in range(10))
+        year_label = f"{years:.1f}"
+        if not props.get("show_years", True):
+            return ('<div class="time-model"><div class="time-number">'
+                    f'{days:,}<small>天</small></div><div class="time-bars">{bars}</div>'
+                    '<div class="visual-caption">十段等长时间，每段是总天数的十分之一</div></div>')
         return (
             '<div class="time-model"><div class="time-number">'
             f'{_esc(format(days, ","))}<small>天</small></div>'
             '<div class="time-bars">' + bars + '</div>'
-            f'<div class="time-equation">{_esc(format(days, ","))} ÷ 365 ≈ {_esc(f"{years:.1f}")} 年</div>'
-            '<div class="visual-caption">假设每天数1万粒，全年每天都数，不中断</div></div>'
+            f'<div class="time-equation">{_esc(format(days, ","))}天 ≈ {_esc(year_label)} 年</div>'
+            '<div class="visual-caption">按一年365天估算，忽略闰年</div></div>'
         )
 
     if component == "Clock":
         seconds = int(props.get("seconds", 100000000))
-        years = float(props.get("years", seconds / (365 * 24 * 60 * 60)))
+        years = seconds / (365 * 24 * 60 * 60)
+        if seconds <= 0 or abs(float(props.get("years", years)) - years) > 0.005:
+            raise CompositionError("inconsistent seconds-to-years estimate")
+        year_label = f"{years:.2f}"
         return (
             '<div class="clock-model"><div class="clock-number">'
             f'{_esc(format(seconds, ","))}</div><div class="clock-unit">秒</div>'
-            f'<div class="clock-result">≈ {_esc(f"{years:.2f}")} 年</div>'
+            f'<div class="clock-result">≈ {_esc(year_label)} 年</div>'
             '<div class="visual-caption">每秒数一个数，连续不停地数</div></div>'
         )
 
@@ -112,15 +136,133 @@ def _visual_markup(scene: dict[str, Any]) -> str:
         )
         return f'<div class="summary-card"><ol>{rows}</ol></div>'
 
-    if component in {"Angle", "Triangle", "ParallelLines", "BarChart", "ShoppingTotal"}:
-        return (
-            f'<div class="concept-visual"><div class="concept-icon">{_esc(component)}</div>'
-            f'<div class="visual-caption">{_esc(display)}</div></div>'
-        )
+    if component != "ConceptCard":
+        raise CompositionError(f"unimplemented mathematical component: {component}")
     return (
         '<div class="concept-visual"><div class="concept-icon">数学探索</div>'
         f'<div class="visual-caption">{_esc(display or component)}</div></div>'
     )
+
+
+
+def build_storyboard_preview(
+    storyboard: dict[str, Any],
+    output_path: Path,
+    style_tokens: dict[str, Any] | None = None,
+    exercises: list[dict[str, Any]] | None = None,
+) -> Path:
+    """Create a no-audio HTML review page so visuals can be approved before paid TTS."""
+    scenes = storyboard.get("scenes", [])
+    if not scenes:
+        raise CompositionError("storyboard preview requires at least one scene")
+    cards = []
+    for index, scene in enumerate(scenes, start=1):
+        narration = scene.get("narration", {})
+        visual = scene.get("visual", {})
+        cards.append(
+            '<article class="scene-card">'
+            f'<header><span class="scene-number">{index:02d}</span><div><h2>{_esc(scene.get("title", ""))}</h2>'
+            f'<p class="objective">{_esc(scene.get("learning_objective", ""))}</p></div></header>'
+            f'<div class="visual-stage">{_visual_markup(scene)}</div>'
+            f'<p class="display-text">{_esc(narration.get("display_text", ""))}</p>'
+            f'<details><summary>查看本幕旁白</summary><p class="spoken-text">{_esc(narration.get("spoken_text", ""))}</p></details>'
+            f'<p class="visual-note">{_esc(visual.get("description", ""))}</p>'
+            '</article>'
+        )
+    tokens = style_tokens or {}
+    colors = tokens.get("colors", {})
+    background = _esc(colors.get("background", "#F5F7FF"))
+    primary = _esc(colors.get("primary", "#356AE6"))
+    accent = _esc(colors.get("secondary", "#FFC857"))
+    ink = _esc(colors.get("text", "#17233B"))
+    font = _esc(tokens.get("typography", {}).get("font_family", "Noto Sans SC"))
+    style = """
+:root{color-scheme:light;--bg:__BG__;--primary:__PRIMARY__;--accent:__ACCENT__;--ink:__INK__}
+*{box-sizing:border-box}
+body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font-family:"__FONT__","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:30px;margin:0 0 8px}
+.lead{color:#66718a;margin:0 0 24px}
+.scene-card{background:#fff;border:1px solid #e3e9f4;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px rgba(25,45,90,.05)}
+.scene-card header{display:flex;align-items:center;gap:16px}
+.scene-number{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#edf2ff;color:var(--primary);font-weight:900}
+h2{margin:0;font-size:23px}.objective{margin:4px 0 0;color:#66718a}
+.visual-stage{min-height:290px;margin:20px 0 12px;padding:24px;border-radius:16px;background:linear-gradient(140deg,#f7f9ff,#eef3ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.display-text{font-size:26px;font-weight:900;color:var(--primary);text-align:center}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.spoken-text{line-height:1.8;background:#f7f9fd;padding:14px;border-radius:10px}
+.visual-note{font-size:14px;color:#66718a}
+.place-value,.big-number-model,.time-model,.quiz-card,.summary-card{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.place-groups{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap}
+.number-group{min-width:150px;padding:18px;border-radius:14px;background:#edf2ff;display:flex;flex-direction:column;gap:8px;text-align:center}
+.group-label{font-size:16px;color:#65728c;font-weight:700}
+.number-digits{font-size:42px;letter-spacing:.12em;color:var(--primary);font-weight:900}
+.number-meaning{font-size:20px;font-weight:750}
+.visual-caption{font-size:16px;color:#66718a;text-align:center}
+.big-number-model{flex-direction:row;justify-content:center;gap:30px;flex-wrap:wrap}
+.cluster-area{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cluster-grid{display:grid;grid-template-columns:repeat(10,minmax(32px,48px));gap:4px}
+.cluster{height:32px;border-radius:5px;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:11px;font-weight:800}
+.model-math{font-size:24px;font-weight:900}
+.zoom-panel{min-width:190px;padding:18px;border:2px solid #e5eaf5;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}
+.zoom-title{font-size:16px;font-weight:800;color:#66718a}
+.mini-grid{display:grid;grid-template-columns:repeat(10,8px);gap:3px;padding:10px;background:#eef3ff;border-radius:8px}
+.mini-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.zoom-panel strong{font-size:18px;color:var(--primary)}.zoom-panel span{font-size:14px;color:#66718a}
+.time-number{font-size:60px;font-weight:900;color:var(--primary)}.time-number small{font-size:22px;margin-left:8px}
+.time-bars{display:grid;grid-template-columns:repeat(10,42px);gap:6px}.time-bars i{height:20px;border-radius:5px;background:linear-gradient(90deg,#356ae6,#83a4f5)}
+.time-equation{font-size:26px;font-weight:850}
+.clock-model{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:12px;color:var(--primary)}
+.clock-number{font-size:56px;font-weight:900}.clock-unit{font-size:24px;font-weight:800}
+.clock-result{width:100%;font-size:32px;font-weight:900;color:var(--ink);text-align:center}
+.quiz-card{padding:12px}.quiz-label{font-size:17px;color:var(--primary);font-weight:900}
+.quiz-question{font-size:28px;line-height:1.4;font-weight:850;text-align:center}
+.quiz-choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.quiz-choice{padding:10px 18px;border-radius:12px;background:#edf2ff;color:var(--primary);font-size:18px;font-weight:850}
+.quiz-answer{font-size:20px;color:#16865c;font-weight:900}
+.summary-card ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.summary-card li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800}
+.summary-card li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:15px}
+@media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{font-size:8px;height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
+""".replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__FONT__", font)
+    learning_header = ""
+    learning_footer = ""
+    heading = _esc(storyboard.get("title", storyboard.get("project_id", "EduMotion")))
+    lead = "无音频分镜预览：审核数学图示、画面与旁白。"
+    if exercises is not None:
+        from .learning_preview import learning_controls
+        learning_header, learning_footer = learning_controls(exercises)
+        lead = "学习预览 · 观察图形，读懂讲解，自己完成挑战。此版未配音，尚待教学审核。"
+        cards = [card.replace("<details>", "<details open>") for card in cards]
+        style += """
+body{padding:24px 16px}.scene-card[hidden],.practice[hidden]{display:none}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;flex-wrap:wrap}
+.navbar button,.practice button{font:inherit;color:var(--ink);background:white;border:1px solid #c9d6ed;border-radius:12px;padding:12px 18px;cursor:pointer}
+.navbar button:disabled{opacity:.4;cursor:default}.navbar button:focus-visible,.practice button:focus-visible{outline:3px solid #d58a00}
+.practice button{display:block;text-align:left;margin:8px 0;width:100%}
+.practice button[aria-pressed=true]{outline:3px solid var(--primary)}
+.practice{background:white;border:1px solid #dce5f4;padding:22px;border-radius:18px;margin:18px 0}
+.practice fieldset{border:0;border-top:1px solid #dce5f4;margin:20px 0;padding:14px 0 0;min-width:0}
+.practice legend{font-weight:800;padding:0 4px}.feedback{min-height:1.6em;line-height:1.5}
+.visual-stage{min-height:230px}.visual-stage svg{max-width:100%;height:auto}
+.cluster-area{max-width:100%}.cluster-grid{grid-template-columns:repeat(10,minmax(0,1fr));width:min(480px,100%)}
+.time-bars{grid-template-columns:repeat(10,minmax(0,1fr));width:min(480px,100%)}
+@media(max-width:700px){.number-group{min-width:84px;padding:10px}.number-digits{font-size:24px}.place-groups{gap:6px}.visual-stage{min-height:150px}.time-number,.clock-number{font-size:36px}.time-equation{font-size:20px}.cluster{font-size:8px}.model-math{font-size:18px}.scene-card h2{font-size:20px}.summary-card li{font-size:17px}.clock-result{font-size:24px}}
+"""
+    document = (
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{_esc(storyboard.get("project_id", "EduMotion"))} · 分镜预览</title>'
+        f'<style>{style}</style></head><body><main>'
+        f'<h1>{heading} · {"学习预览" if exercises is not None else "分镜视觉预览"}</h1>'
+        f'<p class="lead">{_esc(lead)}</p>'
+        + learning_header + "".join(cards) + learning_footer
+        + '</main></body></html>'
+    )
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(document, encoding="utf-8")
+    return target
 
 
 class HyperFramesCompositionBuilder:
@@ -202,9 +344,51 @@ class HyperFramesCompositionBuilder:
                 f'<div class="objective">{_esc(objective)}</div>'
                 '</section>'
             )
+            component = scene.get("visual", {}).get("component")
             animation_lines.append(
                 f'tl.fromTo("#{element_id}",{{opacity:0,y:28}},'
                 f'{{opacity:1,y:0,duration:0.48,ease:"power2.out"}},{_fmt(start)});'
+            )
+            if component == "PlaceValue":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .number-group",{{opacity:0,y:16}},'
+                    f'{{opacity:1,y:0,duration:0.35,stagger:0.18,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.35)});'
+                )
+            elif component == "TenThousandGrid":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .cluster",{{opacity:0.18,scale:0.82}},'
+                    f'{{opacity:1,scale:1,duration:0.24,stagger:0.006,ease:"back.out(1.2)"}},'
+                    f'{_fmt(start + 0.35)});'
+                    f'tl.fromTo("#{element_id} .mini-dot",{{opacity:0,scale:0}},'
+                    f'{{opacity:1,scale:1,duration:0.16,stagger:0.008,ease:"back.out(1.6)"}},'
+                    f'{_fmt(start + 0.55)});'
+                )
+            elif component == "DailyCountCalendar":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .time-bars i",{{scaleX:0,transformOrigin:"left center"}},'
+                    f'{{scaleX:1,duration:0.32,stagger:0.08,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.4)});'
+                )
+            elif component == "Clock":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .clock-number",{{scale:0.88,opacity:0}},'
+                    f'{{scale:1,opacity:1,duration:0.55,ease:"back.out(1.5)"}},'
+                    f'{_fmt(start + 0.35)});'
+                )
+            elif component == "QuizPrompt":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .quiz-choice",{{opacity:0,y:12}},'
+                    f'{{opacity:1,y:0,duration:0.28,stagger:0.16,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.5)});'
+                )
+            elif component == "SummaryCard":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .summary-card li",{{opacity:0,x:-16}},'
+                    f'{{opacity:1,x:0,duration:0.35,stagger:0.28,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.4)});'
+                )
+            animation_lines.append(
                 f'tl.to("#{element_id}",{{opacity:0,duration:0.24,ease:"power1.in"}},'
                 f'{_fmt(max(start, end - 0.24))});'
             )
@@ -235,12 +419,12 @@ class HyperFramesCompositionBuilder:
 {font_css}
 :root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};}}
 *{{box-sizing:border-box}}
-html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}","Microsoft YaHei","PingFang SC",sans-serif}}
+html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 80% 15%,#ffffff 0%,var(--bg) 58%,#e9efff 100%)}}
 .scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
 .scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
 h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
-.visual-stage{{width:78%;height:42%;display:flex;align-items:center;justify-content:center;border-radius:2.2vw;background:rgba(255,255,255,.88);box-shadow:0 1.2vw 3vw rgba(40,70,130,.10);padding:2.2vw;margin-bottom:2.4vh}}
+.visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:2.2vw;background:rgba(255,255,255,.88);box-shadow:0 1.2vw 3vw rgba(40,70,130,.10);padding:2.2vw;margin-bottom:2.4vh}}
 .display-text{{font-size:2.8vw;line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
 .objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
@@ -253,7 +437,7 @@ h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spa
 .big-number-model{{flex-direction:row;justify-content:center;gap:2.5vw}}
 .cluster-area{{display:flex;flex-direction:column;align-items:center;gap:.8vh}}
 .cluster-grid{{display:grid;grid-template-columns:repeat(10,3.4vw);gap:.22vw}}
-.cluster{{height:2.45vw;border-radius:.28vw;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:.85vw;font-weight:800}}
+.cluster{{height:1.55vw;border-radius:.28vw;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:.82vw;font-weight:800}}
 .model-math{{font-size:2vw;font-weight:900;color:var(--ink)}}
 .zoom-panel{{min-width:14vw;padding:1.2vw;border:2px solid #e5eaf5;border-radius:1vw;background:#fff;display:flex;flex-direction:column;align-items:center;gap:.8vh}}
 .zoom-title{{font-size:1.35vw;font-weight:800;color:#66718a}}

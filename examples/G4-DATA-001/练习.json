@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DATA-001",
+  "questions": [
+    {
+      "question": "哪组读书最多？",
+      "options": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "correct_index": 2,
+      "explanation": "丙组8本，高于6和4。",
+      "id": "Q1"
+    },
+    {
+      "question": "丙比乙多几本？",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correct_index": 1,
+      "explanation": "8−4=4。",
+      "id": "Q2"
+    },
+    {
+      "question": "三个小组共多少本？",
+      "options": [
+        "14",
+        "18",
+        "20"
+      ],
+      "correct_index": 1,
+      "explanation": "6+4+8=18。",
+      "id": "Q3"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+version: 2
+stages:
+  task:
+    depends_on: []
+    required: [01_任务.json]
+    approval: false
+    validators:
+      - {artifact: 01_任务.json, schema: schemas/task.schema.json}
+  research:
+    depends_on: [task]
+    required: [02_资源.md]
+    approval: false
+  questions:
+    depends_on: [research]
+    required: [03_疑问.md]
+    approval: false
+  script:
+    depends_on: [questions]
+    required: [04_初稿.md]
+    approval: false
+  review:
+    depends_on: [script]
+    required: [05_改稿.html, 05_审核意见.json]
+    approval: true
+    approval_artifact: 05_审核意见.json
+    validators:
+      - {artifact: 05_审核意见.json, schema: schemas/review.schema.json}
+  final_script:
+    depends_on: [review]
+    required: [06_定稿.md]
+    approval: true
+  storyboard:
+    depends_on: [final_script]
+    required: [07_分镜.json, 07_分镜预览.html, 07_分镜审核.json]
+    approval: true
+    approval_artifact: 07_分镜审核.json
+    validators:
+      - {artifact: 07_分镜.json, schema: schemas/storyboard.schema.json}
+      - {artifact: 07_分镜审核.json, schema: schemas/review.schema.json}
+  voice:
+    depends_on: [storyboard]
+    required: [08_旁白.mp3, 08_旁白原始对齐.json]
+    approval: false
+    validators:
+      - {artifact: 08_旁白原始对齐.json, schema: schemas/alignment.schema.json}
+  alignment:
+    depends_on: [voice]
+    required: [08_旁白对齐.json]
+    approval: false
+    validators:
+      - {artifact: 08_旁白对齐.json, schema: schemas/alignment.schema.json}
+  timeline:
+    depends_on: [alignment]
+    required: [09_时间轴.json, 09_字幕.srt]
+    approval: false
+    validators:
+      - {artifact: 09_时间轴.json, schema: schemas/timeline.schema.json}
+  animation:
+    depends_on: [timeline]
+    required: [10_hyperframes/index.html, 10_hyperframes/package.json, 10_hyperframes/assets/voiceover.mp3]
+    approval: true
+  render:
+    depends_on: [animation]
+    required: [11_预览.mp4]
+    approval: false
+  inspection:
+    depends_on: [render]
+    required: [11_质检.json]
+    approval: false
+    validators:
+      - {artifact: 11_质检.json, schema: schemas/quality.schema.json}
+    required_status: {artifact: 11_质检.json, field: status, equals: needs_human_review}
+  delivery:
+    depends_on: [inspection]
+    required: [output/成片.mp4, output/字幕.srt, output/封面.png]
+    approval: true

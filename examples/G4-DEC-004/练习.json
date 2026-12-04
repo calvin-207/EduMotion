@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DEC-004",
+  "questions": [
+    {
+      "question": "12.5+3.75等于？",
+      "options": [
+        "15.80",
+        "16.25",
+        "16.75"
+      ],
+      "correct_index": 1,
+      "explanation": "12.50+3.75=16.25。",
+      "id": "Q1"
+    },
+    {
+      "question": "8.2−3.45等于？",
+      "options": [
+        "4.75",
+        "5.25",
+        "4.85"
+      ],
+      "correct_index": 0,
+      "explanation": "8.20−3.45=4.75。",
+      "id": "Q2"
+    },
+    {
+      "question": "小数加减法对齐什么？",
+      "options": [
+        "末尾数字",
+        "小数点",
+        "最高位"
+      ],
+      "correct_index": 1,
+      "explanation": "小数点对齐保证相同数位对齐。",
+      "id": "Q3"
+    }
+  ]
+}

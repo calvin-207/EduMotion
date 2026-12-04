@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-DEC-001",
+  "questions": [
+    {
+      "question": "1/10写成小数是？",
+      "options": [
+        "0.01",
+        "0.1",
+        "1.0"
+      ],
+      "correct_index": 1,
+      "explanation": "十分之一为0.1。",
+      "id": "Q1"
+    },
+    {
+      "question": "25/100是？",
+      "options": [
+        "0.25",
+        "2.5",
+        "25"
+      ],
+      "correct_index": 0,
+      "explanation": "25个百分之一。",
+      "id": "Q2"
+    },
+    {
+      "question": "0.01是几个百分之一？",
+      "options": [
+        "1个",
+        "10个",
+        "100个"
+      ],
+      "correct_index": 0,
+      "explanation": "0.01=1/100。",
+      "id": "Q3"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "project_id": "G4-DATA-003",
+  "questions": [
+    {
+      "question": "只比较总数，谁更多？",
+      "options": [
+        "甲",
+        "乙"
+      ],
+      "correct_index": 1,
+      "explanation": "15>12。",
+      "id": "Q1"
+    },
+    {
+      "question": "甲组12本、3人，人均？",
+      "options": [
+        "3本",
+        "4本",
+        "6本"
+      ],
+      "correct_index": 1,
+      "explanation": "12÷3=4。",
+      "id": "Q2"
+    },
+    {
+      "question": "甲组平均4本，能说明每个人都读4本吗？",
+      "options": [
+        "能",
+        "不能"
+      ],
+      "correct_index": 1,
+      "explanation": "平均数不能代表每个人。",
+      "id": "Q3"
+    }
+  ]
+}

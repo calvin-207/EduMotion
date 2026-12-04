@@ -1,0 +1,111 @@
+{
+  "project_id": "G4-DATA-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "三组的阅读记录",
+      "learning_objective": "理解横轴、纵轴、单位和刻度。",
+      "narration": {
+        "spoken_text": "这是一个自编的阅读例子。甲组读六本，乙组读四本，丙组读八本。横轴表示不同小组，纵轴表示本数。",
+        "display_text": "三组的阅读记录"
+      },
+      "visual": {
+        "component": "BarChart",
+        "props": {
+          "values": [
+            6,
+            4,
+            8
+          ],
+          "labels": [
+            "甲",
+            "乙",
+            "丙"
+          ],
+          "unit": "本"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 20,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "看懂刻度",
+      "learning_objective": "理解横轴、纵轴、单位和刻度。",
+      "narration": {
+        "spoken_text": "先看纵轴从零开始，每格对应多少本，再读柱子的高度。柱子越高，读的本数越多。",
+        "display_text": "看懂刻度"
+      },
+      "visual": {
+        "component": "BarChart",
+        "props": {
+          "values": [
+            6,
+            4,
+            8
+          ],
+          "labels": [
+            "甲",
+            "乙",
+            "丙"
+          ],
+          "unit": "本"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "找到最多和最少",
+      "learning_objective": "理解横轴、纵轴、单位和刻度。",
+      "narration": {
+        "spoken_text": "丙组八本最多，乙组四本最少。多出八减四，等于四本。",
+        "display_text": "找到最多和最少"
+      },
+      "visual": {
+        "component": "BarChart",
+        "props": {
+          "values": [
+            6,
+            4,
+            8
+          ],
+          "labels": [
+            "甲",
+            "乙",
+            "丙"
+          ],
+          "unit": "本"
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "从图中提出问题",
+      "learning_objective": "理解横轴、纵轴、单位和刻度。",
+      "narration": {
+        "spoken_text": "三个小组共读六加四加八，等于十八本。图形能帮助我们发现差异，但计算仍要用准确数值。",
+        "display_text": "8 − 4 = 4"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "6 + 4 + 8 = 18",
+            "8 − 4 = 4"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

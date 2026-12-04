@@ -1,0 +1,91 @@
+{
+  "project_id": "G4-OP-003",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "转一转数组",
+      "learning_objective": "理解并运用乘法交换律、结合律。",
+      "narration": {
+        "spoken_text": "三行四列是十二格，把图形转一下，四行三列也是十二格。这就是乘法交换律。",
+        "display_text": "4×3=12"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 4,
+          "width": 3,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "转过来的数组",
+      "learning_objective": "理解并运用乘法交换律、结合律。",
+      "narration": {
+        "spoken_text": "四行三列仍然是十二格。只是行列交换，格子总数没有改变。",
+        "display_text": "3×4=12"
+      },
+      "visual": {
+        "component": "AreaModel",
+        "props": {
+          "length": 3,
+          "width": 4,
+          "unit": "格",
+          "show_grid": true
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "先凑成一百",
+      "learning_objective": "理解并运用乘法交换律、结合律。",
+      "narration": {
+        "spoken_text": "二十五乘七乘四，可以先交换七和四，再把二十五乘四凑成一百。",
+        "display_text": "100 × 7 = 700"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "25 × 7 × 4",
+            "(25 × 4) × 7",
+            "100 × 7 = 700"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "结合不是多乘一个数",
+      "learning_objective": "理解并运用乘法交换律、结合律。",
+      "narration": {
+        "spoken_text": "括号只改变计算顺序，不增加因数。除法不能随便交换，例如十二除三与三除十二不同。",
+        "display_text": "24 = 24"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "(2 × 3) × 4 = 2 × (3 × 4)",
+            "24 = 24"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

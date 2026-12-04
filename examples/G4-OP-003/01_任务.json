@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-OP-003",
+  "title": "乘法交换律与结合律",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "运算律与混合运算",
+  "duration_seconds": 61,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解并运用乘法交换律、结合律。"
+  ],
+  "prerequisites": "乘法的行列模型",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-GEO-007",
+  "title": "三角形可以按什么分类？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "图形与几何",
+  "duration_seconds": 76,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "按角、边对三角形分类。"
+  ],
+  "prerequisites": "认识角的分类和三角形",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

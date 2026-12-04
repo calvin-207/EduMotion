@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-MUL-003",
+  "questions": [
+    {
+      "question": "120×30等于？",
+      "options": [
+        "360",
+        "3600",
+        "36000"
+      ],
+      "correct_index": 1,
+      "explanation": "12×3×100=3600。",
+      "id": "Q1"
+    },
+    {
+      "question": "204×20等于？",
+      "options": [
+        "480",
+        "4080",
+        "4800"
+      ],
+      "correct_index": 1,
+      "explanation": "204×2×10=4080。",
+      "id": "Q2"
+    },
+    {
+      "question": "末尾两个因数各有一个零，共要乘？",
+      "options": [
+        "10",
+        "100",
+        "1000"
+      ],
+      "correct_index": 1,
+      "explanation": "10×10=100。",
+      "id": "Q3"
+    }
+  ]
+}

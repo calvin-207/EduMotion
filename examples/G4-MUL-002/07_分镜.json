@@ -1,0 +1,91 @@
+{
+  "project_id": "G4-MUL-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "购物前先估",
+      "learning_objective": "用取整估算判断结果范围。",
+      "narration": {
+        "spoken_text": "一套学习用品四十九元，二十一套大约多少钱？不必马上精算，把四十九看作五十，二十一看作二十。",
+        "display_text": "50 × 20 = 1000"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "49 ≈ 50",
+            "21 ≈ 20",
+            "50 × 20 = 1000"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S002",
+      "title": "再精确算",
+      "learning_objective": "用取整估算判断结果范围。",
+      "narration": {
+        "spoken_text": "真实总价不是恰好一千元。算四十九乘二十一，得到一千零二十九元。",
+        "display_text": "49×21"
+      },
+      "visual": {
+        "component": "ArithmeticLongMultiplication",
+        "props": {
+          "a": 49,
+          "b": 21,
+          "stage": 3
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S003",
+      "title": "为什么估算有用",
+      "learning_objective": "用取整估算判断结果范围。",
+      "narration": {
+        "spoken_text": "估算让我们先知道结果大约在哪儿。如果有人算出一万元，就应该检查是不是多写了一个零。",
+        "display_text": "估算约1000元"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "49 × 21 = 1029",
+            "估算约1000元"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键图形与数量关系处停留"
+    },
+    {
+      "scene_id": "S004",
+      "title": "换你估一估",
+      "learning_objective": "用取整估算判断结果范围。",
+      "narration": {
+        "spoken_text": "九十八乘三十一，接近一百乘三十，约三千。注意只是估计，精确结果三千零三十八。",
+        "display_text": "98 × 31 ≈ 3000"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "98 ≈ 100",
+            "31 ≈ 30",
+            "98 × 31 ≈ 3000"
+          ]
+        },
+        "description": "用确定性数学图形呈现本步关系"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键图形与数量关系处停留"
+    }
+  ]
+}

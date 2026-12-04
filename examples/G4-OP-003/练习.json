@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-OP-003",
+  "questions": [
+    {
+      "question": "3×4=4×3体现？",
+      "options": [
+        "交换律",
+        "结合律",
+        "分配律"
+      ],
+      "correct_index": 0,
+      "explanation": "调换因数位置。",
+      "id": "Q1"
+    },
+    {
+      "question": "25×7×4先算？",
+      "options": [
+        "25×4",
+        "7+4",
+        "25+4"
+      ],
+      "correct_index": 0,
+      "explanation": "先凑成100。",
+      "id": "Q2"
+    },
+    {
+      "question": "乘法结合律改变什么？",
+      "options": [
+        "因数的值",
+        "先算哪两个",
+        "因数的个数"
+      ],
+      "correct_index": 1,
+      "explanation": "改变分组而非因数。",
+      "id": "Q3"
+    }
+  ]
+}

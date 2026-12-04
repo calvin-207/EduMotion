@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-GEO-006",
+  "title": "平行四边形和梯形，怎样一眼区分？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "图形与几何",
+  "duration_seconds": 66,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "认识平行四边形与梯形的特征。"
+  ],
+  "prerequisites": "认识平行线和四边形",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

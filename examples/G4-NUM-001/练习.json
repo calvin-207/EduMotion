@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-NUM-001",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "10个一万是多少？",
+      "options": [
+        "1万",
+        "10万",
+        "100万"
+      ],
+      "correct_index": 1,
+      "explanation": "10×10000=100000。"
+    },
+    {
+      "id": "Q2",
+      "question": "在300000中，3在哪个数位？",
+      "options": [
+        "万位",
+        "十万位",
+        "百万位"
+      ],
+      "correct_index": 1,
+      "explanation": "从右起第六位是十万位。"
+    },
+    {
+      "id": "Q3",
+      "question": "10个百万合起来是多少？",
+      "options": [
+        "百万",
+        "千万",
+        "亿"
+      ],
+      "correct_index": 1,
+      "explanation": "10×1000000=10000000。"
+    }
+  ]
+}

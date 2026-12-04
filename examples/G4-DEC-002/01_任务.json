@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DEC-002",
+  "title": "十分位与百分位：小数点右边怎么数？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "小数",
+  "duration_seconds": 66,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "认识小数部分的数位和计数单位。"
+  ],
+  "prerequisites": "认识0.1与0.01",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

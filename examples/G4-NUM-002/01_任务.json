@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-NUM-002",
+  "title": "大数为什么每四位分一级？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识",
+  "duration_seconds": 75,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "从右向左分出个级、万级、亿级，正确辨认每一级。"
+  ],
+  "prerequisites": "认识整数数位及计数单位。",
+  "scope": "独立微课，教材版本未核对",
+  "style_id": "math-lab-v1"
+}

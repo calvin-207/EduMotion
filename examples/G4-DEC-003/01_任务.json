@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-DEC-003",
+  "title": "0.8和0.75哪个更大？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "小数",
+  "duration_seconds": 64,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "利用数位和计数单位比较小数。"
+  ],
+  "prerequisites": "认识小数数位和百分格",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

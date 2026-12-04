@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-GEO-004",
+  "title": "从锐角转到周角",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "图形与几何",
+  "duration_seconds": 60,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "认识锐角、直角、钝角、平角和周角。"
+  ],
+  "prerequisites": "认识直角和度",
+  "scope": "独立候审微课，教材未映射",
+  "style_id": "math-lab-v1"
+}

@@ -1,0 +1,102 @@
+{
+  "project_id": "G4-NUM-004",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "听数写数",
+      "learning_objective": "激发思考",
+      "narration": {
+        "spoken_text": "听到三千零五十万零四百二十，你会写几个零？别急，我们先听有没有万字。",
+        "display_text": "三千零五十万零四百二十"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "万级：三千零五十",
+            "个级：四百二十"
+          ]
+        },
+        "description": "以MathSteps呈现：三千零五十万零四百二十"
+      },
+      "estimated_duration_seconds": 13,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S002",
+      "title": "写好万级",
+      "learning_objective": "先写万级、再写个级，用0占位并检查数位。",
+      "narration": {
+        "spoken_text": "三千零五十写作三零五零。这是万级，我们先把这一组写下来。",
+        "display_text": "万级：3050"
+      },
+      "visual": {
+        "component": "DigitTable",
+        "props": {
+          "number": 3050,
+          "caption": "三千零五十：百位、个位用0占位"
+        },
+        "description": "以DigitTable呈现：万级：3050"
+      },
+      "estimated_duration_seconds": 12,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S003",
+      "title": "填满个级四个位置",
+      "learning_objective": "先写万级、再写个级，用0占位并检查数位。",
+      "narration": {
+        "spoken_text": "个级四百二十，占四个数位。千位没有数就写零，百位四，十位二，个位零。",
+        "display_text": "个级：0420"
+      },
+      "visual": {
+        "component": "DigitTable",
+        "props": {
+          "number": 30500420,
+          "focus_place": "千",
+          "caption": "千位没有数，用0占位"
+        },
+        "description": "以DigitTable呈现：个级：0420"
+      },
+      "estimated_duration_seconds": 13,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S004",
+      "title": "合起来并读回去",
+      "learning_objective": "先写万级、再写个级，用0占位并检查数位。",
+      "narration": {
+        "spoken_text": "把三零五零与零四二零合起来，得到三零五零零四二零。再读一次，检查是否和听到的数一样。",
+        "display_text": "3050 | 0420"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "30500420"
+        },
+        "description": "以PlaceValue呈现：3050 | 0420"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S005",
+      "title": "你来当记录员",
+      "learning_objective": "迁移验证",
+      "narration": {
+        "spoken_text": "八千零三万怎么写？万级八零零三，个级没有任何数，所以补四个零，得到八零零三零零零零。",
+        "display_text": "8003 | 0000"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "80030000"
+        },
+        "description": "以PlaceValue呈现：8003 | 0000"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    }
+  ]
+}

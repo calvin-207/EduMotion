@@ -51,11 +51,11 @@ def test_status_initializes_all_stages(tmp_path):
 
 def test_cycle_and_unknown_dependency_rejected(tmp_path):
     cycle = tmp_path / "cycle.yaml"
-    cycle.write_text("stages:\\n  a: {depends_on: [b]}\\n  b: {depends_on: [a]}\\n", encoding="utf-8")
+    cycle.write_text("stages:\n  a: {depends_on: [b]}\n  b: {depends_on: [a]}\n", encoding="utf-8")
     with pytest.raises(PipelineError, match="cycle"):
         Pipeline(cycle)
     unknown = tmp_path / "unknown.yaml"
-    unknown.write_text("stages:\\n  a: {depends_on: [missing]}\\n", encoding="utf-8")
+    unknown.write_text("stages:\n  a: {depends_on: [missing]}\n", encoding="utf-8")
     with pytest.raises(PipelineError, match="unknown dependencies"):
         Pipeline(unknown)
 
@@ -122,7 +122,7 @@ def test_complete_requires_running_and_required_artifacts(tmp_path):
 
 def test_path_traversal_and_symlink_artifacts_are_rejected(tmp_path):
     unsafe = tmp_path / "unsafe.yaml"
-    unsafe.write_text("stages:\\n  task: {depends_on: [], required: ['../outside']}\\n", encoding="utf-8")
+    unsafe.write_text("stages:\n  task: {depends_on: [], required: ['../outside']}\n", encoding="utf-8")
     with pytest.raises(PipelineError, match="safe relative"):
         Pipeline(unsafe)
     pipeline = make_simple_pipeline(tmp_path)

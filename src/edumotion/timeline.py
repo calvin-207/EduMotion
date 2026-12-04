@@ -32,7 +32,7 @@ def normalize_alignment(raw_path: Path, output_path: Path, audio_duration_second
         raise PipelineError("alignment/audio duration mismatch: " + "; ".join(errors))
     target = Path(output_path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
 
 
@@ -56,7 +56,7 @@ def _caption_cues(alignment: dict[str, Any]) -> list[dict[str, Any]]:
         cue_end = 0.0
 
     for character, start, end in zip(chars, starts, ends, strict=True):
-        if character in {"\\n", "\\r"}:
+        if character in {"\n", "\\r"}:
             flush()
             continue
         if cue_start is None:
@@ -88,9 +88,9 @@ def render_srt(cues: list[dict[str, Any]]) -> str:
         start = float(cue["start_seconds"])
         end = max(float(cue["end_seconds"]), start + 0.1)
         blocks.append(
-            f"{index}\\n{_srt_time(start)} --> {_srt_time(end)}\\n{cue['text']}"
+            f"{index}\n{_srt_time(start)} --> {_srt_time(end)}\n{cue['text']}"
         )
-    return "\\n\\n".join(blocks) + ("\\n" if blocks else "")
+    return "\n\n".join(blocks) + ("\n" if blocks else "")
 
 
 def build_timeline(
@@ -169,5 +169,5 @@ def write_timeline(timeline: dict[str, Any], srt: str, timeline_path: Path, srt_
     timeline_path, srt_path = Path(timeline_path), Path(srt_path)
     timeline_path.parent.mkdir(parents=True, exist_ok=True)
     srt_path.parent.mkdir(parents=True, exist_ok=True)
-    timeline_path.write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    timeline_path.write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     srt_path.write_text(srt, encoding="utf-8")

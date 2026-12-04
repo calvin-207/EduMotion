@@ -37,7 +37,7 @@ def environment_report() -> dict[str, Any]:
     add("Python", "passed" if python_ok else "failed", sys.version.split()[0])
 
     node = _version(os.getenv("NODE_EXECUTABLE", "node"), ["--version"])
-    node_match = re.search(r"(\\d+)\\.(\\d+)\\.(\\d+)", node or "")
+    node_match = re.search(r"(\d+)\.(\d+)\.(\d+)", node or "")
     node_ok = bool(node_match and tuple(map(int, node_match.groups())) >= (22, 19, 0))
     add("Node.js", "passed" if node_ok else "failed", node or "not installed; requires 22.19+")
 
@@ -50,7 +50,7 @@ def environment_report() -> dict[str, Any]:
     add("FFprobe", "passed" if ffprobe else "failed", ffprobe or "not installed")
 
     hyperframes_version = os.getenv("HYPERFRAMES_CLI_VERSION", "0.10.13")
-    pinned = bool(re.fullmatch(r"\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?", hyperframes_version))
+    pinned = bool(re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", hyperframes_version))
     add(
         "HyperFrames CLI",
         "passed" if pinned else "failed",

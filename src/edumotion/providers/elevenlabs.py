@@ -26,30 +26,60 @@ class ElevenLabsTTS:
         self,
         api_key: str | None = None,
         voice_id: str | None = None,
-        model_id: str = "eleven_multilingual_v2",
+        model_id: str | None = None,
         base_url: str = "https://api.elevenlabs.io",
         timeout: float = 90.0,
         opener: Callable[..., Any] = urlopen,
     ) -> None:
         self.api_key = api_key or os.getenv("ELEVENLABS_API_KEY")
         self.voice_id = voice_id or os.getenv("ELEVENLABS_VOICE_ID")
-        self.model_id = model_id or os.getenv("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
+        self.model_id = model_id or os.getenv("ELEVENLABS_MODEL_ID") or "eleven_multilingual_v2"
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.opener = opener
 
     @staticmethod
-    def _atomic_write(path: Path, payload: bytes) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        descriptor, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    def _atomic_write_many(outputs: list[tuple[Path, bytes]]) -> None:
+        temporary_files: dict[Path, Path] = {}
+        backups: dict[Path, Path] = {}
+        replaced: list[Path] = []
         try:
-            with os.fdopen(descriptor, "wb") as handle:
-                handle.write(payload)
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.replace(temporary, path)
+            for target, payload in outputs:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                descriptor, temporary = tempfile.mkstemp(
+                    prefix=f".{target.name}.", suffix=".tmp", dir=target.parent
+                )
+                temporary_path = Path(temporary)
+                temporary_files[target] = temporary_path
+                with os.fdopen(descriptor, "wb") as handle:
+                    handle.write(payload)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+            for target, _ in outputs:
+                if target.exists():
+                    descriptor, backup = tempfile.mkstemp(
+                        prefix=f".{target.name}.", suffix=".bak", dir=target.parent
+                    )
+                    os.close(descriptor)
+                    backup_path = Path(backup)
+                    backup_path.unlink(missing_ok=True)
+                    os.replace(target, backup_path)
+                    backups[target] = backup_path
+            for target, _ in outputs:
+                os.replace(temporary_files[target], target)
+                replaced.append(target)
+        except OSError:
+            for target in replaced:
+                target.unlink(missing_ok=True)
+            for target, backup in backups.items():
+                if backup.exists():
+                    os.replace(backup, target)
+            raise
         finally:
-            Path(temporary).unlink(missing_ok=True)
+            for temporary in temporary_files.values():
+                temporary.unlink(missing_ok=True)
+            for backup in backups.values():
+                backup.unlink(missing_ok=True)
 
     def synthesize(
         self,
@@ -123,12 +153,13 @@ class ElevenLabsTTS:
             "audio_sha256": hashlib.sha256(audio_bytes).hexdigest(),
         }
         alignment_bytes = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
-        self._atomic_write(audio_path, audio_bytes)
         try:
-            self._atomic_write(alignment_path, alignment_bytes)
-        except OSError:
-            audio_path.unlink(missing_ok=True)
-            raise
+            self._atomic_write_many([
+                (audio_path, audio_bytes),
+                (alignment_path, alignment_bytes),
+            ])
+        except OSError as exc:
+            raise ProviderError(f"could not persist TTS artifacts: {exc}") from exc
         return {
             "audio_path": str(audio_path),
             "alignment_path": str(alignment_path),

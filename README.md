@@ -12,6 +12,7 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 pip install -e ".[dev]"
 cp .env.example .env
+edumotion doctor
 edumotion init-demo
 edumotion status projects/MATH-G4-001
 pytest -q

@@ -1,0 +1,40 @@
+import json
+from pathlib import Path
+
+from edumotion.composition import HyperFramesCompositionBuilder
+
+
+def test_builder_creates_seekable_hyperframes_project(tmp_path):
+    audio = tmp_path / "voice.mp3"
+    audio.write_bytes(b"fake mp3")
+    storyboard = {
+        "project_id": "MATH-G4-001",
+        "scenes": [
+            {
+                "scene_id": "S001",
+                "title": "一亿有多大",
+                "learning_objective": "认识一亿",
+                "narration": {"spoken_text": "一亿就是一万个一万。", "display_text": "一万个一万"},
+                "visual": {"component": "PlaceValue", "props": {"focus": "100000000"}},
+            }
+        ],
+    }
+    timeline = {
+        "fps": 30,
+        "total_duration_seconds": 5.0,
+        "scenes": [{"scene_id": "S001", "start_seconds": 0.0, "end_seconds": 5.0, "duration_seconds": 5.0}],
+        "captions": [{"start_seconds": 0.0, "end_seconds": 2.0, "text": "一亿就是一万个一万。"}],
+    }
+    project = tmp_path / "10_hyperframes"
+    index = HyperFramesCompositionBuilder().build(project, storyboard, timeline, audio)
+    html = index.read_text(encoding="utf-8")
+    package = json.loads((project / "package.json").read_text(encoding="utf-8"))
+    assert 'data-composition-id="main"' in html
+    assert 'data-duration="5"' in html
+    assert 'class="clip scene"' in html
+    assert 'data-start="0"' in html
+    assert 'window.__timelines["main"]=tl' in html
+    assert 'src="assets/voiceover.mp3"' in html
+    assert "cdn." not in html
+    assert package["dependencies"]["hyperframes"] == "0.10.13"
+    assert (project / "assets" / "voiceover.mp3").read_bytes() == b"fake mp3"

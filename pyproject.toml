@@ -1,18 +1,32 @@
 [build-system]
-requires=["setuptools>=69","wheel"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="edumotion"
-version="0.1.0"
-description="Agent-driven educational animation production pipeline"
-readme="README.md"
-requires-python=">=3.11"
-dependencies=["PyYAML>=6.0","jsonschema>=4.21","typer>=0.12","rich>=13.7"]
+name = "edumotion"
+version = "0.2.0"
+description = "Agent-driven educational animation production pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+  "jsonschema>=4.21",
+  "typer>=0.12",
+  "rich>=13.7",
+  "python-dotenv>=1.0",
+]
+
 [project.optional-dependencies]
-dev=["pytest>=8","ruff>=0.5","mypy>=1.10"]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
+
 [project.scripts]
-edumotion="edumotion.cli:app"
+edumotion = "edumotion.cli:app"
+
 [tool.setuptools.packages.find]
-where=["src"]
+where = ["src"]
+
+[tool.setuptools.package-data]
+edumotion = ["data/config/*.yaml", "data/schemas/*.json", "data/demo/*", "data/styles/*"]
+
 [tool.pytest.ini_options]
-testpaths=["tests"]
+testpaths = ["tests"]

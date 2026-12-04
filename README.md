@@ -1,6 +1,6 @@
 # EduMotion
 
-**EduMotion** is an agent-driven educational animation production system. It converts a curriculum-aligned learning objective into a reviewed script, storyboard, timestamped narration, synchronized timeline, editable HyperFrames composition, quality-checked MP4 and delivery bundle.
+**EduMotion** is an agent-driven educational animation production system. It converts a learning objective into a reviewed script, storyboard, timestamped narration, synchronized timeline, editable HyperFrames composition, quality-checked MP4 and delivery bundle.
 
 ## Quick start
 
@@ -22,11 +22,12 @@ Configure `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in the ignored local `.
 
 ## Production pipeline
 
-`task → research → questions → script → review → final_script → storyboard → voice → alignment → timeline → animation → render → inspection → delivery`
+`task → research → questions → script → review → final_script → storyboard preview/review → voice → alignment → timeline → animation → render → inspection → delivery`
 
 Human approval gates:
 - `review`: the review JSON must explicitly say approved and have no blocking issue.
 - `final_script`: human approval is required before storyboard production.
+- `storyboard`: inspect `07_分镜预览.html` and approve `07_分镜审核.json` before spending ElevenLabs credits.
 - `animation`: inspect HyperFrames preview/snapshots and approve before rendering.
 - `delivery`: approve the technically checked final bundle before publishing.
 
@@ -37,20 +38,25 @@ The manifest enforces dependency state, approval gates, output hashes, input has
 Run commands from the repository root. WorkBuddy should orchestrate the stages and never bypass human gates.
 
 ```bash
-# Begin a stage, create/validate its outputs, then mark it complete.
 edumotion start projects/MATH-G4-001 task
 edumotion validate projects/MATH-G4-001 task
 edumotion complete projects/MATH-G4-001 task
-
 # Repeat start / complete for research, questions and script.
-# After review outputs are ready:
+
 edumotion start projects/MATH-G4-001 review
 # Open 05_改稿.html, export 05_审核意见.json, then:
 edumotion complete projects/MATH-G4-001 review
 edumotion approve projects/MATH-G4-001 review
 
-# Complete and approve final_script; complete storyboard.
-# Synthesize narration and timestamped alignment:
+# Complete and approve final_script before storyboard.
+edumotion start projects/MATH-G4-001 storyboard
+# Create/update 07_分镜.json, then generate the no-audio review page:
+edumotion storyboard-preview projects/MATH-G4-001
+# Open 07_分镜预览.html; edit 07_分镜审核.json after a human review.
+edumotion complete projects/MATH-G4-001 storyboard
+edumotion approve projects/MATH-G4-001 storyboard
+
+# Only after storyboard approval, generate paid narration:
 edumotion start projects/MATH-G4-001 voice
 edumotion voice projects/MATH-G4-001
 edumotion complete projects/MATH-G4-001 voice
@@ -68,7 +74,6 @@ edumotion compose projects/MATH-G4-001
 edumotion complete projects/MATH-G4-001 animation
 edumotion snapshot projects/MATH-G4-001
 edumotion preview projects/MATH-G4-001
-# Inspect the preview, then explicitly approve:
 edumotion approve projects/MATH-G4-001 animation
 
 edumotion start projects/MATH-G4-001 render
@@ -85,13 +90,13 @@ edumotion complete projects/MATH-G4-001 delivery
 edumotion approve projects/MATH-G4-001 delivery
 ```
 
-The sample project is intentionally **not approved** because the actual textbook edition is unknown. It demonstrates artifact contracts; it must not be treated as a completed teaching video.
+The sample project is intentionally **not approved** because human review has not happened. It is an independent enrichment lesson, not a claim of alignment to a particular textbook edition.
 
 ## Architecture
 
 - `src/edumotion/`: Python workflow engine, CLI, math/timeline validators, media checks and providers.
 - `.workbuddy/skills/`: orchestration and focused production Skills.
-- `curriculum/grade4/`: editable initial chapter map; verify against the learner's actual textbook.
+- `curriculum/grade4/`: cross-edition topic map and 41-lesson candidate backlog; verify against the learner's actual textbook.
 - `schemas/`: task, review, storyboard, alignment, timeline and quality contracts.
 - `styles/`: original EduMotion visual systems and reusable tokens.
 - `components/`: deterministic educational animation component catalog.
@@ -100,7 +105,7 @@ The sample project is intentionally **not approved** because the actual textbook
 ## Providers
 
 - **WorkBuddy** orchestrates Skills and stage transitions.
-- **Lemo-Opuscar** is used as a creative-direction/style-guide source; EduMotion adapts selected visual rules into its own tokens.
+- **Lemo-Opuscar** is used for creative-direction/style guidance; approved choices are normalized into versioned EduMotion tokens.
 - **ElevenLabs** generates speech and original-character timestamps.
 - **HyperFrames** is the sole canonical HTML-to-MP4 renderer.
 - **FFmpeg/FFprobe** perform media probing, cover extraction and technical inspection.

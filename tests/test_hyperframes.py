@@ -1,0 +1,47 @@
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from edumotion.providers.hyperframes import HyperFramesError, HyperFramesRunner
+
+
+def test_hyperframes_cli_is_pinned():
+    runner = HyperFramesRunner(version="0.10.13")
+    assert runner._argv("render", "--json") == [
+        "npx", "--yes", "hyperframes@0.10.13", "render", "--json"
+    ]
+
+
+def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
+    calls = []
+
+    def fake_run(command, **kwargs):
+        calls.append(command)
+        stdout = '{"ok":true}' if "check" in command else '{"ok":true}'
+        return subprocess.CompletedProcess(command, 0, stdout, "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    result = HyperFramesRunner().lint_and_check(tmp_path)
+    assert result["check"]["ok"] is True
+    assert len(calls) == 2
+
+
+def test_hyperframes_render_requires_nonempty_output(monkeypatch, tmp_path):
+    def fake_run(command, **kwargs):
+        output = Path(command[command.index("--output") + 1])
+        output.write_bytes(b"mp4")
+        return subprocess.CompletedProcess(command, 0, '{"ok":true}', "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    result = HyperFramesRunner().render(tmp_path, tmp_path / "out.mp4", fps=30)
+    assert result["bytes"] == 3
+
+
+def test_hyperframes_nonzero_exit_is_reported(monkeypatch, tmp_path):
+    def fake_run(command, **kwargs):
+        return subprocess.CompletedProcess(command, 1, "", "bad composition")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    with pytest.raises(HyperFramesError, match="bad composition"):
+        HyperFramesRunner().run(tmp_path, "lint")

@@ -1,5 +1,6 @@
 """Real Chromium checks for all learner previews at desktop and phone sizes."""
 from pathlib import Path
+import json
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ def main():
             page = browser.new_page(viewport={"width": width, "height": height})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
-            for path in sorted(PREVIEWS.glob("G4-NUM-*.html")):
+            for path in sorted(PREVIEWS.glob("G4-*.html")):
                 page.goto(path.as_uri())
                 assert page.locator(".scene-card:visible").count() == 1
                 assert page.locator("#prev").is_disabled()
@@ -42,7 +43,8 @@ def main():
                 count += 1
             page.close()
         browser.close()
-    assert count == 16, count
+    expected = len(json.loads((ROOT / "curriculum/grade4/course_index.json").read_text(encoding="utf-8"))["lessons"]) * 2
+    assert count == expected, (count, expected)
     print(f"Chromium smoke test passed: {count} lesson/viewport combinations")
 
 

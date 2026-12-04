@@ -14,11 +14,16 @@ def load(path):
 
 
 def build_all(root: Path, output: Path):
-    series = load(root / "curriculum/grade4/number_series.json")
+    series = load(root / "curriculum/grade4/course_index.json")
     tokens = load(root / "styles/math-lab-v1/tokens.json")
     output.mkdir(parents=True, exist_ok=True)
     links = []
+    previous_module = None
     for lesson in series["lessons"]:
+        module = lesson.get("module", "大数的认识")
+        if module != previous_module:
+            links.append(f'<li class="module"><h2>{escape(module)}</h2></li>')
+            previous_module = module
         folder = root / lesson["path"]
         sb = load(folder / "07_分镜.json")
         sb["title"] = lesson["title"]
@@ -28,8 +33,8 @@ def build_all(root: Path, output: Path):
         links.append(f'<li><a href="{filename}">{escape(lesson["title"])}</a><small>{len(sb["scenes"])}幕 · {len(quiz)}题</small></li>')
     (output / "index.html").write_text(
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>EduMotion 数学探索</title><style>body{font:18px/1.6 system-ui,sans-serif;background:#f5f7ff;color:#17233b;max-width:760px;margin:32px auto;padding:0 18px}li{list-style:none;margin:12px 0;padding:18px;background:white;border-radius:12px}ul{padding:0}a{color:#245bc2;font-weight:700}small{display:block;color:#65728c}</style>'
-        '<h1>大数的认识 · 八节微课</h1><p>离线学习预览，无配音。候审教学内容，非正式教材同步课。选择任意课题开始探索。</p><ul>'
+        '<title>EduMotion 数学探索</title><style>body{font:18px/1.6 system-ui,sans-serif;background:#f5f7ff;color:#17233b;max-width:760px;margin:32px auto;padding:0 18px}li{list-style:none;margin:12px 0;padding:18px;background:white;border-radius:12px}ul{padding:0}a{color:#245bc2;font-weight:700}small{display:block;color:#65728c}.module{background:transparent;padding:4px 0;margin-top:28px}.module h2{font-size:23px;margin:0}</style>'
+        '<h1>四年级数学探索 · 41节微课</h1><p>离线学习预览，无配音。候审教学内容，非正式教材同步课。选择任意课题开始探索。</p><ul>'
         + "".join(links) + '</ul></html>', encoding="utf-8")
     return len(links)
 

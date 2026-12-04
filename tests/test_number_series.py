@@ -14,7 +14,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-SERIES = load(ROOT / "curriculum/grade4/number_series.json")["lessons"]
+SERIES = load(ROOT / "curriculum/grade4/course_index.json")["lessons"]
 
 
 @pytest.mark.parametrize("lesson", SERIES, ids=[item["id"] for item in SERIES])
@@ -64,3 +64,24 @@ def test_invalid_visuals_do_not_silently_render_wrong_math():
         _visual_markup({"visual":{"component":"TenThousandGrid","props":{"total":123}}})
     with pytest.raises(ValueError, match="interval"):
         render_math_visual("NumberLine", {"low":30000,"high":40000,"value":50000})
+
+def test_full_course_catalog_matches_backlog():
+    backlog = load(ROOT / "curriculum/grade4/lesson_backlog.json")
+    planned = {item["lesson_id"] for module in backlog["modules"] for item in module["lessons"]}
+    assert {item["id"] for item in SERIES} == planned
+    assert len(SERIES) == 41
+    assert sum(item["scenes"] for item in SERIES) == 175
+    assert sum(item["exercises"] for item in SERIES) == 123
+
+
+def test_new_math_models_are_numeric():
+    from edumotion.topic_visuals import render_topic_visual
+
+    assert "16.25" in render_topic_visual("DecimalArithmetic", {"a":"12.50","b":"3.75","op":"+"})
+    assert "4.75" in render_topic_visual("DecimalArithmetic", {"a":"8.20","b":"3.45","op":"-"})
+    assert "0.80 &gt; 0.75" in render_topic_visual("DecimalCompare", {"left":"0.8","right":"0.75"})
+    assert "50° + 60° + 70° = 180°" in render_topic_visual("TriangleAngleSum", {"angles":[50,60,70]})
+    assert "商 10    余数 17" in render_topic_visual("ArithmeticLongDivision", {"a":247,"b":23})
+    assert "2952" in render_topic_visual("ArithmeticLongMultiplication", {"a":123,"b":24})
+    with pytest.raises(ValueError):
+        render_topic_visual("TriangleAngleSum", {"angles":[50,50,50]})

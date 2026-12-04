@@ -1,12 +1,10 @@
-# 大数系列离线学习预览
+# 四年级数学探索 · 41节离线微课
 
-八套候审教学课题、43幕分镜、24道练习。预览复用生产动画的确定性数学图形，不需要联网、语音配额或视频渲染。
+覆盖课程选题池的全部41节跨版本候审课题，175幕分镜，123道带解析的练习。教材映射和人工教学审核未完成。
 
-运行：
 ```bash
 pip install -e ".[dev]"
 python scripts/build_course_previews.py
 ```
-打开 build/learning-previews/index.html，选择课题，逐幕学习、做题并查看反馈。GitHub Actions 上传可直接解压打开的 learning-previews 工件。
 
-预览不等于 HyperFrames 有声视频；动画时间轴、语音、视觉验收仍按正式工作流执行。真实教材映射和人工教研审核尚未完成。
+打开 build/learning-previews/index.html，选择课程，逐幕学习、做题并查看反馈。GitHub Actions 会生成 ZIP 工件 learning-previews 以及 Chromium 截图。每节课使用同一套生产组件；网页预览无配音，不代表已完成 HyperFrames 视频渲染。

@@ -175,6 +175,71 @@
         }
       },
       "meaning": "分步表达与推导"
+    },
+    {
+      "name": "AreaModel",
+      "status": "implemented",
+      "meaning": "矩形面积模型"
+    },
+    {
+      "name": "ArithmeticLongMultiplication",
+      "status": "implemented",
+      "meaning": "乘法部分积"
+    },
+    {
+      "name": "ArithmeticLongDivision",
+      "status": "implemented",
+      "meaning": "整数除法商余验证"
+    },
+    {
+      "name": "GeometryLine",
+      "status": "implemented",
+      "meaning": "线段射线直线"
+    },
+    {
+      "name": "Angle",
+      "status": "implemented",
+      "meaning": "角度"
+    },
+    {
+      "name": "Triangle",
+      "status": "implemented",
+      "meaning": "三边关系与角度"
+    },
+    {
+      "name": "ParallelLines",
+      "status": "implemented",
+      "meaning": "平行垂直与四边形"
+    },
+    {
+      "name": "BarChart",
+      "status": "implemented",
+      "meaning": "条形统计图"
+    },
+    {
+      "name": "MeanModel",
+      "status": "implemented",
+      "meaning": "平均数"
+    },
+    {
+      "name": "DecimalGrid",
+      "status": "implemented",
+      "meaning": "百分格"
+    },
+    {
+      "name": "UnitConversion",
+      "status": "implemented",
+      "meaning": "单位换算"
+    },
+    {
+      "name": "FlowDiagram",
+      "status": "implemented",
+      "meaning": "时间安排"
+    },
+    {
+      "name": "BalanceModel",
+      "status": "implemented",
+      "meaning": "鸡兔同笼"
     }
   ]
 }

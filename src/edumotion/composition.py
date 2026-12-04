@@ -61,6 +61,10 @@ def _visual_markup(scene: dict[str, Any]) -> str:
         from .math_visuals import render_math_visual
         return render_math_visual(component, props)
 
+    if component in {"AreaModel", "ArithmeticLongMultiplication", "ArithmeticLongDivision", "GeometryLine", "Angle", "Triangle", "ParallelLines", "BarChart", "MeanModel", "DecimalGrid", "UnitConversion", "FlowDiagram", "BalanceModel"}:
+        from .topic_visuals import render_topic_visual
+        return render_topic_visual(component, props)
+
     if component == "TenThousandGrid":
         expected = {"groups": 100, "items_per_group": 100, "value_per_item": 10000, "total": 100000000}
         if any(props.get(key, value) != value for key, value in expected.items()):

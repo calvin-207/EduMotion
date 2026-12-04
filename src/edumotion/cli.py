@@ -237,17 +237,17 @@ def storyboard_preview(project: Path):
         storyboard, project / "07_分镜预览.html", style_tokens=tokens
     )
     review_path = project / "07_分镜审核.json"
-    if not review_path.exists():
-        _write_json(
-            review_path,
-            {
-                "approved": False,
-                "blocking": "待家长或教师审核分镜画面与数学表达。",
-                "suggestions": "",
-                "reviewer": "",
-                "reviewed_at": "",
-            },
-        )
+    review_payload = {
+        "approved": False,
+        "blocking": "分镜预览已生成或更新，请重新审核本次版本。",
+        "suggestions": "",
+        "reviewer": "",
+        "reviewed_at": "",
+    }
+    if review_path.exists():
+        previous_review = _read_json(review_path)
+        review_payload["suggestions"] = previous_review.get("suggestions", "")
+    _write_json(review_path, review_payload)
     print({"preview": str(preview_path), "review": str(review_path), "approved": False})
 
 

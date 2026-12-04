@@ -62,3 +62,42 @@ def test_storyboard_preview_creates_unapproved_review_template(monkeypatch, tmp_
     assert "1 | 0000 | 0000" in preview
     assert review["approved"] is False
     assert review["blocking"]
+
+
+def test_storyboard_preview_resets_stale_approval(monkeypatch, tmp_path):
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "07_分镜.json").write_text(
+        json.dumps(
+            {
+                "project_id": "PREVIEW-RESET",
+                "scenes": [
+                    {
+                        "scene_id": "S001",
+                        "title": "一亿",
+                        "learning_objective": "认识一亿",
+                        "narration": {"spoken_text": "一亿", "display_text": "1亿"},
+                        "visual": {"component": "PlaceValue", "props": {"focus": "100000000"}},
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    review_path = project / "07_分镜审核.json"
+    review_path.write_text(
+        json.dumps({"approved": True, "blocking": "", "suggestions": "把标题再放大一点"}),
+        encoding="utf-8",
+    )
+    style = tmp_path / "tokens.json"
+    style.write_text(json.dumps({"colors": {}}), encoding="utf-8")
+    monkeypatch.setattr(cli, "_require_running", lambda _project, _stage: None)
+    monkeypatch.setattr(cli, "_style_tokens_path", lambda: style)
+
+    cli.storyboard_preview(project)
+
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    assert review["approved"] is False
+    assert review["blocking"]
+    assert review["suggestions"] == "把标题再放大一点"

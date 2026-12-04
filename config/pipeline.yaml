@@ -55,7 +55,7 @@ stages:
       - {artifact: 09_时间轴.json, schema: schemas/timeline.schema.json}
   animation:
     depends_on: [timeline]
-    required: [10_hyperframes/index.html]
+    required: [10_hyperframes/index.html, 10_hyperframes/package.json, 10_hyperframes/assets/voiceover.mp3]
     approval: false
   render:
     depends_on: [animation]
@@ -67,6 +67,7 @@ stages:
     approval: false
     validators:
       - {artifact: 11_质检.json, schema: schemas/quality.schema.json}
+    required_status: {artifact: 11_质检.json, field: status, equals: needs_human_review}
   delivery:
     depends_on: [inspection]
     required: [output/成片.mp4, output/字幕.srt, output/封面.png]

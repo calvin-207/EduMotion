@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "name": "PlaceValue",
+      "status": "implemented",
+      "props": {
+        "focus": {
+          "type": "string",
+          "required": false,
+          "default": "100000000"
+        }
+      },
+      "meaning": "从右往左每四位分级，展示亿级、万级、个级"
+    },
+    {
+      "name": "TenThousandGrid",
+      "status": "implemented",
+      "props": {
+        "groups": {
+          "type": "integer",
+          "default": 100
+        },
+        "items_per_group": {
+          "type": "integer",
+          "default": 100
+        },
+        "value_per_item": {
+          "type": "integer",
+          "default": 10000
+        },
+        "total": {
+          "type": "integer",
+          "default": 100000000
+        }
+      },
+      "meaning": "100组，每组100个点，每点代表1万；每组100万，合计1亿"
+    },
+    {
+      "name": "DailyCountCalendar",
+      "status": "implemented",
+      "props": {
+        "days": {
+          "type": "integer",
+          "required": true
+        },
+        "years": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "meaning": "在一年365天假设下，将天数换算成年数"
+    },
+    {
+      "name": "Clock",
+      "status": "implemented",
+      "props": {
+        "seconds": {
+          "type": "integer",
+          "required": true
+        },
+        "years": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "meaning": "将秒数换算成年数"
+    },
+    {
+      "name": "QuizPrompt",
+      "status": "implemented",
+      "props": {
+        "question": {
+          "type": "string",
+          "required": true
+        },
+        "options": {
+          "type": "array",
+          "required": false
+        },
+        "answer": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "meaning": "展示问题、选项和可选答案揭晓"
+    },
+    {
+      "name": "SummaryCard",
+      "status": "implemented",
+      "props": {
+        "items": {
+          "type": "array",
+          "required": true,
+          "maxItems": 3
+        }
+      },
+      "meaning": "回顾不超过三条核心结论"
+    }
+  ]
+}

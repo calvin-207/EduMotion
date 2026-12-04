@@ -61,6 +61,12 @@ class Pipeline:
                 raise PipelineError(f"{name}: unknown dependencies {sorted(unknown)}")
             if "approval" in spec and not isinstance(spec["approval"], bool):
                 raise PipelineError(f"{name}: approval must be a boolean")
+            validators = spec.get("validators", [])
+            if not isinstance(validators, list) or not all(isinstance(item, dict) for item in validators):
+                raise PipelineError(f"{name}: validators must be a list of validator mappings")
+            for validator in validators:
+                self._safe_relative_path(validator.get("artifact", ""))
+                self._safe_relative_path(validator.get("schema", ""))
             approval_artifact = spec.get("approval_artifact")
             if approval_artifact:
                 self._safe_relative_path(approval_artifact)
@@ -246,6 +252,23 @@ class Pipeline:
             self.save(project, data)
             return entry.copy()
 
+    def _validate_contracts(self, project: Path, stage: str) -> None:
+        from .validators import validate_json
+
+        repository_root = self.config_path.parent.parent
+        for validator in self.stages[stage].get("validators", []):
+            artifact = self._project_artifact(project, validator["artifact"])
+            schema_path = (repository_root / validator["schema"]).resolve()
+            try:
+                schema_path.relative_to(repository_root.resolve())
+            except ValueError as exc:
+                raise PipelineError("schema path escapes the EduMotion repository") from exc
+            if not schema_path.is_file():
+                raise PipelineError(f"schema file does not exist: {validator['schema']}")
+            errors = validate_json(artifact, schema_path)
+            if errors:
+                raise PipelineError(f"contract validation failed for {validator['artifact']}: " + "; ".join(errors))
+
     def complete(self, project: Path, stage: str) -> dict[str, Any]:
         if stage not in self.stages:
             raise PipelineError(f"unknown stage: {stage}")
@@ -260,6 +283,7 @@ class Pipeline:
             missing = self.validate(project, stage)
             if missing:
                 raise PipelineError(f"missing required artifacts: {', '.join(missing)}")
+            self._validate_contracts(project, stage)
             entry.update({
                 "status": "completed",
                 "output_hash": self.output_hash(project, stage),

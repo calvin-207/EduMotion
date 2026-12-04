@@ -1,0 +1,103 @@
+{
+  "project_id": "G4-NUM-006",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "给大数换一个名字",
+      "learning_objective": "激发思考",
+      "narration": {
+        "spoken_text": "一个体育馆有三十六万个座位，这里只是一个假想数量。写成三六后面四个零，也可以写成三十六万。它们表示一样多。",
+        "display_text": "360000 = 36万"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "360000"
+        },
+        "description": "以PlaceValue呈现：360000 = 36万"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S002",
+      "title": "为什么能这样写",
+      "learning_objective": "将整万数准确改写为以万作单位的数，区别改写与估算。",
+      "narration": {
+        "spoken_text": "一万就是一万个一。三十六万个一，可以看成三十六个一万。只是换了计数单位，数量没有变。",
+        "display_text": "36 × 10000 = 360000"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "1万 = 10000",
+            "36个1万 = 360000",
+            "360000 = 36万"
+          ]
+        },
+        "description": "以MathSteps呈现：36 × 10000 = 360000"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S003",
+      "title": "看末尾的四个零",
+      "learning_objective": "将整万数准确改写为以万作单位的数，区别改写与估算。",
+      "narration": {
+        "spoken_text": "一千二百五十万写作一二五零零零零零。个级全零，万级是一二五零，直接写一千二百五十万。",
+        "display_text": "1250 | 0000 → 1250万"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "12500000"
+        },
+        "description": "以PlaceValue呈现：1250 | 0000 → 1250万"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S004",
+      "title": "不是整万就不能乱删",
+      "learning_objective": "将整万数准确改写为以万作单位的数，区别改写与估算。",
+      "narration": {
+        "spoken_text": "如果是三十六万五千，个级还有五千。直接写三十六万，会少掉五千。整万改写与求近似数不是一回事。",
+        "display_text": "365000 ≠ 36万"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "365000"
+        },
+        "description": "以PlaceValue呈现：365000 ≠ 36万"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S005",
+      "title": "再来一个",
+      "learning_objective": "迁移验证",
+      "narration": {
+        "spoken_text": "九百八十万怎样改写？末尾有四个零，万级九八零，所以写成九百八十万，两种写法完全相等。",
+        "display_text": "9800000 = 980万"
+      },
+      "visual": {
+        "component": "MathSteps",
+        "props": {
+          "steps": [
+            "9800000 ÷ 10000 = 980",
+            "9800000 = 980万"
+          ]
+        },
+        "description": "以MathSteps呈现：9800000 = 980万"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    }
+  ]
+}

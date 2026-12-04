@@ -1,0 +1,37 @@
+{
+  "project_id": "G4-NUM-006",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "360000精确改写是？",
+      "options": [
+        "36万",
+        "360万",
+        "3万"
+      ],
+      "correct_index": 0,
+      "explanation": "36×10000=360000。"
+    },
+    {
+      "id": "Q2",
+      "question": "12500000精确改写是？",
+      "options": [
+        "125万",
+        "1250万",
+        "12500万"
+      ],
+      "correct_index": 1,
+      "explanation": "去掉整万数末尾四个零，加万。"
+    },
+    {
+      "id": "Q3",
+      "question": "365000能直接等于36万吗？",
+      "options": [
+        "能",
+        "不能"
+      ],
+      "correct_index": 1,
+      "explanation": "36万是360000，少5000。"
+    }
+  ]
+}

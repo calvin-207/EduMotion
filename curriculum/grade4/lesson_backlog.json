@@ -18,8 +18,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-001",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-002",
@@ -30,8 +33,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-002",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-003",
@@ -42,8 +48,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-003",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-004",
@@ -54,8 +63,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-004",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-005",
@@ -66,8 +78,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-005",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-006",
@@ -78,8 +93,11 @@
           ],
           "visual_component_candidate": "PlaceValue",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-006",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-007",
@@ -90,8 +108,11 @@
           ],
           "visual_component_candidate": "NumberLine",
           "priority": "P2",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/G4-NUM-007",
+          "scene_count": 5,
+          "exercise_count": 3
         },
         {
           "lesson_id": "G4-NUM-008",
@@ -102,8 +123,10 @@
           ],
           "visual_component_candidate": "TenThousandGrid",
           "priority": "P1",
-          "status": "backlog",
-          "textbook_alignment": "unverified"
+          "status": "content_draft",
+          "textbook_alignment": "unverified",
+          "project_path": "examples/MATH-G4-001",
+          "scene_count": 8
         }
       ]
     },

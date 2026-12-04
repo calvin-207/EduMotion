@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-NUM-004",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "六百万零七十写作？",
+      "options": [
+        "600070",
+        "6000070",
+        "6000700"
+      ],
+      "correct_index": 1,
+      "explanation": "万级600，个级0070。"
+    },
+    {
+      "id": "Q2",
+      "question": "八千零三万写作？",
+      "options": [
+        "80030000",
+        "83000000",
+        "8003000"
+      ],
+      "correct_index": 0,
+      "explanation": "万级8003，个级0000。"
+    },
+    {
+      "id": "Q3",
+      "question": "三千零五十万零四百二十的个级是？",
+      "options": [
+        "4200",
+        "0420",
+        "0042"
+      ],
+      "correct_index": 1,
+      "explanation": "千位0、百位4、十位2、个位0。"
+    }
+  ]
+}

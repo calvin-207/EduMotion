@@ -1,0 +1,97 @@
+{
+  "project_id": "G4-NUM-002",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "一长串数字怎么看",
+      "learning_objective": "激发思考",
+      "narration": {
+        "spoken_text": "看到一串很长的数字，你会不会数着数着就忘记数到哪儿了？我们给数字分小队，每队最多四个数位。",
+        "display_text": "12345678"
+      },
+      "visual": {
+        "component": "DigitTable",
+        "props": {
+          "number": 12345678,
+          "caption": "先从最右边找个位"
+        },
+        "description": "以DigitTable呈现：12345678"
+      },
+      "estimated_duration_seconds": 17,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S002",
+      "title": "从右边数四位",
+      "learning_objective": "从右向左分出个级、万级、亿级，正确辨认每一级。",
+      "narration": {
+        "spoken_text": "从右向左数，一、二、三、四，右边这一队叫个级。剩下的四位组成万级。",
+        "display_text": "1234 | 5678"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "12345678"
+        },
+        "description": "以PlaceValue呈现：1234 | 5678"
+      },
+      "estimated_duration_seconds": 13,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S003",
+      "title": "零也有自己的位置",
+      "learning_objective": "从右向左分出个级、万级、亿级，正确辨认每一级。",
+      "narration": {
+        "spoken_text": "再看三千零五十万零四百二十。右边的零不能随便丢掉，四个数位仍然组成个级。",
+        "display_text": "3050 | 0420"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "30500420"
+        },
+        "description": "以PlaceValue呈现：3050 | 0420"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S004",
+      "title": "亿级来了",
+      "learning_objective": "从右向左分出个级、万级、亿级，正确辨认每一级。",
+      "narration": {
+        "spoken_text": "当万级左边又出现数字，就进入亿级。看，一亿的最左边是一个一，右边两级各有四个零。",
+        "display_text": "1 | 0000 | 0000"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "100000000"
+        },
+        "description": "以PlaceValue呈现：1 | 0000 | 0000"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S005",
+      "title": "找一找正确的分法",
+      "learning_objective": "迁移验证",
+      "narration": {
+        "spoken_text": "试一试，五千六百七十八万九千零一应该怎样分级？从右数四位，得到九零零一，左边五六七八。",
+        "display_text": "5678 | 9001"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "56789001"
+        },
+        "description": "以PlaceValue呈现：5678 | 9001"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    }
+  ]
+}

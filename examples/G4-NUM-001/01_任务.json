@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-NUM-001",
+  "title": "十个一万为什么是十万？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识",
+  "duration_seconds": 85,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "理解相邻计数单位的十进关系，区分计数单位与数位。"
+  ],
+  "prerequisites": "认识一、十、百、千、万。",
+  "scope": "独立微课，教材版本未核对",
+  "style_id": "math-lab-v1"
+}

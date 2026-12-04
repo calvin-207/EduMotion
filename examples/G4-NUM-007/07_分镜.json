@@ -1,0 +1,107 @@
+{
+  "project_id": "G4-NUM-007",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "哪一个整万更近",
+      "learning_objective": "激发思考",
+      "narration": {
+        "spoken_text": "假设一个活动有三万二千四百人。只想知道大约有几万人，该选三万还是四万？让数字站到数轴上。",
+        "display_text": "32400 在30000与40000之间"
+      },
+      "visual": {
+        "component": "NumberLine",
+        "props": {
+          "low": 30000,
+          "high": 40000,
+          "value": 32400,
+          "reveal": false
+        },
+        "description": "以NumberLine呈现：32400 在30000与40000之间"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S002",
+      "title": "看中点",
+      "learning_objective": "借助数轴理解整万近似数的四舍五入规则，区分等于与约等于。",
+      "narration": {
+        "spoken_text": "三万和四万的中点是三万五千。三万二千四百在中点左边，更接近三万，所以约等于三万。",
+        "display_text": "32400 ≈ 30000"
+      },
+      "visual": {
+        "component": "NumberLine",
+        "props": {
+          "low": 30000,
+          "high": 40000,
+          "value": 32400
+        },
+        "description": "以NumberLine呈现：32400 ≈ 30000"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S003",
+      "title": "刚好在中间",
+      "learning_objective": "借助数轴理解整万近似数的四舍五入规则，区分等于与约等于。",
+      "narration": {
+        "spoken_text": "三万五千离两边一样远。四舍五入规定遇到五时向上进，所以取四万。注意，这是一条约定。",
+        "display_text": "35000 ≈ 40000"
+      },
+      "visual": {
+        "component": "NumberLine",
+        "props": {
+          "low": 30000,
+          "high": 40000,
+          "value": 35000
+        },
+        "description": "以NumberLine呈现：35000 ≈ 40000"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S004",
+      "title": "要看哪一位",
+      "learning_objective": "借助数轴理解整万近似数的四舍五入规则，区分等于与约等于。",
+      "narration": {
+        "spoken_text": "如果精确到万位，只看万位右边的千位。三万七千六百的千位是七，大于五，往上进成四万。",
+        "display_text": "37600 ≈ 40000"
+      },
+      "visual": {
+        "component": "NumberLine",
+        "props": {
+          "low": 30000,
+          "high": 40000,
+          "value": 37600
+        },
+        "description": "以NumberLine呈现：37600 ≈ 40000"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S005",
+      "title": "你来选近似数",
+      "learning_objective": "迁移验证",
+      "narration": {
+        "spoken_text": "六万四千九百精确到万位是多少？千位是四，所以取六万。近似数要写约等号，不是等号。",
+        "display_text": "64900 ≈ 60000"
+      },
+      "visual": {
+        "component": "NumberLine",
+        "props": {
+          "low": 60000,
+          "high": 70000,
+          "value": 64900
+        },
+        "description": "以NumberLine呈现：64900 ≈ 60000"
+      },
+      "estimated_duration_seconds": 15,
+      "transition": "在关键数字处停留，切换至下一步"
+    }
+  ]
+}

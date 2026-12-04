@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-NUM-003",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "34050000读作？",
+      "options": [
+        "三千四百零五万",
+        "三千四百五十万",
+        "三千四百零五万零"
+      ],
+      "correct_index": 0,
+      "explanation": "个级全零，不读；万级内部零读一次。"
+    },
+    {
+      "id": "Q2",
+      "question": "30500420读作？",
+      "options": [
+        "三千零五十万四百二十",
+        "三千零五十万零四百二十",
+        "三千五百万零四百二十"
+      ],
+      "correct_index": 1,
+      "explanation": "个级缺千位，需读一个零。"
+    },
+    {
+      "id": "Q3",
+      "question": "40000008读作？",
+      "options": [
+        "四千万八",
+        "四千万零零八",
+        "四千万零八"
+      ],
+      "correct_index": 2,
+      "explanation": "跨数级的连续占位零只读一次。"
+    }
+  ]
+}

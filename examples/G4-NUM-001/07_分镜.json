@@ -1,0 +1,106 @@
+{
+  "project_id": "G4-NUM-001",
+  "version": 1,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "仓库里的十箱积木",
+      "learning_objective": "激发思考",
+      "narration": {
+        "spoken_text": "想象每箱有一万块积木。这里有十箱，一共有多少块？先猜猜，答案是一万、十万还是一百万？",
+        "display_text": "10箱，每箱1万"
+      },
+      "visual": {
+        "component": "QuizPrompt",
+        "props": {
+          "question": "十箱，每箱一万块，共多少块？",
+          "options": [
+            "1万",
+            "10万",
+            "100万"
+          ]
+        },
+        "description": "以QuizPrompt呈现：10箱，每箱1万"
+      },
+      "estimated_duration_seconds": 16,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S002",
+      "title": "把十箱合在一起",
+      "learning_objective": "理解相邻计数单位的十进关系，区分计数单位与数位。",
+      "narration": {
+        "spoken_text": "一个格子代表一箱，也就是一万块。数一数，十个格子就是十个一万。把它们合成一个更大的计数单位，叫十万。",
+        "display_text": "10个一万 = 十万"
+      },
+      "visual": {
+        "component": "UnitExchange",
+        "props": {
+          "unit": 10000,
+          "count": 10
+        },
+        "description": "以UnitExchange呈现：10个一万 = 十万"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S003",
+      "title": "数位是数字的位置",
+      "learning_objective": "理解相邻计数单位的十进关系，区分计数单位与数位。",
+      "narration": {
+        "spoken_text": "把十万写出来，是一后面五个零。这个一站在十万位，表示一个十万。十万是计数单位，十万位是它所在的位置。",
+        "display_text": "100000：十万位上的1"
+      },
+      "visual": {
+        "component": "DigitTable",
+        "props": {
+          "number": 100000,
+          "focus_place": "十万",
+          "caption": "十万是计数单位，十万位是位置"
+        },
+        "description": "以DigitTable呈现：100000：十万位上的1"
+      },
+      "estimated_duration_seconds": 18,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S004",
+      "title": "再向前走一步",
+      "learning_objective": "理解相邻计数单位的十进关系，区分计数单位与数位。",
+      "narration": {
+        "spoken_text": "如果把十个十万合起来呢？同样是十个变成一个更大的单位。这次得到一百万。",
+        "display_text": "10个十万 = 一百万"
+      },
+      "visual": {
+        "component": "UnitExchange",
+        "props": {
+          "unit": 100000,
+          "count": 10
+        },
+        "description": "以UnitExchange呈现：10个十万 = 一百万"
+      },
+      "estimated_duration_seconds": 14,
+      "transition": "在关键数字处停留，切换至下一步"
+    },
+    {
+      "scene_id": "S005",
+      "title": "自己来解释",
+      "learning_objective": "迁移验证",
+      "narration": {
+        "spoken_text": "现在试着解释，十个百万合起来是多少？先在心里说出理由。答案是一千万，因为相邻两个计数单位之间是十进关系。",
+        "display_text": "10个百万 = 一千万"
+      },
+      "visual": {
+        "component": "UnitExchange",
+        "props": {
+          "unit": 1000000,
+          "count": 10
+        },
+        "description": "以UnitExchange呈现：10个百万 = 一千万"
+      },
+      "estimated_duration_seconds": 19,
+      "transition": "在关键数字处停留，切换至下一步"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "project_id": "G4-NUM-006",
+  "title": "把大数换成以万为单位，大小变了吗？",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识",
+  "duration_seconds": 84,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "将整万数准确改写为以万作单位的数，区别改写与估算。"
+  ],
+  "prerequisites": "理解一万等于10000、认识数级。",
+  "scope": "独立微课，教材版本未核对",
+  "style_id": "math-lab-v1"
+}

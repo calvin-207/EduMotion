@@ -1,0 +1,38 @@
+{
+  "project_id": "G4-NUM-007",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "32400精确到万位是？",
+      "options": [
+        "3万",
+        "4万",
+        "32万"
+      ],
+      "correct_index": 0,
+      "explanation": "千位2，小于5。"
+    },
+    {
+      "id": "Q2",
+      "question": "35000精确到万位是？",
+      "options": [
+        "3万",
+        "4万",
+        "350万"
+      ],
+      "correct_index": 1,
+      "explanation": "正好在中点，四舍五入规定进一。"
+    },
+    {
+      "id": "Q3",
+      "question": "64900精确到万位是？",
+      "options": [
+        "6万",
+        "7万",
+        "64万"
+      ],
+      "correct_index": 0,
+      "explanation": "千位4，不因百位9而向上进。"
+    }
+  ]
+}

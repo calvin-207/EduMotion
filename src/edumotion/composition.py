@@ -204,7 +204,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--prima
 .summary-card li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800}
 .summary-card li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:15px}
 @media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{font-size:8px;height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
-""".replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__FONT__", font);
+""".replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__FONT__", font)
     document = (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'

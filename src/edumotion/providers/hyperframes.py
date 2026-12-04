@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import subprocess
 from typing import Any
 
@@ -25,8 +27,17 @@ class HyperFramesRunner:
         self.executable = executable or os.getenv("HYPERFRAMES_EXECUTABLE", "npx")
         self.npm_executable = npm_executable or os.getenv("NPM_EXECUTABLE", "npm")
         self.timeout_seconds = timeout_seconds
-        if not self.version or any(char.isspace() for char in self.version):
-            raise HyperFramesError("HYPERFRAMES_CLI_VERSION must be an exact version string")
+        if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?", self.version):
+            raise HyperFramesError("HYPERFRAMES_CLI_VERSION must be an exact semantic version")
+
+    @staticmethod
+    def _portable_argv(arguments: list[str]) -> list[str]:
+        if os.name == "nt":
+            resolved = shutil.which(arguments[0])
+            if resolved and resolved.lower().endswith((".cmd", ".bat")):
+                command_line = subprocess.list2cmdline([resolved, *arguments[1:]])
+                return ["cmd.exe", "/d", "/s", "/c", command_line]
+        return arguments
 
     def _argv(self, *arguments: str) -> list[str]:
         executable_name = Path(self.executable).name.lower()
@@ -38,7 +49,7 @@ class HyperFramesRunner:
         project_dir = Path(project_dir).resolve()
         if not project_dir.is_dir():
             raise HyperFramesError(f"HyperFrames project directory does not exist: {project_dir}")
-        command = self._argv(*arguments)
+        command = self._portable_argv(self._argv(*arguments))
         environment = os.environ.copy()
         environment.setdefault("HYPERFRAMES_AGENT", "1")
         environment.setdefault("HYPERFRAMES_NO_TELEMETRY", "1")
@@ -69,13 +80,25 @@ class HyperFramesRunner:
         package_json = project_dir / "package.json"
         if not package_json.is_file():
             raise HyperFramesError("HyperFrames project is missing package.json")
+        try:
+            package = json.loads(package_json.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise HyperFramesError("HyperFrames project package.json is invalid") from exc
+        if package.get("dependencies", {}).get("hyperframes") != self.version:
+            raise HyperFramesError(
+                f"project HyperFrames version must match the pinned CLI version {self.version}"
+            )
         gsap_bundle = project_dir / "node_modules" / "gsap" / "dist" / "gsap.min.js"
-        cli_binary = project_dir / "node_modules" / ".bin" / "hyperframes"
-        if gsap_bundle.is_file() and cli_binary.exists():
+        bin_dir = project_dir / "node_modules" / ".bin"
+        cli_binary = any((bin_dir / name).exists() for name in ("hyperframes", "hyperframes.cmd", "hyperframes.ps1"))
+        if gsap_bundle.is_file() and cli_binary:
             return
+        npm_command = self._portable_argv(
+            [self.npm_executable, "install", "--no-audit", "--no-fund"]
+        )
         try:
             result = subprocess.run(
-                [self.npm_executable, "install", "--no-audit", "--no-fund"],
+                npm_command,
                 cwd=project_dir,
                 capture_output=True,
                 text=True,
@@ -89,6 +112,9 @@ class HyperFramesRunner:
         if result.returncode != 0:
             detail = (result.stderr or result.stdout or "npm install failed").strip()
             raise HyperFramesError(f"cannot install pinned HyperFrames project dependencies: {detail[-4000:]}")
+        cli_installed = any((bin_dir / name).exists() for name in ("hyperframes", "hyperframes.cmd", "hyperframes.ps1"))
+        if not gsap_bundle.is_file() or not cli_installed:
+            raise HyperFramesError("npm install finished but pinned HyperFrames/GSAP binaries are missing")
 
     def lint_and_check(self, project_dir: Path) -> dict[str, Any]:
         self.install_dependencies(project_dir)

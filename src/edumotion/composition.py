@@ -1,0 +1,327 @@
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+from typing import Any
+
+
+class CompositionError(ValueError):
+    pass
+
+
+def _esc(value: Any) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def _slug(value: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "-", value).strip("-")
+    return slug or "scene"
+
+
+def _fmt(value: float) -> str:
+    return f"{float(value):.3f}".rstrip("0").rstrip(".")
+
+
+def _visual_markup(scene: dict[str, Any]) -> str:
+    visual = scene.get("visual", {})
+    component = visual.get("component", "ConceptCard")
+    props = visual.get("props", {})
+    display = scene.get("narration", {}).get("display_text", "")
+
+    if component == "PlaceValue":
+        raw = "".join(char for char in str(props.get("focus", "100000000")) if char.isdigit())
+        raw = raw or "100000000"
+        groups = []
+        while raw:
+            groups.insert(0, raw[-4:])
+            raw = raw[:-4]
+        labels = ["个级", "万级", "亿级"]
+        markup = []
+        for index, value in enumerate(reversed(groups)):
+            group_label = labels[index] if index < len(labels) else f"更高数级{index + 1}"
+            digits = value if index == 0 else value.zfill(4)
+            markup.append(
+                f'<div class="number-group"><span class="group-label">{_esc(group_label)}</span>'
+                f'<strong class="number-digits">{_esc(digits)}</strong></div>'
+            )
+        markup.reverse()
+        return (
+            '<div class="place-value"><div class="place-groups">' + "".join(markup)
+            + '</div><div class="number-meaning">从右往左，每四个数位分成一级</div>'
+            '<div class="visual-caption">1 | 0000 | 0000 = 一亿</div></div>'
+        )
+
+    if component in {"TenThousandGrid", "AreaModel"}:
+        clusters = "".join('<div class="cluster">100万</div>' for _ in range(100))
+        dots = "".join('<i class="mini-dot"></i>' for _ in range(100))
+        return (
+            '<div class="big-number-model"><div class="cluster-area">'
+            '<div class="cluster-grid">' + clusters + '</div>'
+            '<div class="model-math">100组 × 100万 = 1亿</div>'
+            '<div class="visual-caption">每个大格代表100万，一共100个大格</div></div>'
+            '<div class="zoom-panel"><div class="zoom-title">放大其中一组</div>'
+            '<div class="mini-grid">' + dots + '</div>'
+            '<strong>100个小点 = 100万</strong>'
+            '<span>每个小点代表1万</span></div></div>'
+        )
+
+    if component in {"DailyCountCalendar", "NumberLine"}:
+        days = int(props.get("days", props.get("value", 10000)))
+        years = float(props.get("years", days / 365))
+        bars = "".join('<i></i>' for _ in range(10))
+        return (
+            '<div class="time-model"><div class="time-number">'
+            f'{_esc(format(days, ","))}<small>天</small></div>'
+            '<div class="time-bars">' + bars + '</div>'
+            f'<div class="time-equation">{_esc(format(days, ","))} ÷ 365 ≈ {_esc(f"{years:.1f}")} 年</div>'
+            '<div class="visual-caption">假设每天数1万粒，全年每天都数，不中断</div></div>'
+        )
+
+    if component == "Clock":
+        seconds = int(props.get("seconds", 100000000))
+        years = float(props.get("years", seconds / (365 * 24 * 60 * 60)))
+        return (
+            '<div class="clock-model"><div class="clock-number">'
+            f'{_esc(format(seconds, ","))}</div><div class="clock-unit">秒</div>'
+            f'<div class="clock-result">≈ {_esc(f"{years:.2f}")} 年</div>'
+            '<div class="visual-caption">每秒数一个数，连续不停地数</div></div>'
+        )
+
+    if component == "QuizPrompt":
+        question = _esc(props.get("question", display))
+        options = props.get("options", [])
+        choices = "".join(f'<span class="quiz-choice">{_esc(item)}</span>' for item in options)
+        answer = props.get("answer")
+        answer_markup = (
+            f'<div class="quiz-answer">答案：{_esc(answer)}</div>' if answer is not None else ""
+        )
+        return (
+            '<div class="quiz-card"><div class="quiz-label">轮到你来想一想</div>'
+            f'<div class="quiz-question">{question}</div><div class="quiz-choices">{choices}</div>'
+            f'{answer_markup}</div>'
+        )
+
+    if component == "SummaryCard":
+        items = props.get("items", [])
+        rows = "".join(
+            f'<li><span>{index:02d}</span>{_esc(item)}</li>'
+            for index, item in enumerate(items, start=1)
+        )
+        return f'<div class="summary-card"><ol>{rows}</ol></div>'
+
+    if component in {"Angle", "Triangle", "ParallelLines", "BarChart", "ShoppingTotal"}:
+        return (
+            f'<div class="concept-visual"><div class="concept-icon">{_esc(component)}</div>'
+            f'<div class="visual-caption">{_esc(display)}</div></div>'
+        )
+    return (
+        '<div class="concept-visual"><div class="concept-icon">数学探索</div>'
+        f'<div class="visual-caption">{_esc(display or component)}</div></div>'
+    )
+
+
+class HyperFramesCompositionBuilder:
+    """Build a local, seekable HyperFrames composition from approved artifacts."""
+
+    HYPERFRAMES_VERSION = "0.10.13"
+    GSAP_VERSION = "3.13.0"
+
+    def build(
+        self,
+        project_dir: Path,
+        storyboard: dict[str, Any],
+        timeline: dict[str, Any],
+        voice_audio: Path,
+        style_tokens: dict[str, Any] | None = None,
+        font_file: Path | None = None,
+        resolution: dict[str, int] | None = None,
+    ) -> Path:
+        project_dir = Path(project_dir).resolve()
+        scenes = storyboard.get("scenes", [])
+        timed_scenes = timeline.get("scenes", [])
+        if not scenes or len(scenes) != len(timed_scenes):
+            raise CompositionError("storyboard and timeline must contain the same non-zero number of scenes")
+        voice_audio = Path(voice_audio)
+        if not voice_audio.is_file() or voice_audio.stat().st_size == 0:
+            raise CompositionError("a non-empty narration MP3 is required to build the composition")
+        project_dir.mkdir(parents=True, exist_ok=True)
+        assets = project_dir / "assets"
+        assets.mkdir(exist_ok=True)
+        shutil.copy2(voice_audio, assets / "voiceover.mp3")
+
+        tokens = style_tokens or {}
+        colors = tokens.get("colors", {})
+        background = colors.get("background", "#F5F7FF")
+        primary = colors.get("primary", "#356AE6")
+        accent = colors.get("secondary", "#FFC857")
+        text_color = colors.get("text", "#17233B")
+        font_family = tokens.get("typography", {}).get("font_family", "Noto Sans SC")
+        font_css = ""
+        if font_file:
+            font_file = Path(font_file)
+            if not font_file.is_file():
+                raise CompositionError(f"font file does not exist: {font_file}")
+            font_dir = assets / "fonts"
+            font_dir.mkdir(exist_ok=True)
+            shutil.copy2(font_file, font_dir / font_file.name)
+            font_css = (
+                "@font-face{font-family:'EduMotionCJK';"
+                f"src:url('assets/fonts/{_esc(font_file.name)}') format('truetype');font-display:swap;}}"
+            )
+            font_family = "EduMotionCJK"
+
+        duration = float(timeline["total_duration_seconds"])
+        resolution = resolution or {}
+        width = int(resolution.get("width", 1920))
+        height = int(resolution.get("height", 1080))
+        fps = int(timeline.get("fps", resolution.get("fps", 30)))
+        if width < 320 or height < 240 or fps < 1 or fps > 120:
+            raise CompositionError("invalid output resolution or frame rate")
+        scene_markup = []
+        animation_lines = []
+        for index, (scene, timed) in enumerate(zip(scenes, timed_scenes, strict=True), start=1):
+            scene_id = _slug(str(timed["scene_id"]))
+            element_id = f"scene-{index:03d}-{scene_id}"
+            start = float(timed["start_seconds"])
+            end = float(timed["end_seconds"])
+            if start < 0 or end <= start or end > duration + 0.25:
+                raise CompositionError(f"invalid scene timing for {scene_id}")
+            title = scene.get("title", timed.get("title", ""))
+            objective = scene.get("learning_objective", "")
+            display_text = scene.get("narration", {}).get("display_text", "")
+            scene_markup.append(
+                f'<section id="{element_id}" class="clip scene" data-start="{_fmt(start)}" '
+                f'data-duration="{_fmt(end - start)}" data-track-index="0">'
+                f'<div class="scene-kicker">EDUMOTION · 第 {index:02d} 幕</div>'
+                f'<h1>{_esc(title)}</h1>'
+                f'<div class="visual-stage">{_visual_markup(scene)}</div>'
+                f'<div class="display-text">{_esc(display_text)}</div>'
+                f'<div class="objective">{_esc(objective)}</div>'
+                '</section>'
+            )
+            animation_lines.append(
+                f'tl.fromTo("#{element_id}",{{opacity:0,y:28}},'
+                f'{{opacity:1,y:0,duration:0.48,ease:"power2.out"}},{_fmt(start)});'
+                f'tl.to("#{element_id}",{{opacity:0,duration:0.24,ease:"power1.in"}},'
+                f'{_fmt(max(start, end - 0.24))});'
+            )
+
+        caption_markup = []
+        for index, cue in enumerate(timeline.get("captions", []), start=1):
+            start = float(cue["start_seconds"])
+            end = float(cue["end_seconds"])
+            if end <= start:
+                continue
+            caption_id = f"caption-{index:04d}"
+            caption_markup.append(
+                f'<div id="{caption_id}" class="clip caption" data-start="{_fmt(start)}" '
+                f'data-duration="{_fmt(end - start)}" data-track-index="2">{_esc(cue["text"])}</div>'
+            )
+            animation_lines.append(
+                f'tl.fromTo("#{caption_id}",{{opacity:0,y:12}},'
+                f'{{opacity:1,y:0,duration:0.12,ease:"power1.out"}},{_fmt(start)});'
+            )
+
+        html_doc = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{_esc(storyboard.get("project_id", "EduMotion"))}</title>
+<style>
+{font_css}
+:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};}}
+*{{box-sizing:border-box}}
+html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}","Microsoft YaHei","PingFang SC",sans-serif}}
+#root{{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 80% 15%,#ffffff 0%,var(--bg) 58%,#e9efff 100%)}}
+.scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
+.scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
+h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
+.visual-stage{{width:78%;height:42%;display:flex;align-items:center;justify-content:center;border-radius:2.2vw;background:rgba(255,255,255,.88);box-shadow:0 1.2vw 3vw rgba(40,70,130,.10);padding:2.2vw;margin-bottom:2.4vh}}
+.display-text{{font-size:2.8vw;line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
+.objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
+.place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
+.place-groups{{display:flex;align-items:stretch;justify-content:center;gap:1vw}}
+.number-group{{min-width:10vw;padding:1vw 1.2vw;border-radius:1vw;background:#edf2ff;display:flex;flex-direction:column;gap:.8vh}}
+.group-label{{font-size:1.3vw;color:#65728c;font-weight:700}}
+.number-digits{{font-size:3.6vw;letter-spacing:.12em;color:var(--primary);font-weight:900}}
+.number-meaning{{font-size:1.7vw;color:var(--ink);font-weight:750}}
+.visual-caption{{font-size:1.35vw;color:#66718a;margin-top:.5vh}}
+.big-number-model{{flex-direction:row;justify-content:center;gap:2.5vw}}
+.cluster-area{{display:flex;flex-direction:column;align-items:center;gap:.8vh}}
+.cluster-grid{{display:grid;grid-template-columns:repeat(10,3.4vw);gap:.22vw}}
+.cluster{{height:2.45vw;border-radius:.28vw;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:.85vw;font-weight:800}}
+.model-math{{font-size:2vw;font-weight:900;color:var(--ink)}}
+.zoom-panel{{min-width:14vw;padding:1.2vw;border:2px solid #e5eaf5;border-radius:1vw;background:#fff;display:flex;flex-direction:column;align-items:center;gap:.8vh}}
+.zoom-title{{font-size:1.35vw;font-weight:800;color:#66718a}}
+.mini-grid{{display:grid;grid-template-columns:repeat(10,.42vw);gap:.13vw;padding:.5vw;background:#eef3ff;border-radius:.5vw}}
+.mini-dot{{width:.42vw;height:.42vw;border-radius:50%;background:var(--accent)}}
+.zoom-panel strong{{font-size:1.5vw;color:var(--primary)}}
+.zoom-panel span{{font-size:1.15vw;color:#66718a}}
+.time-number{{font-size:5vw;font-weight:900;color:var(--primary);line-height:1}}
+.time-number small{{font-size:1.8vw;margin-left:.5vw}}
+.time-bars{{display:grid;grid-template-columns:repeat(10,4.2vw);gap:.45vw}}
+.time-bars i{{height:2vw;border-radius:.35vw;background:linear-gradient(90deg,#356ae6,#83a4f5)}}
+.time-equation{{font-size:2.1vw;font-weight:850;color:var(--ink)}}
+.clock-model{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.8vw;color:var(--primary)}}
+.clock-number{{font-size:4.2vw;font-weight:900}}
+.clock-unit{{font-size:1.8vw;font-weight:800}}
+.clock-result{{width:100%;font-size:2.4vw;font-weight:900;color:var(--ink)}}
+.quiz-card{{padding:1vw 2vw}}
+.quiz-label{{font-size:1.5vw;color:var(--primary);font-weight:900;letter-spacing:.12em}}
+.quiz-question{{font-size:2.4vw;line-height:1.35;font-weight:850;max-width:90%}}
+.quiz-choices{{display:flex;justify-content:center;gap:1.2vw;flex-wrap:wrap}}
+.quiz-choice{{padding:.8vw 1.5vw;border-radius:1vw;background:#edf2ff;color:var(--primary);font-size:1.6vw;font-weight:850}}
+.quiz-answer{{font-size:1.8vw;color:#16865c;font-weight:900}}
+.summary-card ol{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:1.1vh;text-align:left}}
+.summary-card li{{display:flex;align-items:center;gap:1vw;font-size:1.8vw;font-weight:800}}
+.summary-card li span{{display:grid;place-items:center;width:2.7vw;height:2.7vw;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:1.2vw}}
+.concept-visual{{display:flex;flex-direction:column;align-items:center;gap:1.5vh}}
+.concept-icon{{font-size:3vw;font-weight:900;color:var(--primary)}}
+.caption{{position:absolute;left:12%;right:12%;bottom:8%;z-index:20;text-align:center;padding:1.2vh 2vw;border-radius:1vw;background:rgba(23,35,59,.88);color:#fff;font-size:2.1vw;line-height:1.35;font-weight:700;opacity:0}}
+</style>
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{_fmt(duration)}" data-width="{width}" data-height="{height}" data-fps="{fps}">
+{''.join(scene_markup)}
+<audio id="voiceover" class="clip" data-start="0" data-duration="{_fmt(duration)}" data-track-index="1" src="assets/voiceover.mp3"></audio>
+{''.join(caption_markup)}
+</div>
+<script>
+window.__timelines=window.__timelines||{{}};
+const tl=gsap.timeline({{paused:true}});
+{''.join(animation_lines)}
+window.__timelines["main"]=tl;
+</script>
+</body>
+</html>
+"""
+        (project_dir / "index.html").write_text(html_doc, encoding="utf-8")
+        package = {
+            "name": "edumotion-hyperframes-project",
+            "private": True,
+            "type": "module",
+            "scripts": {
+                "lint": "hyperframes lint --json",
+                "check": "hyperframes check --json",
+                "render": "hyperframes render --output ../11_预览.mp4 --quality delivery",
+            },
+            "dependencies": {
+                "gsap": self.GSAP_VERSION,
+                "hyperframes": self.HYPERFRAMES_VERSION,
+            },
+        }
+        (project_dir / "package.json").write_text(
+            json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        notes = (
+            "# Render notes\n\nInstall pinned dependencies with npm install. "
+            "Run HyperFrames lint and check, inspect snapshots, and render only after human review. "
+            "A system CJK font fallback is used unless a licensed local font file is supplied.\n"
+        )
+        (project_dir / "EDUMOTION_RENDER_NOTES.md").write_text(notes, encoding="utf-8")
+        return project_dir / "index.html"

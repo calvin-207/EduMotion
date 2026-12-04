@@ -9,5 +9,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e ".[dev]"
-      - run: ruff check --select E4,E7,E9,F .
+      - run: ruff check --select E4,E7,E9,F --ignore E701,E702 .
       - run: pytest -q

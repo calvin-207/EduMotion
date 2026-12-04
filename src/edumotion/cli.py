@@ -57,7 +57,7 @@ def _read_json(path: Path):
 
 def _write_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 @app.command("init-demo")
@@ -151,7 +151,7 @@ def validate(project: Path, stage: str):
 @app.command()
 def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace existing narration artifacts.")):
     storyboard = _read_json(project / "07_分镜.json")
-    spoken_text = "\\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
+    spoken_text = "\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
     provider = ElevenLabsTTS()
     try:
         result = provider.synthesize(

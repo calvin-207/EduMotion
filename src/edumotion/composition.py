@@ -204,9 +204,51 @@ class HyperFramesCompositionBuilder:
                 f'<div class="objective">{_esc(objective)}</div>'
                 '</section>'
             )
+            component = scene.get("visual", {}).get("component")
             animation_lines.append(
                 f'tl.fromTo("#{element_id}",{{opacity:0,y:28}},'
                 f'{{opacity:1,y:0,duration:0.48,ease:"power2.out"}},{_fmt(start)});'
+            )
+            if component == "PlaceValue":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .number-group",{{opacity:0,y:16}},'
+                    f'{{opacity:1,y:0,duration:0.35,stagger:0.18,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.35)});'
+                )
+            elif component in {"TenThousandGrid", "AreaModel"}:
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .cluster",{{opacity:0.18,scale:0.82}},'
+                    f'{{opacity:1,scale:1,duration:0.24,stagger:0.006,ease:"back.out(1.2)"}},'
+                    f'{_fmt(start + 0.35)});'
+                    f'tl.fromTo("#{element_id} .mini-dot",{{opacity:0,scale:0}},'
+                    f'{{opacity:1,scale:1,duration:0.16,stagger:0.008,ease:"back.out(1.6)"}},'
+                    f'{_fmt(start + 0.55)});'
+                )
+            elif component == "DailyCountCalendar":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .time-bars i",{{scaleX:0,transformOrigin:"left center"}},'
+                    f'{{scaleX:1,duration:0.32,stagger:0.08,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.4)});'
+                )
+            elif component == "Clock":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .clock-number",{{scale:0.88,opacity:0}},'
+                    f'{{scale:1,opacity:1,duration:0.55,ease:"back.out(1.5)"}},'
+                    f'{_fmt(start + 0.35)});'
+                )
+            elif component == "QuizPrompt":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .quiz-choice",{{opacity:0,y:12}},'
+                    f'{{opacity:1,y:0,duration:0.28,stagger:0.16,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.5)});'
+                )
+            elif component == "SummaryCard":
+                animation_lines.append(
+                    f'tl.fromTo("#{element_id} .summary-card li",{{opacity:0,x:-16}},'
+                    f'{{opacity:1,x:0,duration:0.35,stagger:0.28,ease:"power2.out"}},'
+                    f'{_fmt(start + 0.4)});'
+                )
+            animation_lines.append(
                 f'tl.to("#{element_id}",{{opacity:0,duration:0.24,ease:"power1.in"}},'
                 f'{_fmt(max(start, end - 0.24))});'
             )

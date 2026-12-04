@@ -72,3 +72,44 @@ def test_grade_four_large_number_visuals_are_mathematically_consistent():
     })
     assert "100,000,000" in clock
     assert "3.17" in clock
+
+
+def test_builder_adds_learning_paced_component_animations(tmp_path):
+    audio = tmp_path / "voice.mp3"
+    audio.write_bytes(b"fake mp3")
+    storyboard = {
+        "project_id": "MATH-G4-001",
+        "scenes": [
+            {
+                "scene_id": "S001",
+                "title": "数位分级",
+                "learning_objective": "认识数位",
+                "narration": {"spoken_text": "一亿", "display_text": "1 | 0000 | 0000"},
+                "visual": {"component": "PlaceValue", "props": {"focus": "100000000"}},
+            },
+            {
+                "scene_id": "S002",
+                "title": "一万个一万",
+                "learning_objective": "理解分组",
+                "narration": {"spoken_text": "一万个一万", "display_text": "100组 × 100万 = 1亿"},
+                "visual": {"component": "TenThousandGrid", "props": {}},
+            },
+        ],
+    }
+    timeline = {
+        "fps": 30,
+        "total_duration_seconds": 10.0,
+        "scenes": [
+            {"scene_id": "S001", "start_seconds": 0.0, "end_seconds": 5.0},
+            {"scene_id": "S002", "start_seconds": 5.0, "end_seconds": 10.0},
+        ],
+        "captions": [],
+    }
+    index = HyperFramesCompositionBuilder().build(
+        tmp_path / "10_hyperframes", storyboard, timeline, audio
+    )
+    html = index.read_text(encoding="utf-8")
+    assert '.number-group' in html
+    assert '.cluster' in html
+    assert 'stagger:0.18' in html
+    assert 'stagger:0.006' in html

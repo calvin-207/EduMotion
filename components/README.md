@@ -15,6 +15,12 @@
 
 组件当前由 `src/edumotion/composition.py` 生成，必须通过 `tests/test_composition.py` 中的数学一致性测试。
 
+| DigitTable | 数位与占位零 | number、focus_place |
+| CompareNumbers | 比较大小 | left、right |
+| NumberLine | 近似数 | low、high、value |
+| UnitExchange | 计数单位组合 | unit、count |
+| MathSteps | 分步算式 | steps |
+
 ## 计划扩展
 
 - ArithmeticLongMultiplication

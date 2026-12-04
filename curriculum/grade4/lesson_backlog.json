@@ -126,7 +126,8 @@
           "status": "content_draft",
           "textbook_alignment": "unverified",
           "project_path": "examples/MATH-G4-001",
-          "scene_count": 8
+          "scene_count": 8,
+          "exercise_count": 3
         }
       ]
     },

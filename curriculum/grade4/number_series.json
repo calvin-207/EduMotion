@@ -62,7 +62,8 @@
       "title": "一亿有多大？",
       "scenes": 8,
       "path": "examples/MATH-G4-001",
-      "status": "content_draft"
+      "status": "content_draft",
+      "exercises": 3
     }
   ]
 }

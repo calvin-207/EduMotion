@@ -85,6 +85,10 @@ def _visual_markup(scene: dict[str, Any]) -> str:
             raise CompositionError("inconsistent days-to-years estimate")
         bars = "".join('<i></i>' for _ in range(10))
         year_label = f"{years:.1f}"
+        if not props.get("show_years", True):
+            return ('<div class="time-model"><div class="time-number">'
+                    f'{days:,}<small>天</small></div><div class="time-bars">{bars}</div>'
+                    '<div class="visual-caption">十段等长时间，每段是总天数的十分之一</div></div>')
         return (
             '<div class="time-model"><div class="time-number">'
             f'{_esc(format(days, ","))}<small>天</small></div>'
@@ -141,6 +145,7 @@ def build_storyboard_preview(
     storyboard: dict[str, Any],
     output_path: Path,
     style_tokens: dict[str, Any] | None = None,
+    exercises: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Create a no-audio HTML review page so visuals can be approved before paid TTS."""
     scenes = storyboard.get("scenes", [])
@@ -216,14 +221,38 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--prima
 .summary-card li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:15px}
 @media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{font-size:8px;height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
 """.replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__FONT__", font)
+    learning_header = ""
+    learning_footer = ""
+    heading = _esc(storyboard.get("title", storyboard.get("project_id", "EduMotion")))
+    lead = "无音频分镜预览：审核数学图示、画面与旁白。"
+    if exercises is not None:
+        from .learning_preview import learning_controls
+        learning_header, learning_footer = learning_controls(exercises)
+        lead = "学习预览 · 观察图形，读懂讲解，自己完成挑战。此版未配音，尚待教学审核。"
+        cards = [card.replace("<details>", "<details open>") for card in cards]
+        style += """
+body{padding:24px 16px}.scene-card[hidden],.practice[hidden]{display:none}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;flex-wrap:wrap}
+.navbar button,.practice button{font:inherit;color:var(--ink);background:white;border:1px solid #c9d6ed;border-radius:12px;padding:12px 18px;cursor:pointer}
+.navbar button:disabled{opacity:.4;cursor:default}.navbar button:focus-visible,.practice button:focus-visible{outline:3px solid #d58a00}
+.practice button{display:block;text-align:left;margin:8px 0;width:100%}
+.practice button[aria-pressed=true]{outline:3px solid var(--primary)}
+.practice{background:white;border:1px solid #dce5f4;padding:22px;border-radius:18px;margin:18px 0}
+.practice fieldset{border:0;border-top:1px solid #dce5f4;margin:20px 0;padding:14px 0 0;min-width:0}
+.practice legend{font-weight:800;padding:0 4px}.feedback{min-height:1.6em;line-height:1.5}
+.visual-stage{min-height:230px}.visual-stage svg{max-width:100%;height:auto}
+.cluster-area{max-width:100%}.cluster-grid{grid-template-columns:repeat(10,minmax(0,1fr));width:min(480px,100%)}
+.time-bars{grid-template-columns:repeat(10,minmax(0,1fr));width:min(480px,100%)}
+@media(max-width:700px){.number-group{min-width:84px;padding:10px}.number-digits{font-size:24px}.place-groups{gap:6px}.visual-stage{min-height:150px}.time-number,.clock-number{font-size:36px}.time-equation{font-size:20px}.cluster{font-size:8px}.model-math{font-size:18px}.scene-card h2{font-size:20px}.summary-card li{font-size:17px}.clock-result{font-size:24px}}
+"""
     document = (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{_esc(storyboard.get("project_id", "EduMotion"))} · 分镜预览</title>'
         f'<style>{style}</style></head><body><main>'
-        f'<h1>{_esc(storyboard.get("project_id", "EduMotion"))} · 分镜视觉预览</h1>'
-        '<p class="lead">无音频预览：先审核数学图示、画面信息量与旁白，再调用语音服务，避免为未通过的分镜支付TTS费用。</p>'
-        + "".join(cards)
+        f'<h1>{heading} · {"学习预览" if exercises is not None else "分镜视觉预览"}</h1>'
+        f'<p class="lead">{_esc(lead)}</p>'
+        + learning_header + "".join(cards) + learning_footer
         + '</main></body></html>'
     )
     target = Path(output_path)

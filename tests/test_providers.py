@@ -1,6 +1,5 @@
 import base64
 import json
-from pathlib import Path
 from urllib.error import HTTPError
 from io import BytesIO
 

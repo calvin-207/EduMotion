@@ -126,6 +126,10 @@ def test_path_traversal_and_symlink_artifacts_are_rejected(tmp_path):
     with pytest.raises(PipelineError, match="safe relative"):
         Pipeline(unsafe)
     pipeline = make_simple_pipeline(tmp_path)
+    with pytest.raises(PipelineError, match="unsafe artifact path"):
+        pipeline._safe_relative_path("dir\\\\file.txt")
+    with pytest.raises(PipelineError, match="unsafe artifact path"):
+        pipeline._safe_relative_path("bad\\x00name")
     project = tmp_path / "project"
     pipeline.start(project, "task")
     outside = tmp_path / "outside.txt"

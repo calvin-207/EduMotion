@@ -1,4 +1,6 @@
-import ast, operator, json
+import ast
+import json
+import operator
 from pathlib import Path
 from jsonschema import Draft202012Validator
 

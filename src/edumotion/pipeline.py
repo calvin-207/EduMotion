@@ -305,6 +305,9 @@ class Pipeline:
             entry = data["stages"][stage]
             if entry["status"] != "completed":
                 raise PipelineError(f"cannot approve {stage}: stage must be completed, not {entry['status']}")
+            input_hash = self._check_dependencies(project, stage, data)
+            if input_hash != entry.get("input_hash"):
+                raise PipelineError(f"cannot approve {stage}: upstream inputs changed after completion; rerun the stage")
             missing = self.validate(project, stage)
             if missing:
                 raise PipelineError(f"missing required artifacts: {', '.join(missing)}")

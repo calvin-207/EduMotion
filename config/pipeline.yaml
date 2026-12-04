@@ -1,0 +1,16 @@
+version: 1
+stages:
+  task: {depends_on: [], required: [01_任务.json], approval: false}
+  research: {depends_on: [task], required: [02_资源.md], approval: false}
+  questions: {depends_on: [research], required: [03_疑问.md], approval: false}
+  script: {depends_on: [questions], required: [04_初稿.md], approval: false}
+  review: {depends_on: [script], required: [05_改稿.html, 05_审核意见.json], approval: true}
+  final_script: {depends_on: [review], required: [06_定稿.md], approval: true}
+  storyboard: {depends_on: [final_script], required: [07_分镜.json], approval: false}
+  voice: {depends_on: [storyboard], required: [08_旁白.mp3], approval: false}
+  alignment: {depends_on: [voice], required: [08_旁白对齐.json], approval: false}
+  timeline: {depends_on: [alignment], required: [09_时间轴.json], approval: false}
+  animation: {depends_on: [timeline], required: [10_hyperframes], approval: false}
+  render: {depends_on: [animation], required: [11_预览.mp4], approval: false}
+  inspection: {depends_on: [render], required: [11_质检.json], approval: false}
+  delivery: {depends_on: [inspection], required: [output/成片.mp4, output/字幕.srt, output/封面.png], approval: true}

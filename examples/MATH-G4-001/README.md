@@ -1,3 +1,15 @@
-# MATH-G4-001 demo
+# MATH-G4-001：一亿有多大？
 
-This is a deliberately non-approved sample for contract and workflow testing. The textbook edition is unresolved, the review has a P0 issue, and the final script is not approved. No provider audio or rendered video is fabricated.
+这是一个面向小学四年级的独立拓展微课样板，不绑定某个出版社或教材页码。内容包含数学核验、逐幕旁白、人工审稿页面、候审定稿、八幕分镜和数学视觉组件。
+
+**当前状态：候审，未批准。** 先完成05内容审核，再完成07分镜无音频预览与审核。两道人工门禁通过后才能调用真实TTS。真实MP3、字符时间戳、HyperFrames工程、MP4和人工审片报告尚未生成。
+
+生成分镜预览：
+```bash
+edumotion start projects/MATH-G4-001 storyboard
+edumotion storyboard-preview projects/MATH-G4-001
+```
+
+打开 `07_分镜预览.html` 逐幕检查，并更新 `07_分镜审核.json`。只有人工确认 `approved=true` 且 `blocking` 为空，才允许完成并批准 storyboard 阶段。
+
+素材顺序：01任务 → 02资源 → 03疑问 → 04初稿 → 05改稿/审核意见 → 06候审定稿 → 07分镜/无音频预览/审核意见 → 08旁白与对齐 → 09时间轴 → 10动画工程 → 11质检与交付。

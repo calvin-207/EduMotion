@@ -56,7 +56,7 @@ stages:
   animation:
     depends_on: [timeline]
     required: [10_hyperframes/index.html, 10_hyperframes/package.json, 10_hyperframes/assets/voiceover.mp3]
-    approval: false
+    approval: true
   render:
     depends_on: [animation]
     required: [11_预览.mp4]

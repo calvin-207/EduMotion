@@ -47,7 +47,17 @@ def test_mocked_end_to_end_production_workflow(tmp_path):
     pipeline.approve(project, "review")
     finish(pipeline, project, "final_script", {"06_定稿.md": "已批准的测试定稿"})
     pipeline.approve(project, "final_script")
-    finish(pipeline, project, "storyboard", {"07_分镜.json": json.dumps(storyboard, ensure_ascii=False)})
+    finish(
+        pipeline,
+        project,
+        "storyboard",
+        {
+            "07_分镜.json": json.dumps(storyboard, ensure_ascii=False),
+            "07_分镜预览.html": "<html><body>mock storyboard preview</body></html>",
+            "07_分镜审核.json": json.dumps({"approved": True, "blocking": "", "suggestions": ""}),
+        },
+    )
+    pipeline.approve(project, "storyboard")
 
     spoken_text = "\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
     characters = list(spoken_text)
@@ -130,6 +140,7 @@ def test_mocked_end_to_end_production_workflow(tmp_path):
     states = pipeline.status(project)
     assert states["review"] == "approved"
     assert states["final_script"] == "approved"
+    assert states["storyboard"] == "approved"
     assert states["animation"] == "approved"
     assert states["delivery"] == "approved"
     assert all(states[name] == "completed" for name in ("voice", "alignment", "timeline", "render", "inspection"))

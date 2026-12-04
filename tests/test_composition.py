@@ -1,6 +1,6 @@
 import json
 
-from edumotion.composition import HyperFramesCompositionBuilder
+from edumotion.composition import HyperFramesCompositionBuilder, build_storyboard_preview
 
 
 def test_builder_creates_seekable_hyperframes_project(tmp_path):
@@ -113,3 +113,25 @@ def test_builder_adds_learning_paced_component_animations(tmp_path):
     assert '.cluster' in html
     assert 'stagger:0.18' in html
     assert 'stagger:0.006' in html
+
+
+def test_storyboard_preview_is_static_and_shows_visual_and_spoken_copy(tmp_path):
+    storyboard = {
+        "project_id": "MATH-G4-001",
+        "scenes": [
+            {
+                "scene_id": "S001",
+                "title": "认识一亿",
+                "learning_objective": "理解一亿的数位分级",
+                "narration": {"spoken_text": "一亿有多大？", "display_text": "1 | 0000 | 0000"},
+                "visual": {"component": "PlaceValue", "props": {"focus": "100000000"}, "description": "展示亿级、万级、个级"},
+            }
+        ],
+    }
+    target = build_storyboard_preview(storyboard, tmp_path / "07_分镜预览.html")
+    html = target.read_text(encoding="utf-8")
+    assert "分镜视觉预览" in html
+    assert "一亿有多大？" in html
+    assert "亿级" in html
+    assert "查看本幕旁白" in html
+    assert "<script" not in html

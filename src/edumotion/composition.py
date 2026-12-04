@@ -125,6 +125,102 @@ def _visual_markup(scene: dict[str, Any]) -> str:
     )
 
 
+
+def build_storyboard_preview(
+    storyboard: dict[str, Any],
+    output_path: Path,
+    style_tokens: dict[str, Any] | None = None,
+) -> Path:
+    """Create a no-audio HTML review page so visuals can be approved before paid TTS."""
+    scenes = storyboard.get("scenes", [])
+    if not scenes:
+        raise CompositionError("storyboard preview requires at least one scene")
+    cards = []
+    for index, scene in enumerate(scenes, start=1):
+        narration = scene.get("narration", {})
+        visual = scene.get("visual", {})
+        cards.append(
+            '<article class="scene-card">'
+            f'<header><span class="scene-number">{index:02d}</span><div><h2>{_esc(scene.get("title", ""))}</h2>'
+            f'<p class="objective">{_esc(scene.get("learning_objective", ""))}</p></div></header>'
+            f'<div class="visual-stage">{_visual_markup(scene)}</div>'
+            f'<p class="display-text">{_esc(narration.get("display_text", ""))}</p>'
+            f'<details><summary>查看本幕旁白</summary><p class="spoken-text">{_esc(narration.get("spoken_text", ""))}</p></details>'
+            f'<p class="visual-note">{_esc(visual.get("description", ""))}</p>'
+            '</article>'
+        )
+    tokens = style_tokens or {}
+    colors = tokens.get("colors", {})
+    background = _esc(colors.get("background", "#F5F7FF"))
+    primary = _esc(colors.get("primary", "#356AE6"))
+    accent = _esc(colors.get("secondary", "#FFC857"))
+    ink = _esc(colors.get("text", "#17233B"))
+    font = _esc(tokens.get("typography", {}).get("font_family", "Noto Sans SC"))
+    style = """
+:root{color-scheme:light;--bg:__BG__;--primary:__PRIMARY__;--accent:__ACCENT__;--ink:__INK__}
+*{box-sizing:border-box}
+body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font-family:"__FONT__","Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:30px;margin:0 0 8px}
+.lead{color:#66718a;margin:0 0 24px}
+.scene-card{background:#fff;border:1px solid #e3e9f4;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px rgba(25,45,90,.05)}
+.scene-card header{display:flex;align-items:center;gap:16px}
+.scene-number{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#edf2ff;color:var(--primary);font-weight:900}
+h2{margin:0;font-size:23px}.objective{margin:4px 0 0;color:#66718a}
+.visual-stage{min-height:290px;margin:20px 0 12px;padding:24px;border-radius:16px;background:linear-gradient(140deg,#f7f9ff,#eef3ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.display-text{font-size:26px;font-weight:900;color:var(--primary);text-align:center}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--primary)}
+.spoken-text{line-height:1.8;background:#f7f9fd;padding:14px;border-radius:10px}
+.visual-note{font-size:14px;color:#66718a}
+.place-value,.big-number-model,.time-model,.quiz-card,.summary-card{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.place-groups{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap}
+.number-group{min-width:150px;padding:18px;border-radius:14px;background:#edf2ff;display:flex;flex-direction:column;gap:8px;text-align:center}
+.group-label{font-size:16px;color:#65728c;font-weight:700}
+.number-digits{font-size:42px;letter-spacing:.12em;color:var(--primary);font-weight:900}
+.number-meaning{font-size:20px;font-weight:750}
+.visual-caption{font-size:16px;color:#66718a;text-align:center}
+.big-number-model{flex-direction:row;justify-content:center;gap:30px;flex-wrap:wrap}
+.cluster-area{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cluster-grid{display:grid;grid-template-columns:repeat(10,minmax(32px,48px));gap:4px}
+.cluster{height:32px;border-radius:5px;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:11px;font-weight:800}
+.model-math{font-size:24px;font-weight:900}
+.zoom-panel{min-width:190px;padding:18px;border:2px solid #e5eaf5;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}
+.zoom-title{font-size:16px;font-weight:800;color:#66718a}
+.mini-grid{display:grid;grid-template-columns:repeat(10,8px);gap:3px;padding:10px;background:#eef3ff;border-radius:8px}
+.mini-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.zoom-panel strong{font-size:18px;color:var(--primary)}.zoom-panel span{font-size:14px;color:#66718a}
+.time-number{font-size:60px;font-weight:900;color:var(--primary)}.time-number small{font-size:22px;margin-left:8px}
+.time-bars{display:grid;grid-template-columns:repeat(10,42px);gap:6px}.time-bars i{height:20px;border-radius:5px;background:linear-gradient(90deg,#356ae6,#83a4f5)}
+.time-equation{font-size:26px;font-weight:850}
+.clock-model{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:12px;color:var(--primary)}
+.clock-number{font-size:56px;font-weight:900}.clock-unit{font-size:24px;font-weight:800}
+.clock-result{width:100%;font-size:32px;font-weight:900;color:var(--ink);text-align:center}
+.quiz-card{padding:12px}.quiz-label{font-size:17px;color:var(--primary);font-weight:900}
+.quiz-question{font-size:28px;line-height:1.4;font-weight:850;text-align:center}
+.quiz-choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.quiz-choice{padding:10px 18px;border-radius:12px;background:#edf2ff;color:var(--primary);font-size:18px;font-weight:850}
+.quiz-answer{font-size:20px;color:#16865c;font-weight:900}
+.summary-card ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.summary-card li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800}
+.summary-card li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:15px}
+@media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{font-size:8px;height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
+""".replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__FONT__", font);
+    document = (
+        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{_esc(storyboard.get("project_id", "EduMotion"))} · 分镜预览</title>'
+        f'<style>{style}</style></head><body><main>'
+        f'<h1>{_esc(storyboard.get("project_id", "EduMotion"))} · 分镜视觉预览</h1>'
+        '<p class="lead">无音频预览：先审核数学图示、画面信息量与旁白，再调用语音服务，避免为未通过的分镜支付TTS费用。</p>'
+        + "".join(cards)
+        + '</main></body></html>'
+    )
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(document, encoding="utf-8")
+    return target
+
+
 class HyperFramesCompositionBuilder:
     """Build a local, seekable HyperFrames composition from approved artifacts."""
 

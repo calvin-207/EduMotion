@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from rich import print
 from rich.table import Table
 
-from .composition import HyperFramesCompositionBuilder
+from .composition import HyperFramesCompositionBuilder, build_storyboard_preview
 from .diagnostics import environment_report
 from .media import MediaError, copy_delivery_bundle, extract_cover, inspect_video, probe_media
 from .pipeline import Pipeline, PipelineError
@@ -226,6 +226,29 @@ def create_timeline(project: Path, fps: int = typer.Option(30, min=1, max=120)):
     except PipelineError as exc:
         raise typer.BadParameter(str(exc)) from exc
     print({"timeline": str(project / "09_时间轴.json"), "captions": len(timeline["captions"]), "duration": timeline["total_duration_seconds"]})
+
+
+@app.command("storyboard-preview")
+def storyboard_preview(project: Path):
+    _require_running(project, "storyboard")
+    storyboard = _read_json(project / "07_分镜.json")
+    tokens = _read_json(_style_tokens_path())
+    preview_path = build_storyboard_preview(
+        storyboard, project / "07_分镜预览.html", style_tokens=tokens
+    )
+    review_path = project / "07_分镜审核.json"
+    if not review_path.exists():
+        _write_json(
+            review_path,
+            {
+                "approved": False,
+                "blocking": "待家长或教师审核分镜画面与数学表达。",
+                "suggestions": "",
+                "reviewer": "",
+                "reviewed_at": "",
+            },
+        )
+    print({"preview": str(preview_path), "review": str(review_path), "approved": False})
 
 
 @app.command()

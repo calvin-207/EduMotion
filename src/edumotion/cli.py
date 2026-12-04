@@ -226,6 +226,35 @@ def compose(
     print({"composition": str(index_file)})
 
 
+
+@app.command()
+def preview(project: Path):
+    pipeline = get_pipeline()
+    if pipeline.status(project)["animation"] not in {"completed", "approved"}:
+        raise typer.BadParameter("complete the animation stage before opening the preview")
+    runner = HyperFramesRunner()
+    try:
+        runner.install_dependencies(project / "10_hyperframes")
+        result = runner.run(project / "10_hyperframes", "preview", "--background")
+    except HyperFramesError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    print(result.stdout[-4000:])
+
+
+@app.command()
+def snapshot(project: Path):
+    pipeline = get_pipeline()
+    if pipeline.status(project)["animation"] not in {"completed", "approved"}:
+        raise typer.BadParameter("complete the animation stage before capturing review frames")
+    runner = HyperFramesRunner()
+    try:
+        runner.install_dependencies(project / "10_hyperframes")
+        result = runner.run(project / "10_hyperframes", "snapshot", "--review")
+    except HyperFramesError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    print(result.stdout[-4000:])
+
+
 @app.command()
 def render(
     project: Path,

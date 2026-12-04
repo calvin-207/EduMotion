@@ -142,3 +142,16 @@ def test_task_schema_is_enforced_on_stage_completion(tmp_path):
     write(project / "01_任务.json", '{"grade":99}')
     with pytest.raises(PipelineError, match="contract validation failed"):
         pipeline.complete(project, "task")
+
+def test_required_status_condition_blocks_failed_quality_gate(tmp_path):
+    config = tmp_path / "quality.yaml"
+    config.write_text(
+        "stages:\\n  inspection:\\n    depends_on: []\\n    required: [quality.json]\\n    required_status: {artifact: quality.json, field: status, equals: passed}\\n",
+        encoding="utf-8",
+    )
+    pipeline = Pipeline(config)
+    project = tmp_path / "project"
+    pipeline.start(project, "inspection")
+    write(project / "quality.json", json.dumps({"status": "failed"}))
+    with pytest.raises(PipelineError, match="expected 'passed'"):
+        pipeline.complete(project, "inspection")

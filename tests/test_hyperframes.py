@@ -24,11 +24,13 @@ def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
     monkeypatch.setattr(subprocess, "run", fake_run)
     result = HyperFramesRunner().lint_and_check(tmp_path)
     assert result["check"]["ok"] is True
-    assert len(calls) == 2
+    assert len(calls) == 3
 
 
 def test_hyperframes_render_requires_nonempty_output(monkeypatch, tmp_path):
     def fake_run(command, **kwargs):
+        if command[0] == "npm":
+            return subprocess.CompletedProcess(command, 0, "", "")
         output = Path(command[command.index("--output") + 1])
         output.write_bytes(b"mp4")
         return subprocess.CompletedProcess(command, 0, '{"ok":true}', "")

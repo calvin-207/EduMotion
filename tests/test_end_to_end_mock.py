@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def write_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def finish(pipeline: Pipeline, project: Path, stage: str, artifacts: dict[str, str]) -> None:
@@ -49,7 +49,7 @@ def test_mocked_end_to_end_production_workflow(tmp_path):
     pipeline.approve(project, "final_script")
     finish(pipeline, project, "storyboard", {"07_分镜.json": json.dumps(storyboard, ensure_ascii=False)})
 
-    spoken_text = "\\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
+    spoken_text = "\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
     characters = list(spoken_text)
     starts = [index * 0.04 for index in range(len(characters))]
     ends = [value + 0.03 for value in starts]

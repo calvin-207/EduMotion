@@ -1,1 +1,24 @@
-{"project_id":"MATH-G4-001","title":"一亿到底有多大？","subject":"数学","grade":4,"knowledge_point":"大数的认识：一亿的数量级","duration_seconds":120,"resolution":{"width":1920,"height":1080,"fps":30},"learning_objectives":["理解一亿与一万的数量关系","用乘法表达一万个一万","区分精确计算与生活估算"],"textbook":"待家长确认实际教材版本","style_id":"math-lab-v1","language":"zh-CN"}
+{
+  "project_id": "MATH-G4-001",
+  "title": "一亿有多大？把一万个一万装进脑海",
+  "subject": "数学",
+  "grade": 4,
+  "knowledge_point": "大数的认识：一亿的读写、数位分级与数量感",
+  "duration_seconds": 150,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "learning_objectives": [
+    "能将100000000按四位分级表示，并读作一亿",
+    "理解一亿等于一万个一万，也就是10000万",
+    "能在明确假设下估算一万天和一亿秒对应的年数"
+  ],
+  "textbook": "独立拓展课，不绑定具体教材版本；需结合学校当前教学进度调整",
+  "style_id": "math-lab-v1",
+  "language": "zh-CN",
+  "audience": "小学四年级学生",
+  "teaching_mode": "生活情境引入—数位分级—图示建模—估算应用—互动回顾",
+  "edition_status": "not_textbook_mapped"
+}

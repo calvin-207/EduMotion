@@ -114,7 +114,7 @@ class HyperFramesCompositionBuilder:
             shutil.copy2(font_file, font_dir / font_file.name)
             font_css = (
                 "@font-face{font-family:'EduMotionCJK';"
-                f"src:url('assets/fonts/{_esc(font_file.name)}') format('truetype');font-display:swap;}"
+                f"src:url('assets/fonts/{_esc(font_file.name)}') format('truetype');font-display:swap;}}"
             )
             font_family = "EduMotionCJK"
 

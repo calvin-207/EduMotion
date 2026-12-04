@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from importlib.resources import files
 from pathlib import Path
 import shutil
@@ -10,7 +11,7 @@ from rich import print
 from rich.table import Table
 
 from .composition import HyperFramesCompositionBuilder
-from .media import copy_delivery_bundle, extract_cover, inspect_video, probe_media
+from .media import MediaError, copy_delivery_bundle, extract_cover, inspect_video, probe_media
 from .pipeline import Pipeline, PipelineError
 from .providers.elevenlabs import ElevenLabsTTS, ProviderError
 from .providers.hyperframes import HyperFramesRunner, HyperFramesError
@@ -25,6 +26,20 @@ def _config_path() -> Path:
     if source_config.is_file():
         return source_config
     return Path(str(files("edumotion").joinpath("data/config/pipeline.yaml")))
+
+
+def _demo_path() -> Path:
+    source_demo = ROOT / "examples" / "MATH-G4-001"
+    if source_demo.is_dir():
+        return source_demo
+    return Path(str(files("edumotion").joinpath("data/demo")))
+
+
+def _style_tokens_path() -> Path:
+    source_tokens = ROOT / "styles" / "math-lab-v1" / "tokens.json"
+    if source_tokens.is_file():
+        return source_tokens
+    return Path(str(files("edumotion").joinpath("data/styles/math-lab-v1/tokens.json")))
 
 
 def get_pipeline() -> Pipeline:
@@ -47,8 +62,8 @@ def _write_json(path: Path, payload) -> None:
 
 @app.command("init-demo")
 def init_demo(project: Path | None = typer.Option(None, help="Destination project directory.")):
-    source = ROOT / "examples" / "MATH-G4-001"
-    target = project or (ROOT / "projects" / "MATH-G4-001")
+    source = _demo_path()
+    target = project or (Path.cwd() / "projects" / "MATH-G4-001")
     if not source.is_dir():
         raise typer.BadParameter("demo assets are not available in this installation; use a source checkout")
     target.mkdir(parents=True, exist_ok=True)
@@ -143,9 +158,10 @@ def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace exi
             spoken_text,
             project / "08_旁白.mp3",
             project / "08_旁白原始对齐.json",
+            output_format=os.getenv("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_128"),
             overwrite=overwrite,
         )
-        probe = probe_media(project / "08_旁白.mp3")
+        probe = probe_media(project / "08_旁白.mp3", ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"))
         duration = float(probe.get("format", {}).get("duration") or 0)
         if duration <= 0:
             raise ProviderError("ffprobe could not determine narration duration")
@@ -153,7 +169,7 @@ def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace exi
         raw = _read_json(raw_path)
         raw["audio_duration_seconds"] = duration
         _write_json(raw_path, raw)
-    except (ProviderError, PipelineError) as exc:
+    except (ProviderError, PipelineError, MediaError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     print({"audio": result["audio_path"], "duration_seconds": duration, "aligned_characters": result["characters_aligned"]})
 
@@ -163,13 +179,13 @@ def align_audio(project: Path):
     audio_path = project / "08_旁白.mp3"
     raw_path = project / "08_旁白原始对齐.json"
     output_path = project / "08_旁白对齐.json"
-    probe = probe_media(audio_path)
+    probe = probe_media(audio_path, ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"))
     duration = float(probe.get("format", {}).get("duration") or 0)
     if duration <= 0:
         raise typer.BadParameter("ffprobe could not determine narration duration")
     try:
         result = normalize_alignment(raw_path, output_path, duration)
-    except PipelineError as exc:
+    except (PipelineError, MediaError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     print({"alignment": str(output_path), "audio_duration_seconds": result["audio_duration_seconds"]})
 
@@ -193,7 +209,7 @@ def compose(
 ):
     storyboard = _read_json(project / "07_分镜.json")
     timeline = _read_json(project / "09_时间轴.json")
-    tokens = _read_json(ROOT / "styles" / "math-lab-v1" / "tokens.json")
+    tokens = _read_json(_style_tokens_path())
     try:
         index_file = HyperFramesCompositionBuilder().build(
             project / "10_hyperframes",
@@ -240,9 +256,15 @@ def inspect(project: Path):
             expected_height=int(resolution.get("height", 1080)),
             expected_fps=int(resolution.get("fps", 30)),
             expected_duration=float(timeline["total_duration_seconds"]),
+            ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"),
         )
-        cover = extract_cover(project / "11_预览.mp4", project / "11_封面.png", at_seconds=1.0)
-    except (OSError, ValueError) as exc:
+        cover = extract_cover(
+            project / "11_预览.mp4",
+            project / "11_封面.png",
+            at_seconds=1.0,
+            ffmpeg_bin=os.getenv("FFMPEG_COMMAND", "ffmpeg"),
+        )
+    except (OSError, ValueError, MediaError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     report["cover_path"] = str(cover)
     _write_json(project / "11_质检.json", report)
@@ -258,7 +280,7 @@ def deliver(project: Path):
             project / "11_封面.png",
             project / "output",
         )
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, MediaError) as exc:
         raise typer.BadParameter(str(exc)) from exc
     print({"delivery_bundle": result})
 

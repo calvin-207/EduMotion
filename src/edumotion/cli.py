@@ -60,6 +60,12 @@ def _write_json(path: Path, payload) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _require_running(project: Path, stage: str) -> None:
+    state = get_pipeline().status(project).get(stage)
+    if state != "running":
+        raise typer.BadParameter(f"{stage} must be started before executing its production command; current state is {state}")
+
+
 @app.command("init-demo")
 def init_demo(project: Path | None = typer.Option(None, help="Destination project directory.")):
     source = _demo_path()
@@ -150,6 +156,7 @@ def validate(project: Path, stage: str):
 
 @app.command()
 def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace existing narration artifacts.")):
+    _require_running(project, "voice")
     storyboard = _read_json(project / "07_分镜.json")
     spoken_text = "\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
     provider = ElevenLabsTTS()
@@ -176,6 +183,7 @@ def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace exi
 
 @app.command("align")
 def align_audio(project: Path):
+    _require_running(project, "alignment")
     audio_path = project / "08_旁白.mp3"
     raw_path = project / "08_旁白原始对齐.json"
     output_path = project / "08_旁白对齐.json"
@@ -192,6 +200,7 @@ def align_audio(project: Path):
 
 @app.command("timeline")
 def create_timeline(project: Path, fps: int = typer.Option(30, min=1, max=120)):
+    _require_running(project, "timeline")
     storyboard = _read_json(project / "07_分镜.json")
     alignment = load_alignment(project / "08_旁白对齐.json")
     try:
@@ -207,6 +216,7 @@ def compose(
     project: Path,
     font_file: Path | None = typer.Option(None, help="Optional licensed local CJK font file."),
 ):
+    _require_running(project, "animation")
     task = _read_json(project / "01_任务.json")
     storyboard = _read_json(project / "07_分镜.json")
     timeline = _read_json(project / "09_时间轴.json")
@@ -260,6 +270,7 @@ def render(
     project: Path,
     quality: str = typer.Option("delivery", help="HyperFrames quality: draft, looks, standard, high, delivery."),
 ):
+    _require_running(project, "render")
     timeline = _read_json(project / "09_时间轴.json")
     runner = HyperFramesRunner()
     try:
@@ -277,6 +288,7 @@ def render(
 
 @app.command()
 def inspect(project: Path):
+    _require_running(project, "inspection")
     task = _read_json(project / "01_任务.json")
     timeline = _read_json(project / "09_时间轴.json")
     resolution = task.get("resolution", {})
@@ -304,6 +316,7 @@ def inspect(project: Path):
 
 @app.command()
 def deliver(project: Path):
+    _require_running(project, "delivery")
     try:
         result = copy_delivery_bundle(
             project / "11_预览.mp4",

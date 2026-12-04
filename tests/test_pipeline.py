@@ -146,7 +146,7 @@ def test_task_schema_is_enforced_on_stage_completion(tmp_path):
 def test_required_status_condition_blocks_failed_quality_gate(tmp_path):
     config = tmp_path / "quality.yaml"
     config.write_text(
-        "stages:\\n  inspection:\\n    depends_on: []\\n    required: [quality.json]\\n    required_status: {artifact: quality.json, field: status, equals: passed}\\n",
+        "stages:\n  inspection:\n    depends_on: []\n    required: [quality.json]\n    required_status: {artifact: quality.json, field: status, equals: passed}\n",
         encoding="utf-8",
     )
     pipeline = Pipeline(config)

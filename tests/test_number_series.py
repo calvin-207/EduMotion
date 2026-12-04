@@ -17,7 +17,7 @@ def load(path):
 SERIES = load(ROOT / "curriculum/grade4/number_series.json")["lessons"]
 
 
-@pytest.mark.parametrize("lesson", SERIES, ids=[l["id"] for l in SERIES])
+@pytest.mark.parametrize("lesson", SERIES, ids=[item["id"] for item in SERIES])
 def test_each_lesson_has_consistent_artifacts_and_valid_visuals(lesson, tmp_path):
     folder = ROOT / lesson["path"]
     task = load(folder / "01_任务.json")

@@ -19,9 +19,24 @@ jobs:
       - name: Build offline learning previews
         if: matrix.python-version == '3.12'
         run: python scripts/build_course_previews.py
+      - name: Install real browser for visual smoke test
+        if: matrix.python-version == '3.12'
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise previews in Chromium
+        if: matrix.python-version == '3.12'
+        run: python scripts/check_learning_previews.py
       - name: Upload learning previews
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
           name: learning-previews
           path: build/learning-previews/
+      - name: Upload visual evidence
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-preview-screenshots
+          path: build/learning-screenshots/
+          if-no-files-found: ignore

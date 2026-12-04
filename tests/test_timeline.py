@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 from edumotion.timeline import build_timeline, normalize_alignment, render_srt
 

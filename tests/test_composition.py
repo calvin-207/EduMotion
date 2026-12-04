@@ -64,7 +64,8 @@ def test_grade_four_large_number_visuals_are_mathematically_consistent():
         "visual": {"component": "DailyCountCalendar", "props": {"days": 10000, "years": 27.4}},
         "narration": {"display_text": "一万天"},
     })
-    assert "10,000 ÷ 365 ≈ 27.4 年" in calendar
+    assert "10,000天 ≈ 27.4 年" in calendar
+    assert "按一年365天估算，忽略闰年" in calendar
 
     clock = _visual_markup({
         "visual": {"component": "Clock", "props": {"seconds": 100000000, "years": 3.17}},

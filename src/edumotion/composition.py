@@ -77,8 +77,8 @@ def _visual_markup(scene: dict[str, Any]) -> str:
             '<div class="time-model"><div class="time-number">'
             f'{_esc(format(days, ","))}<small>天</small></div>'
             '<div class="time-bars">' + bars + '</div>'
-            f'<div class="time-equation">{_esc(format(days, ","))} ÷ 365 ≈ {_esc(year_label)} 年</div>'
-            '<div class="visual-caption">假设每天数1万粒，全年每天都数，不中断</div></div>'
+            f'<div class="time-equation">{_esc(format(days, ","))}天 ≈ {_esc(year_label)} 年</div>'
+            '<div class="visual-caption">按一年365天估算，忽略闰年</div></div>'
         )
 
     if component == "Clock":

@@ -21,6 +21,7 @@ def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
         stdout = '{"ok":true}' if "check" in command else '{"ok":true}'
         return subprocess.CompletedProcess(command, 0, stdout, "")
 
+    (tmp_path / "package.json").write_text('{"dependencies":{"hyperframes":"0.10.13","gsap":"3.13.0"}}', encoding="utf-8")
     monkeypatch.setattr(subprocess, "run", fake_run)
     result = HyperFramesRunner().lint_and_check(tmp_path)
     assert result["check"]["ok"] is True
@@ -35,6 +36,7 @@ def test_hyperframes_render_requires_nonempty_output(monkeypatch, tmp_path):
         output.write_bytes(b"mp4")
         return subprocess.CompletedProcess(command, 0, '{"ok":true}', "")
 
+    (tmp_path / "package.json").write_text('{"dependencies":{"hyperframes":"0.10.13","gsap":"3.13.0"}}', encoding="utf-8")
     monkeypatch.setattr(subprocess, "run", fake_run)
     result = HyperFramesRunner().render(tmp_path, tmp_path / "out.mp4", fps=30)
     assert result["bytes"] == 3

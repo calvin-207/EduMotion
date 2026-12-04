@@ -18,6 +18,15 @@ def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
 
     def fake_run(command, **kwargs):
         calls.append(command)
+        if command[0] == "npm":
+            project = Path(kwargs["cwd"])
+            bundle = project / "node_modules" / "gsap" / "dist" / "gsap.min.js"
+            bundle.parent.mkdir(parents=True, exist_ok=True)
+            bundle.write_text("gsap", encoding="utf-8")
+            binary = project / "node_modules" / ".bin" / "hyperframes"
+            binary.parent.mkdir(parents=True, exist_ok=True)
+            binary.write_text("cli", encoding="utf-8")
+            return subprocess.CompletedProcess(command, 0, "", "")
         stdout = '{"ok":true}' if "check" in command else '{"ok":true}'
         return subprocess.CompletedProcess(command, 0, stdout, "")
 
@@ -31,6 +40,13 @@ def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
 def test_hyperframes_render_requires_nonempty_output(monkeypatch, tmp_path):
     def fake_run(command, **kwargs):
         if command[0] == "npm":
+            project = Path(kwargs["cwd"])
+            bundle = project / "node_modules" / "gsap" / "dist" / "gsap.min.js"
+            bundle.parent.mkdir(parents=True, exist_ok=True)
+            bundle.write_text("gsap", encoding="utf-8")
+            binary = project / "node_modules" / ".bin" / "hyperframes"
+            binary.parent.mkdir(parents=True, exist_ok=True)
+            binary.write_text("cli", encoding="utf-8")
             return subprocess.CompletedProcess(command, 0, "", "")
         output = Path(command[command.index("--output") + 1])
         output.write_bytes(b"mp4")

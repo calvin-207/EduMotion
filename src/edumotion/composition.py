@@ -61,7 +61,7 @@ def _visual_markup(scene: dict[str, Any]) -> str:
         from .math_visuals import render_math_visual
         return render_math_visual(component, props)
 
-    if component in {"AreaModel", "ArithmeticLongMultiplication", "ArithmeticLongDivision", "GeometryLine", "Angle", "Triangle", "ParallelLines", "BarChart", "MeanModel", "DecimalGrid", "UnitConversion", "FlowDiagram", "BalanceModel"}:
+    if component in {"AreaModel", "ArithmeticLongMultiplication", "ArithmeticLongDivision", "GeometryLine", "Angle", "Triangle", "ParallelLines", "BarChart", "MeanModel", "DecimalGrid", "UnitConversion", "FlowDiagram", "BalanceModel", "Protractor", "TriangleAngleSum", "DecimalPlace", "DecimalCompare", "DecimalArithmetic"}:
         from .topic_visuals import render_topic_visual
         return render_topic_visual(component, props)
 

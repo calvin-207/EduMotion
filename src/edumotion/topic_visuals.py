@@ -1,5 +1,7 @@
 """Exact SVG models for arithmetic, geometry, measurement, and data lessons."""
-from math import cos, sin, radians, acos, degrees
+from math import cos, sin, radians, acos, degrees, ceil
+from decimal import Decimal
+import re
 from .math_visuals import _svg, _label, _box, _integer
 
 
@@ -20,7 +22,106 @@ def _grid(cols, rows, x, y, w, h):
     return body
 
 
+def _decimal(value):
+    raw = str(value)
+    if not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,4})?", raw):
+        raise ValueError("expected a nonnegative decimal with at most four fractional digits")
+    return Decimal(raw)
+
+
+def _decimal_cells(value, scale):
+    return f"{value:.{scale}f}"
+
+
+def _right(x, y, value, size=32, color="#24334b"):
+    return _label(x,y,value,size,color).replace("<text ", '<text text-anchor="end" font-family="monospace" ', 1)
+
+
+def _point(cx,cy,r,theta):
+    return cx+r*cos(radians(theta)), cy-r*sin(radians(theta))
+
+
 def render_topic_visual(component, props):
+    if component == "Protractor":
+        angle=_integer(props["degrees"])
+        stage=props.get("stage",3)
+        if not 0<=angle<=180 or stage not in (1,2,3):
+            raise ValueError("invalid protractor")
+        cx,cy,r=480,240,208
+        body=f'<path d="M{cx-r} {cy} A{r} {r} 0 0 1 {cx+r} {cy} Z" fill="#edf2ff" stroke="#245bc2" stroke-width="3"/>'
+        for theta in range(0,181,5):
+            x1,y1=_point(cx,cy,r,theta)
+            x2,y2=_point(cx,cy,r-(17 if theta%10==0 else 8),theta)
+            body+=_line(x1,y1,x2,y2,"#52647c")
+            if theta%30==0:
+                x,y=_point(cx,cy,r-34,theta)
+                body+=_label(x,y+5,180-theta,17)
+                x,y=_point(cx,cy,r-61,theta)
+                body+=_label(x,y+5,theta,17,"#925400")
+        body+=_dot(cx,cy,8,"#d99a27")
+        if stage>=2:
+            body+=_line(cx,cy,cx+r,cy,"#d99a27")
+        if stage>=3:
+            x,y=_point(cx,cy,r-8,angle)
+            body+=_line(cx,cy,x,y,"#d99a27")
+        body+=_label(480,285,["中心对准顶点","起始边对准0°","从起始边的0°读："+str(angle)+"°"][stage-1],28)
+        return _svg(body,"双向刻度量角器")
+    if component == "TriangleAngleSum":
+        angles=[_integer(v) for v in props["angles"]]
+        if len(angles)!=3 or any(v<=0 for v in angles) or sum(angles)!=180:
+            raise ValueError("three positive angles must sum to 180")
+        cx,cy,r=480,230,185
+        start=0
+        body=""
+        colors=["#bad4fd","#ffd98d","#b9e2d0"]
+        for angle,color in zip(angles,colors):
+            end=start+angle
+            x1,y1=_point(cx,cy,r,start)
+            x2,y2=_point(cx,cy,r,end)
+            body+=f'<path d="M{cx} {cy} L{x1} {y1} A{r} {r} 0 0 0 {x2} {y2} Z" fill="{color}" stroke="#40526c" stroke-width="3"/>'
+            x,y=_point(cx,cy,r*.72,(start+end)/2)
+            body+=_label(x,y+8,f"{angle}°",25)
+            start=end
+        body+=_label(480,282," + ".join(f"{v}°" for v in angles)+" = 180°",30)
+        return _svg(body,"三个角拼成平角")
+    if component == "DecimalPlace":
+        raw=str(props["number"])
+        _decimal(raw)
+        integer,fraction=raw.split(".") if "." in raw else (raw,"")
+        labels=list(reversed(["个位","十位","百位","千位","万位","十万位"][:len(integer)]))+["小数点"]+["十分位","百分位","千分位","万分位"][:len(fraction)]
+        digits=list(integer)+["."]+list(fraction)
+        cell=min(115,880/len(digits))
+        left=480-len(digits)*cell/2
+        body=""
+        for i,(digit,label) in enumerate(zip(digits,labels)):
+            x=left+i*cell
+            body+=_box(x+3,60,cell-6,145,"#fff1cc" if label==props.get("focus") else "#edf2ff")
+            body+=_label(x+cell/2,103,label,min(24,cell/3.3))
+            body+=_label(x+cell/2,170,digit,46,"#245bc2")
+        body+=_label(480,268,"小数点右边依次是十分位、百分位……",28)
+        return _svg(body,"小数数位")
+    if component == "DecimalCompare":
+        a,b=(_decimal(props[key]) for key in ("left","right"))
+        scale=max(1,-a.as_tuple().exponent,-b.as_tuple().exponent)
+        sa,sb=(_decimal_cells(v,scale) for v in (a,b))
+        relation=">" if a>b else "<" if a<b else "="
+        body=_right(600,90,sa,58)+_right(600,165,sb,58)
+        body+=_label(480,268,f"{sa} {relation} {sb}",46,"#925400")
+        return _svg(body,"对齐数位比较小数")
+    if component == "DecimalArithmetic":
+        a,b=(_decimal(props[key]) for key in ("a","b"))
+        op=props["op"]
+        if op not in ("+","-") or (op=="-" and a<b):
+            raise ValueError("invalid elementary decimal arithmetic")
+        result=a+b if op=="+" else a-b
+        scale=max(1,-a.as_tuple().exponent,-b.as_tuple().exponent)
+        body=_right(650,65,_decimal_cells(a,scale),42)+_right(650,125,_decimal_cells(b,scale),42)
+        body+=_label(275,125,op,44)+_line(260,140,680,140)
+        if props.get("stage",2)>=2:
+            body+=_right(650,205,_decimal_cells(result,scale),42,"#925400")
+        body+=_label(480,270,"小数点对齐，相同数位相加减",28)
+        return _svg(body,"小数加减法")
+
     if component == "AreaModel":
         length, width = (_integer(props[key]) for key in ("length","width"))
         unit = props.get("unit", "米")
@@ -42,13 +143,13 @@ def render_topic_visual(component, props):
         digits=list(reversed(str(b)))
         rows=[a*int(d)*10**i for i,d in enumerate(digits)]
         stage=props.get("stage",len(rows)+1)
-        body=_label(585,36,f"{a:>7}",32)+_label(585,72,f"× {b:>5}",32)
+        body=_right(665,36,a,32)+_right(665,72,b,32)+_label(445,72,"×",32)
         body+=_line(430,83,710,83)
         for i,partial in enumerate(rows[:stage]):
-            body+=_label(585,119+40*i,partial,32,"#245bc2")
+            body+=_right(665,119+40*i,partial,32,"#245bc2")
             body+=_label(805,119+40*i,f"乘{int(digits[i])*10**i}",23)
         if stage>len(rows):
-            body+=_line(430,174,710,174)+_label(585,218,a*b,42,"#925400")
+            body+=_line(430,174,710,174)+_right(665,218,a*b,32,"#925400")
         body+=_label(480,276,"每一行都是对应数位上的部分积",26)
         return _svg(body,"乘法部分积")
     if component == "ArithmeticLongDivision":
@@ -144,8 +245,14 @@ def render_topic_visual(component, props):
         if not 2<=len(values)<=6 or len(labels)!=len(values) or max(values)==0:
             raise ValueError("invalid data")
         maxval=max(values)
-        scale=170/maxval
+        tick=max(1,ceil(maxval/5))
+        axismax=tick*ceil(maxval/tick)
+        scale=170/axismax
         body=_line(95,230,870,230,"#52647c")+_line(95,30,95,230,"#52647c")
+        for value in range(0,axismax+1,tick):
+            y=230-value*scale
+            body+=_line(95,y,870,y,"#d7e0ee")
+            body+=_label(65,y+6,value,18)
         width=730/len(values)
         for i,(value,label) in enumerate(zip(values,labels)):
             x=120+i*width

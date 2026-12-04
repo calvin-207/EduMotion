@@ -19,9 +19,11 @@ class HyperFramesRunner:
         version: str | None = None,
         executable: str | None = None,
         timeout_seconds: int = 3600,
+        npm_executable: str | None = None,
     ) -> None:
         self.version = version or os.getenv("HYPERFRAMES_CLI_VERSION", "0.10.13")
         self.executable = executable or os.getenv("HYPERFRAMES_EXECUTABLE", "npx")
+        self.npm_executable = npm_executable or os.getenv("NPM_EXECUTABLE", "npm")
         self.timeout_seconds = timeout_seconds
         if not self.version or any(char.isspace() for char in self.version):
             raise HyperFramesError("HYPERFRAMES_CLI_VERSION must be an exact version string")
@@ -62,7 +64,34 @@ class HyperFramesRunner:
             )
         return result
 
+    def install_dependencies(self, project_dir: Path) -> None:
+        project_dir = Path(project_dir).resolve()
+        package_json = project_dir / "package.json"
+        if not package_json.is_file():
+            raise HyperFramesError("HyperFrames project is missing package.json")
+        gsap_bundle = project_dir / "node_modules" / "gsap" / "dist" / "gsap.min.js"
+        cli_binary = project_dir / "node_modules" / ".bin" / "hyperframes"
+        if gsap_bundle.is_file() and cli_binary.exists():
+            return
+        try:
+            result = subprocess.run(
+                [self.npm_executable, "install", "--no-audit", "--no-fund"],
+                cwd=project_dir,
+                capture_output=True,
+                text=True,
+                timeout=min(self.timeout_seconds, 900),
+                check=False,
+            )
+        except FileNotFoundError as exc:
+            raise HyperFramesError(f"cannot find npm executable: {self.npm_executable}") from exc
+        except subprocess.TimeoutExpired as exc:
+            raise HyperFramesError("npm install timed out while installing pinned render dependencies") from exc
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout or "npm install failed").strip()
+            raise HyperFramesError(f"cannot install pinned HyperFrames project dependencies: {detail[-4000:]}")
+
     def lint_and_check(self, project_dir: Path) -> dict[str, Any]:
+        self.install_dependencies(project_dir)
         lint = self.run(project_dir, "lint", "--json")
         check = self.run(project_dir, "check", "--json")
         try:
@@ -85,6 +114,7 @@ class HyperFramesRunner:
         quality: str = "delivery",
     ) -> dict[str, Any]:
         project_dir = Path(project_dir).resolve()
+        self.install_dependencies(project_dir)
         output_path = Path(output_path)
         if not output_path.is_absolute():
             output_path = project_dir / output_path

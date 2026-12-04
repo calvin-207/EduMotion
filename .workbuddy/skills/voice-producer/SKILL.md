@@ -1,5 +1,13 @@
 ---
 name: voice-producer
-description: Generate narration audio and trustworthy alignment.
+description: Generate ElevenLabs narration and original-character timestamps for EduMotion.
 ---
-Use ElevenLabs only with configured credentials and voice. Persist audio and alignment separately. Prefer timestamp-enabled TTS; otherwise forced-align final audio. Validate monotonic timestamps within actual audio duration. Never infer word times from character count. Any narration edit invalidates audio, alignment, timeline, render and inspection.
+# Voice Producer
+
+Use the ElevenLabs Text-to-Speech With Timestamps endpoint through the EduMotion provider adapter. Read spoken_text from every storyboard scene and join scene texts with a newline in storyboard order.
+
+Produce:
+- 08_旁白.mp3
+- 08_旁白原始对齐.json
+
+The adapter validates that provider-returned original characters exactly match submitted text and that timestamp arrays are complete, finite and monotonic. Probe the audio with FFprobe. Never fabricate timings or replace them with character-count estimates. Then run the alignment stage to create 08_旁白对齐.json with measured audio duration. Any narration change invalidates voice, alignment, timeline, animation, render, inspection and delivery.

@@ -39,7 +39,7 @@ def test_extract_cover_and_delivery_bundle(monkeypatch, tmp_path):
     video = tmp_path / "preview.mp4"
     subtitles = tmp_path / "subtitles.srt"
     video.write_bytes(b"mp4")
-    subtitles.write_text("1\\n00:00:00,000 --> 00:00:01,000\\n你好\\n", encoding="utf-8")
+    subtitles.write_text("1\n00:00:00,000 --> 00:00:01,000\n你好\n", encoding="utf-8")
     cover = media.extract_cover(video, tmp_path / "cover.png")
     result = media.copy_delivery_bundle(video, subtitles, cover, tmp_path / "output")
     assert set(result) == {"成片.mp4", "字幕.srt", "封面.png"}

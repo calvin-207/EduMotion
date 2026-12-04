@@ -11,6 +11,7 @@ from rich import print
 from rich.table import Table
 
 from .composition import HyperFramesCompositionBuilder
+from .diagnostics import environment_report
 from .media import MediaError, copy_delivery_bundle, extract_cover, inspect_video, probe_media
 from .pipeline import Pipeline, PipelineError
 from .providers.elevenlabs import ElevenLabsTTS, ProviderError
@@ -80,6 +81,22 @@ def init_demo(project: Path | None = typer.Option(None, help="Destination projec
     pipeline = get_pipeline()
     pipeline.save(target, pipeline.load(target))
     print(f"[green]Demo initialized:[/green] {target}")
+
+
+@app.command()
+def doctor():
+    report = environment_report()
+    table = Table(title="EduMotion · Environment Doctor")
+    table.add_column("Check")
+    table.add_column("Status")
+    table.add_column("Details")
+    for item in report["checks"]:
+        color = "green" if item["status"] == "passed" else "yellow" if item["status"] == "warning" else "red"
+        table.add_row(item["name"], f"[{color}]{item['status']}[/{color}]", item["details"])
+    print(table)
+    print({"ready": report["ready"], "blocking": report["blocking_count"], "warnings": report["warning_count"]})
+    if not report["ready"]:
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -221,6 +238,8 @@ def compose(
     storyboard = _read_json(project / "07_分镜.json")
     timeline = _read_json(project / "09_时间轴.json")
     tokens = _read_json(_style_tokens_path())
+    if font_file is None and os.getenv("EDUMOTION_CJK_FONT"):
+        font_file = Path(os.environ["EDUMOTION_CJK_FONT"])
     try:
         index_file = HyperFramesCompositionBuilder().build(
             project / "10_hyperframes",

@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from edumotion import cli
 from edumotion.pipeline import Pipeline
 

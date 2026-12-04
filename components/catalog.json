@@ -96,6 +96,85 @@
         }
       },
       "meaning": "回顾不超过三条核心结论"
+    },
+    {
+      "name": "DigitTable",
+      "status": "implemented",
+      "props": {
+        "number": {
+          "type": "integer",
+          "required": true
+        },
+        "focus_place": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "meaning": "整数数位及占位零"
+    },
+    {
+      "name": "CompareNumbers",
+      "status": "implemented",
+      "props": {
+        "left": {
+          "type": "integer",
+          "required": true
+        },
+        "right": {
+          "type": "integer",
+          "required": true
+        }
+      },
+      "meaning": "整数逐位比较"
+    },
+    {
+      "name": "NumberLine",
+      "status": "implemented",
+      "props": {
+        "low": {
+          "type": "integer",
+          "required": true
+        },
+        "high": {
+          "type": "integer",
+          "required": true
+        },
+        "value": {
+          "type": "integer",
+          "required": true
+        },
+        "reveal": {
+          "type": "boolean"
+        }
+      },
+      "meaning": "相邻整万之间的近似数数轴"
+    },
+    {
+      "name": "UnitExchange",
+      "status": "implemented",
+      "props": {
+        "unit": {
+          "type": "integer",
+          "required": true
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "meaning": "相同计数单位组合"
+    },
+    {
+      "name": "MathSteps",
+      "status": "implemented",
+      "props": {
+        "steps": {
+          "type": "array",
+          "required": true
+        }
+      },
+      "meaning": "分步表达与推导"
     }
   ]
 }

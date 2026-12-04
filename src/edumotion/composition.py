@@ -32,29 +32,39 @@ def _visual_markup(scene: dict[str, Any]) -> str:
     display = scene.get("narration", {}).get("display_text", "")
 
     if component == "PlaceValue":
-        raw = "".join(char for char in str(props.get("focus", "100000000")) if char.isdigit())
-        raw = raw or "100000000"
+        raw = str(props.get("focus", "100000000"))
+        if not re.fullmatch(r"[0-9]{1,12}", raw) or (len(raw) > 1 and raw.startswith("0")):
+            raise CompositionError("PlaceValue requires a nonnegative integer of up to 12 digits")
         groups = []
-        while raw:
-            groups.insert(0, raw[-4:])
-            raw = raw[:-4]
+        remaining = raw
+        while remaining:
+            groups.insert(0, remaining[-4:])
+            remaining = remaining[:-4]
         labels = ["个级", "万级", "亿级"]
         markup = []
         for index, value in enumerate(reversed(groups)):
-            group_label = labels[index] if index < len(labels) else f"更高数级{index + 1}"
-            digits = value if index == 0 else value.zfill(4)
             markup.append(
-                f'<div class="number-group"><span class="group-label">{_esc(group_label)}</span>'
-                f'<strong class="number-digits">{_esc(digits)}</strong></div>'
+                f'<div class="number-group"><span class="group-label">{labels[index]}</span>'
+                f'<strong class="number-digits">{_esc(value)}</strong></div>'
             )
         markup.reverse()
+        caption = " | ".join(groups)
+        if raw == "100000000":
+            caption += " = 一亿"
         return (
             '<div class="place-value"><div class="place-groups">' + "".join(markup)
             + '</div><div class="number-meaning">从右往左，每四个数位分成一级</div>'
-            '<div class="visual-caption">1 | 0000 | 0000 = 一亿</div></div>'
+            f'<div class="visual-caption">{_esc(caption)}</div></div>'
         )
 
-    if component in {"TenThousandGrid", "AreaModel"}:
+    if component in {"DigitTable", "CompareNumbers", "NumberLine", "MathSteps", "UnitExchange"}:
+        from .math_visuals import render_math_visual
+        return render_math_visual(component, props)
+
+    if component == "TenThousandGrid":
+        expected = {"groups": 100, "items_per_group": 100, "value_per_item": 10000, "total": 100000000}
+        if any(props.get(key, value) != value for key, value in expected.items()):
+            raise CompositionError("TenThousandGrid represents exactly one hundred million")
         clusters = "".join('<div class="cluster">100万</div>' for _ in range(100))
         dots = "".join('<i class="mini-dot"></i>' for _ in range(100))
         return (
@@ -68,9 +78,11 @@ def _visual_markup(scene: dict[str, Any]) -> str:
             '<span>每个小点代表1万</span></div></div>'
         )
 
-    if component in {"DailyCountCalendar", "NumberLine"}:
+    if component == "DailyCountCalendar":
         days = int(props.get("days", props.get("value", 10000)))
-        years = float(props.get("years", days / 365))
+        years = days / 365
+        if days <= 0 or abs(float(props.get("years", years)) - years) > 0.05:
+            raise CompositionError("inconsistent days-to-years estimate")
         bars = "".join('<i></i>' for _ in range(10))
         year_label = f"{years:.1f}"
         return (
@@ -83,7 +95,9 @@ def _visual_markup(scene: dict[str, Any]) -> str:
 
     if component == "Clock":
         seconds = int(props.get("seconds", 100000000))
-        years = float(props.get("years", seconds / (365 * 24 * 60 * 60)))
+        years = seconds / (365 * 24 * 60 * 60)
+        if seconds <= 0 or abs(float(props.get("years", years)) - years) > 0.005:
+            raise CompositionError("inconsistent seconds-to-years estimate")
         year_label = f"{years:.2f}"
         return (
             '<div class="clock-model"><div class="clock-number">'
@@ -114,11 +128,8 @@ def _visual_markup(scene: dict[str, Any]) -> str:
         )
         return f'<div class="summary-card"><ol>{rows}</ol></div>'
 
-    if component in {"Angle", "Triangle", "ParallelLines", "BarChart", "ShoppingTotal"}:
-        return (
-            f'<div class="concept-visual"><div class="concept-icon">{_esc(component)}</div>'
-            f'<div class="visual-caption">{_esc(display)}</div></div>'
-        )
+    if component != "ConceptCard":
+        raise CompositionError(f"unimplemented mathematical component: {component}")
     return (
         '<div class="concept-visual"><div class="concept-icon">数学探索</div>'
         f'<div class="visual-caption">{_esc(display or component)}</div></div>'
@@ -311,7 +322,7 @@ class HyperFramesCompositionBuilder:
                     f'{{opacity:1,y:0,duration:0.35,stagger:0.18,ease:"power2.out"}},'
                     f'{_fmt(start + 0.35)});'
                 )
-            elif component in {"TenThousandGrid", "AreaModel"}:
+            elif component == "TenThousandGrid":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .cluster",{{opacity:0.18,scale:0.82}},'
                     f'{{opacity:1,scale:1,duration:0.24,stagger:0.006,ease:"back.out(1.2)"}},'
@@ -380,7 +391,7 @@ html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);
 .scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
 .scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
 h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
-.visual-stage{{width:78%;height:42%;display:flex;align-items:center;justify-content:center;border-radius:2.2vw;background:rgba(255,255,255,.88);box-shadow:0 1.2vw 3vw rgba(40,70,130,.10);padding:2.2vw;margin-bottom:2.4vh}}
+.visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:2.2vw;background:rgba(255,255,255,.88);box-shadow:0 1.2vw 3vw rgba(40,70,130,.10);padding:2.2vw;margin-bottom:2.4vh}}
 .display-text{{font-size:2.8vw;line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
 .objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
@@ -393,7 +404,7 @@ h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spa
 .big-number-model{{flex-direction:row;justify-content:center;gap:2.5vw}}
 .cluster-area{{display:flex;flex-direction:column;align-items:center;gap:.8vh}}
 .cluster-grid{{display:grid;grid-template-columns:repeat(10,3.4vw);gap:.22vw}}
-.cluster{{height:2.45vw;border-radius:.28vw;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:.85vw;font-weight:800}}
+.cluster{{height:1.55vw;border-radius:.28vw;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:.82vw;font-weight:800}}
 .model-math{{font-size:2vw;font-weight:900;color:var(--ink)}}
 .zoom-panel{{min-width:14vw;padding:1.2vw;border:2px solid #e5eaf5;border-radius:1vw;background:#fff;display:flex;flex-direction:column;align-items:center;gap:.8vh}}
 .zoom-title{{font-size:1.35vw;font-weight:800;color:#66718a}}

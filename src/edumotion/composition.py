@@ -342,22 +342,32 @@ class HyperFramesCompositionBuilder:
         if width < 320 or height < 240 or fps < 1 or fps > 120:
             raise CompositionError("invalid output resolution or frame rate")
         scene_markup = []
-        animation_lines = []
+        root_animation_lines = []
+        scene_animation_lines: dict[str, list[str]] = {}
+        scene_documents: dict[str, str] = {}
+        scene_composition_ids: dict[str, str] = {}
         scene_element_ids: dict[str, str] = {}
+        scene_start_times: dict[str, float] = {}
+        scene_durations: dict[str, float] = {}
         for index, (scene, timed) in enumerate(zip(scenes, timed_scenes, strict=True), start=1):
             scene_id = _slug(str(timed["scene_id"]))
             element_id = f"scene-{index:03d}-{scene_id}"
-            scene_element_ids[str(timed["scene_id"])] = element_id
+            composition_id = f"scene-comp-{index:03d}"
+            source_scene_id = str(timed["scene_id"])
+            scene_element_ids[source_scene_id] = element_id
+            scene_composition_ids[source_scene_id] = composition_id
             start = float(timed["start_seconds"])
             end = float(timed["end_seconds"])
+            scene_start_times[source_scene_id] = start
+            scene_durations[source_scene_id] = end - start
+            scene_lines: list[str] = []
             if start < 0 or end <= start or end > duration + 0.25:
                 raise CompositionError(f"invalid scene timing for {scene_id}")
             title = scene.get("title", timed.get("title", ""))
             objective = scene.get("learning_objective", "")
             display_text = scene.get("narration", {}).get("display_text", "")
-            scene_markup.append(
-                f'<section id="{element_id}" class="clip scene" data-start="{_fmt(start)}" '
-                f'data-duration="{_fmt(end - start)}" data-track-index="0">'
+            scene_documents[composition_id] = (
+                f'<section id="{element_id}" class="scene">'
                 f'<div class="scene-kicker">EDUMOTION · 第 {index:02d} 幕</div>'
                 f'<h1>{_esc(title)}</h1>'
                 f'<div class="visual-stage">{_visual_markup(scene)}</div>'
@@ -365,55 +375,54 @@ class HyperFramesCompositionBuilder:
                 f'<div class="objective">{_esc(objective)}</div>'
                 '</section>'
             )
-            component = scene.get("visual", {}).get("component")
-            animation_lines.append(
-                f'tl.fromTo("#{element_id}",{{opacity:0,y:28}},'
-                f'{{opacity:1,y:0,duration:0.48,ease:"power2.out"}},{_fmt(start)});'
+            scene_markup.append(
+                f'<div id="host-{index:03d}" class="clip scene" data-composition-id="{composition_id}" '
+                f'data-composition-src="compositions/{composition_id}.html" data-start="{_fmt(start)}" '
+                f'data-duration="{_fmt(end - start)}" data-track-index="0" '
+                f'data-width="{width}" data-height="{height}"></div>'
             )
+            component = scene.get("visual", {}).get("component")
             has_custom_plan = bool(scene.get("animation_plan") or scene.get("visual", {}).get("animation_plan"))
             if not has_custom_plan and component == "PlaceValue":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("#{element_id} .number-group",{{opacity:0,y:16}},'
                     f'{{opacity:1,y:0,duration:0.35,stagger:0.18,ease:"power2.out"}},'
-                    f'{_fmt(start + 0.35)});'
+                    f'{_fmt(0.35)});'
                 )
             elif not has_custom_plan and component == "TenThousandGrid":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("#{element_id} .cluster",{{opacity:0.18,scale:0.82}},'
                     f'{{opacity:1,scale:1,duration:0.24,stagger:0.006,ease:"back.out(1.2)"}},'
-                    f'{_fmt(start + 0.35)});'
+                    f'{_fmt(0.35)});'
                     f'tl.fromTo("#{element_id} .mini-dot",{{opacity:0,scale:0}},'
                     f'{{opacity:1,scale:1,duration:0.16,stagger:0.008,ease:"back.out(1.6)"}},'
-                    f'{_fmt(start + 0.55)});'
+                    f'{_fmt(0.55)});'
                 )
             elif not has_custom_plan and component == "DailyCountCalendar":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("#{element_id} .time-bars i",{{scaleX:0,transformOrigin:"left center"}},'
                     f'{{scaleX:1,duration:0.32,stagger:0.08,ease:"power2.out"}},'
-                    f'{_fmt(start + 0.4)});'
+                    f'{_fmt(0.4)});'
                 )
             elif not has_custom_plan and component == "Clock":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("#{element_id} .clock-number",{{scale:0.88,opacity:0}},'
                     f'{{scale:1,opacity:1,duration:0.55,ease:"back.out(1.5)"}},'
-                    f'{_fmt(start + 0.35)});'
+                    f'{_fmt(0.35)});'
                 )
             elif not has_custom_plan and component == "QuizPrompt":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("#{element_id} .quiz-choice",{{opacity:0,y:12}},'
                     f'{{opacity:1,y:0,duration:0.28,stagger:0.16,ease:"power2.out"}},'
-                    f'{_fmt(start + 0.5)});'
+                    f'{_fmt(0.5)});'
                 )
             elif not has_custom_plan and component == "SummaryCard":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("#{element_id} .summary-card li",{{opacity:0,x:-16}},'
                     f'{{opacity:1,x:0,duration:0.35,stagger:0.28,ease:"power2.out"}},'
-                    f'{_fmt(start + 0.4)});'
+                    f'{_fmt(0.4)});'
                 )
-            animation_lines.append(
-                f'tl.to("#{element_id}",{{opacity:0,duration:0.24,ease:"power1.in"}},'
-                f'{_fmt(max(start, end - 0.24))});'
-            )
+            scene_animation_lines[composition_id] = scene_lines
 
         target_selectors = {
             "scene": "",
@@ -432,15 +441,18 @@ class HyperFramesCompositionBuilder:
             "chart-bars": ".visual-stage .bar",
         }
         for event in timeline.get("animation_events", []):
-            element_id = scene_element_ids.get(str(event.get("scene_id")))
-            if not element_id:
+            source_scene_id = str(event.get("scene_id"))
+            element_id = scene_element_ids.get(source_scene_id)
+            composition_id = scene_composition_ids.get(source_scene_id)
+            if not element_id or not composition_id:
                 raise CompositionError(f"animation references unknown scene: {event.get('scene_id')}")
+            scene_lines = scene_animation_lines[composition_id]
             target = event.get("target")
             action = event.get("action")
             if target not in target_selectors or action not in {"reveal", "highlight", "pulse", "draw", "split", "merge"}:
                 raise CompositionError("animation event has an unsupported target or action")
             selector = f"#{element_id}" + (f" {target_selectors[target]}" if target_selectors[target] else "")
-            start = _fmt(float(event["start_seconds"]))
+            start = _fmt(float(event["start_seconds"]) - scene_start_times[source_scene_id])
             duration = _fmt(float(event["duration_seconds"]))
             easing = event.get("easing", "power2.out")
             if easing not in {"power1.out", "power2.out", "power3.out", "back.out(1.2)", "back.out(1.5)"}:
@@ -453,35 +465,52 @@ class HyperFramesCompositionBuilder:
             if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(color)):
                 raise CompositionError("animation event color must be a six-digit hex color")
             if action == "reveal":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("{selector}",{{opacity:0,y:{_fmt(distance/2)}}},'
                     f'{{opacity:1,y:0,duration:{duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
                 )
             elif action == "highlight":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",duration:{duration},ease:"{easing}"}},{start});'
                     f'tl.to("{selector}",{{scale:1,filter:"none",duration:0.2,ease:"power1.out"}},{_fmt(float(event["start_seconds"])+float(event["duration_seconds"]))});'
                 )
             elif action == "pulse":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("{selector}",{{scale:0.88,opacity:0.55}},'
                     f'{{scale:1,opacity:1,duration:{duration},ease:"{easing}"}},{start});'
                 )
             elif action == "draw":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.fromTo("{selector}",{{strokeDasharray:"100%",strokeDashoffset:"100%",fillOpacity:0}},'
                     f'{{strokeDashoffset:0,fillOpacity:1,duration:{duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
                 )
             elif action == "split":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.to("#{element_id} .area-part-left",{{x:-{_fmt(distance)},duration:{duration},ease:"{easing}"}},{start});'
                     f'tl.to("#{element_id} .area-part-right",{{x:{_fmt(distance)},duration:{duration},ease:"{easing}"}},{start});'
                 )
             elif action == "merge":
-                animation_lines.append(
+                scene_lines.append(
                     f'tl.to("#{element_id} .area-part-left",{{x:0,duration:{duration},ease:"{easing}"}},{start});'
                     f'tl.to("#{element_id} .area-part-right",{{x:0,duration:{duration},ease:"{easing}"}},{start});'
                 )
+
+        compositions_dir = project_dir / "compositions"
+        compositions_dir.mkdir(parents=True, exist_ok=True)
+        for source_scene_id, composition_id in scene_composition_ids.items():
+            child_duration = _fmt(scene_durations[source_scene_id])
+            child_root = (
+                f'<div id="{composition_id}-root" class="scene-composition" '
+                f'data-composition-id="{composition_id}" data-width="{width}" data-height="{height}" '
+                f'data-duration="{child_duration}">'
+                f'{scene_documents[composition_id]}'
+                '<script>window.__timelines=window.__timelines||{};'
+                'const tl=gsap.timeline({paused:true});'
+                + "".join(scene_animation_lines[composition_id])
+                + f'window.__timelines["{composition_id}"]=tl;</script></div>'
+            )
+            child_html = f'<template id="{composition_id}-template">{child_root}</template>'
+            (compositions_dir / f"{composition_id}.html").write_text(child_html, encoding="utf-8")
 
         caption_markup = []
         for index, cue in enumerate(timeline.get("captions", []), start=1):
@@ -494,7 +523,7 @@ class HyperFramesCompositionBuilder:
                 f'<div id="{caption_id}" class="clip caption" data-start="{_fmt(start)}" '
                 f'data-duration="{_fmt(end - start)}" data-track-index="2">{_esc(cue["text"])}</div>'
             )
-            animation_lines.append(
+            root_animation_lines.append(
                 f'tl.fromTo("#{caption_id}",{{opacity:0,y:12}},'
                 f'{{opacity:1,y:0,duration:0.12,ease:"power1.out"}},{_fmt(start)});'
             )
@@ -511,7 +540,8 @@ class HyperFramesCompositionBuilder:
 *{{box-sizing:border-box}}
 html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}
-.scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
+.scene-composition{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
+.scene{{position:relative;width:100%;height:100%;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}}
 .scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
 h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
 .visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
@@ -568,7 +598,7 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 <script>
 window.__timelines=window.__timelines||{{}};
 const tl=gsap.timeline({{paused:true}});
-{''.join(animation_lines)}
+{''.join(root_animation_lines)}
 window.__timelines["main"]=tl;
 </script>
 </body>

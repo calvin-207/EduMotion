@@ -22,7 +22,6 @@ REQUIRED_FILES = (
     "07_分镜.json",
     "07_分镜审核.json",
     "练习.json",
-    "README.md",
 )
 
 

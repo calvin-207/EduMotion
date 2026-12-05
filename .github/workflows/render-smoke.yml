@@ -34,5 +34,6 @@ jobs:
           path: |
             build/render-smoke/*.mp4
             build/render-smoke/*.png
-            build/render-smoke/*.json
+            build/render-smoke/**
+          include-hidden-files: true
           if-no-files-found: warn

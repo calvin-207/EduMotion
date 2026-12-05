@@ -79,7 +79,17 @@ def main():
         project, storyboard, timeline, audio, font_file=font_path,
         resolution={"width": 1280, "height": 720, "fps": 30})
     runner = HyperFramesRunner(timeout_seconds=300)
-    result = runner.lint_and_check(project)
+    try:
+        result = runner.lint_and_check(project)
+    except Exception:
+        reports = sorted((project / ".hyperframes" / "artifacts" / "checks").glob("*.json"))
+        if reports:
+            report_text = reports[-1].read_text(encoding="utf-8")
+            (OUT / "hyperframes-check-failure.json").write_text(report_text, encoding="utf-8")
+            print("HYPERFRAMES_CHECK_REPORT_BEGIN")
+            print(report_text)
+            print("HYPERFRAMES_CHECK_REPORT_END")
+        raise
     (OUT / "lint-check.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     video = OUT / "technical-test-not-a-lesson.mp4"
     runner.render(project, video, fps=30, quality="draft")

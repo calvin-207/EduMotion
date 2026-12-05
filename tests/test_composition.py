@@ -212,3 +212,5 @@ def test_builder_keeps_root_gsap_timeline_alive_for_full_duration(tmp_path):
     html = index.read_text(encoding="utf-8")
     assert 'data-duration="12"' in html
     assert 'const durationClock={value:0};tl.to(durationClock,{value:1,duration:12,ease:"none"},0);' in html
+    assert '[data-style-id="marker-sketch-v1"] .number-group{background:#fffdf7!important;' in html
+    assert '[data-style-id="marker-sketch-v1"] .quiz-choice{background:#fffdf7!important;' in html

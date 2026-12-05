@@ -457,7 +457,7 @@ class HyperFramesCompositionBuilder:
                 raise CompositionError("animation event has an unsupported target or action")
             selector = f"#{element_id}" + (f" {target_selectors[target]}" if target_selectors[target] else "")
             start = _fmt(float(event["start_seconds"]) - scene_start_times[source_scene_id])
-            duration = _fmt(float(event["duration_seconds"]))
+            event_duration = _fmt(float(event["duration_seconds"]))
             easing = event.get("easing", "power2.out")
             if easing not in {"power1.out", "power2.out", "power3.out", "back.out(1.2)", "back.out(1.5)"}:
                 raise CompositionError("animation event has an unsupported easing")
@@ -471,32 +471,32 @@ class HyperFramesCompositionBuilder:
             if action == "reveal":
                 scene_lines.append(
                     f'tl.fromTo("{selector}",{{opacity:0,y:{_fmt(distance/2)}}},'
-                    f'{{opacity:1,y:0,duration:{duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
+                    f'{{opacity:1,y:0,duration:{event_duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
                 )
             elif action == "highlight":
                 scene_lines.append(
-                    f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",duration:{duration},ease:"{easing}"}},{start});'
+                    f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",duration:{event_duration},ease:"{easing}"}},{start});'
                     f'tl.to("{selector}",{{scale:1,filter:"none",duration:0.2,ease:"power1.out"}},{_fmt(float(event["start_seconds"])-scene_start_times[source_scene_id]+float(event["duration_seconds"]))});'
                 )
             elif action == "pulse":
                 scene_lines.append(
                     f'tl.fromTo("{selector}",{{scale:0.88,opacity:0.55}},'
-                    f'{{scale:1,opacity:1,duration:{duration},ease:"{easing}"}},{start});'
+                    f'{{scale:1,opacity:1,duration:{event_duration},ease:"{easing}"}},{start});'
                 )
             elif action == "draw":
                 scene_lines.append(
                     f'tl.fromTo("{selector}",{{strokeDasharray:"100%",strokeDashoffset:"100%",fillOpacity:0}},'
-                    f'{{strokeDashoffset:0,fillOpacity:1,duration:{duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
+                    f'{{strokeDashoffset:0,fillOpacity:1,duration:{event_duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
                 )
             elif action == "split":
                 scene_lines.append(
-                    f'tl.to("#{element_id} .area-part-left",{{x:-{_fmt(distance)},duration:{duration},ease:"{easing}"}},{start});'
-                    f'tl.to("#{element_id} .area-part-right",{{x:{_fmt(distance)},duration:{duration},ease:"{easing}"}},{start});'
+                    f'tl.to("#{element_id} .area-part-left",{{x:-{_fmt(distance)},duration:{event_duration},ease:"{easing}"}},{start});'
+                    f'tl.to("#{element_id} .area-part-right",{{x:{_fmt(distance)},duration:{event_duration},ease:"{easing}"}},{start});'
                 )
             elif action == "merge":
                 scene_lines.append(
-                    f'tl.to("#{element_id} .area-part-left",{{x:0,duration:{duration},ease:"{easing}"}},{start});'
-                    f'tl.to("#{element_id} .area-part-right",{{x:0,duration:{duration},ease:"{easing}"}},{start});'
+                    f'tl.to("#{element_id} .area-part-left",{{x:0,duration:{event_duration},ease:"{easing}"}},{start});'
+                    f'tl.to("#{element_id} .area-part-right",{{x:0,duration:{event_duration},ease:"{easing}"}},{start});'
                 )
 
         compositions_dir = project_dir / "compositions"

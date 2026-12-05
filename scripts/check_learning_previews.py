@@ -10,6 +10,7 @@ SHOTS = ROOT / "build/learning-screenshots"
 
 def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
+    course_index = json.loads((ROOT / "curriculum/grade4/course_index.json").read_text(encoding="utf-8"))
     count = 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -47,7 +48,6 @@ def main():
                 count += 1
             page.close()
         browser.close()
-    course_index = json.loads((ROOT / "curriculum/grade4/course_index.json").read_text(encoding="utf-8"))
     expected = len(course_index["lessons"]) * 2
     assert count == expected, (count, expected)
     print(f"Chromium smoke test passed: {count} lesson/viewport combinations")

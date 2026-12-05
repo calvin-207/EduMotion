@@ -280,6 +280,8 @@ class HyperFramesCompositionBuilder:
         style_tokens: dict[str, Any] | None = None,
         font_file: Path | None = None,
         resolution: dict[str, int] | None = None,
+        latin_font_file: Path | None = None,
+        latin_bold_font_file: Path | None = None,
     ) -> Path:
         project_dir = Path(project_dir).resolve()
         scenes = storyboard.get("scenes", [])
@@ -318,25 +320,36 @@ class HyperFramesCompositionBuilder:
         if not 0.7 <= type_scale <= 1.5:
             type_scale = 1.0
         font_family = "sans-serif"
-        font_css = ""
-        if font_file:
-            font_file = Path(font_file)
-            if not font_file.is_file():
-                raise CompositionError(f"font file does not exist: {font_file}")
-            font_dir = assets / "fonts"
-            font_dir.mkdir(exist_ok=True)
-            shutil.copy2(font_file, font_dir / font_file.name)
-            font_formats = {".woff2": "woff2", ".woff": "woff", ".ttf": "truetype",
-                            ".otf": "opentype", ".ttc": "collection"}
-            font_format = font_formats.get(font_file.suffix.lower())
+        font_css_parts: list[str] = []
+        font_dir = assets / "fonts"
+        font_formats = {".woff2": "woff2", ".woff": "woff", ".ttf": "truetype",
+                        ".otf": "opentype", ".ttc": "collection"}
+
+        def embed_font(path: Path | None, family: str, weight: int) -> None:
+            if path is None:
+                return
+            path = Path(path)
+            if not path.is_file():
+                raise CompositionError(f"font file does not exist: {path}")
+            font_format = font_formats.get(path.suffix.lower())
             if font_format is None:
                 raise CompositionError("font file must be WOFF2, WOFF, TTF, OTF, or TTC")
-            font_css = (
-                "@font-face{font-family:'EduMotionCJK';"
-                f"src:url('assets/fonts/{_esc(font_file.name)}') format('{font_format}');"
-                "font-style:normal;font-weight:400;font-display:block;}"
+            font_dir.mkdir(exist_ok=True)
+            shutil.copy2(path, font_dir / path.name)
+            font_css_parts.append(
+                f"@font-face{{font-family:'{family}';"
+                f"src:url('assets/fonts/{_esc(path.name)}') format('{font_format}');"
+                f"font-style:normal;font-weight:{weight};font-display:block;}}"
             )
-            font_family = "EduMotionCJK"
+
+        embed_font(font_file, "EduMotionMarker", 400)
+        embed_font(latin_font_file, "Kalam", 400)
+        embed_font(latin_bold_font_file, "Kalam", 700)
+        if latin_font_file or latin_bold_font_file:
+            font_family = '"Kalam", "EduMotionMarker", sans-serif'
+        elif font_file:
+            font_family = '"EduMotionMarker", sans-serif'
+        font_css = "".join(font_css_parts)
 
         duration = float(timeline["total_duration_seconds"])
         resolution = resolution or {}
@@ -372,8 +385,8 @@ class HyperFramesCompositionBuilder:
             display_text = scene.get("narration", {}).get("display_text", "")
             scene_documents[composition_id] = (
                 f'<section id="{element_id}" class="scene">'
-                f'<div class="scene-kicker">EDUMOTION · 第 {index:02d} 幕</div>'
-                f'<h1>{_esc(title)}</h1>'
+                f'<div class="scene-page-number" aria-label="第 {index} 页">{index:02d}</div>'
+                f'<h1 class="sheet-question">{_esc(title)}</h1>'
                 f'<div class="visual-stage">{_visual_markup(scene)}</div>'
                 f'<div class="display-text">{_esc(display_text)}</div>'
                 f'<div class="objective">{_esc(objective)}</div>'
@@ -542,16 +555,17 @@ class HyperFramesCompositionBuilder:
 {font_css}
 :root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--muted:{_esc(muted_text)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
 *{{box-sizing:border-box}}
-html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
+html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:{font_family}}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}
  .scene-host{{position:absolute;inset:0;width:100%;height:100%}}
 .scene-composition{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
-.scene{{position:relative;width:100%;height:100%;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}}
- .scene-kicker{{font-size:1.6vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
-h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
-.visual-stage{{position:relative;width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
-.display-text{{font-size:calc(2.8vw * var(--type-scale));line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
-.objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
+.scene{{position:relative;width:100%;height:100%;padding:6.5% 8% 7%;display:block;text-align:left;opacity:1}}
+
+h1.sheet-question{{position:absolute;top:6.2%;left:8%;width:78%;font-size:calc(4.2vw * var(--type-scale));line-height:1.15;margin:0;font-weight:700;letter-spacing:.01em;color:var(--ink);text-align:left}}
+.scene-page-number{{position:absolute;top:5.8%;right:8%;width:3.5vw;height:3.5vw;border:.2vw solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:"Kalam","EduMotionMarker",sans-serif;font-size:1.55vw;font-weight:700;transform:rotate(-3deg)}}
+.visual-stage{{position:absolute;left:8%;top:22%;width:84%;height:56%;display:flex;align-items:center;justify-content:flex-start;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}}
+.display-text{{position:absolute;left:8%;bottom:9%;font-size:calc(2.8vw * var(--type-scale));line-height:1.3;font-weight:700;color:var(--accent);max-width:82%;padding:0;background:transparent;border:0}}
+.objective{{display:none}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
 .place-groups{{display:flex;align-items:stretch;justify-content:center;gap:1vw}}
 .number-group{{min-width:10vw;padding:1vw 1.2vw;border-radius:1vw;background:var(--panel-border);display:flex;flex-direction:column;gap:.8vh}}
@@ -595,14 +609,34 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 [data-style-id="math-visualization-v1"] .group-label{{color:#E1E8F5!important}}
 [data-style-id="children-illustration-v1"] .group-label{{color:#5C4B53!important}}
 [data-style-id="chalkboard-v1"] .group-label{{color:#E1E9DF!important}}
-[data-style-id="marker-sketch-v1"] .scene-composition{{background-color:#faf8f0;background-image:radial-gradient(rgba(94,79,55,.055) .55px,transparent .65px);background-size:13px 13px}}
-[data-style-id="marker-sketch-v1"] .visual-stage{{background-color:#fffdf7;background-image:radial-gradient(rgba(94,79,55,.075) .55px,transparent .7px),linear-gradient(115deg,rgba(255,255,255,.8),rgba(247,242,230,.45));background-size:11px 11px,100% 100%;border:2px solid #c9c1b2;border-radius:1.1vw;box-shadow:4px 5px 0 rgba(80,65,42,.10),inset 0 0 0 1px rgba(255,255,255,.75)}}
-[data-style-id="marker-sketch-v1"] .visual-stage::after{{content:"";position:absolute;inset:9px;border:1.4px solid rgba(91,82,66,.18);border-radius:1vw;transform:rotate(-.16deg);pointer-events:none}}
-[data-style-id="marker-sketch-v1"] .visual-stage svg:not(.edumotion-svg-defs){{stroke-linecap:round;stroke-linejoin:round;filter:url(#marker-ink) drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
-[data-style-id="marker-sketch-v1"] h1{{text-decoration:underline;text-decoration-color:rgba(232,184,75,.72);text-decoration-thickness:.18vw;text-underline-offset:.22em}}
-[data-style-id="marker-sketch-v1"] .display-text{{padding:.18em .55em;background:linear-gradient(transparent 58%,rgba(232,184,75,.34) 58%,rgba(232,184,75,.34) 91%,transparent 91%);border-radius:.2em}}
-[data-style-id="marker-sketch-v1"] .number-group{{border:1.4px solid rgba(75,68,56,.22);box-shadow:2px 3px 0 rgba(75,68,56,.08)}}
-[data-style-id="marker-sketch-v1"] .scene-kicker{{letter-spacing:.12em}}
+[data-style-id="marker-sketch-v1"] .scene-composition{{background:#FAF9F5}}
+[data-style-id="marker-sketch-v1"] .visual-stage svg:not(.edumotion-svg-defs){{filter:url(#marker-ink);overflow:visible}}
+[data-style-id="marker-sketch-v1"] .visual-stage svg path,
+[data-style-id="marker-sketch-v1"] .visual-stage svg line,
+[data-style-id="marker-sketch-v1"] .visual-stage svg polyline,
+[data-style-id="marker-sketch-v1"] .visual-stage svg polygon,
+[data-style-id="marker-sketch-v1"] .visual-stage svg rect,
+[data-style-id="marker-sketch-v1"] .visual-stage svg circle,
+[data-style-id="marker-sketch-v1"] .visual-stage svg ellipse{{stroke:var(--ink);stroke-width:max(3px,.39vw);stroke-linecap:round;stroke-linejoin:round;fill:none}}
+[data-style-id="marker-sketch-v1"] .visual-stage svg text{{fill:var(--ink);stroke:none}}
+[data-style-id="marker-sketch-v1"] .visual-stage .given{{stroke:var(--given)!important;color:var(--given)!important}}
+[data-style-id="marker-sketch-v1"] .visual-stage .unknown,
+[data-style-id="marker-sketch-v1"] .visual-stage .answer{{stroke:var(--accent)!important;color:var(--accent)!important}}
+[data-style-id="marker-sketch-v1"] .number-group{{background:transparent;border:0;box-shadow:none;border-radius:0;padding:.7vw 1vw}}
+[data-style-id="marker-sketch-v1"] .group-label,
+[data-style-id="marker-sketch-v1"] .number-digits,
+[data-style-id="marker-sketch-v1"] .number-meaning,
+[data-style-id="marker-sketch-v1"] .model-math,
+[data-style-id="marker-sketch-v1"] .visual-caption{{color:var(--ink)}}
+[data-style-id="marker-sketch-v1"] .cluster{{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:0}}
+[data-style-id="marker-sketch-v1"] .mini-dot{{background:var(--ink)}}
+[data-style-id="marker-sketch-v1"] .zoom-panel{{background:transparent;border:2px solid var(--ink);border-radius:0}}
+[data-style-id="marker-sketch-v1"] .quiz-choice{{background:transparent;border:2px solid var(--ink);border-radius:0;color:var(--ink)}}
+[data-style-id="marker-sketch-v1"] .quiz-answer{{color:var(--accent)}}
+[data-style-id="marker-sketch-v1"] .time-bars i{{background:var(--ink);border-radius:0}}
+[data-style-id="marker-sketch-v1"] .summary-card li span{{background:transparent;border:2px solid var(--ink);color:var(--ink)}}
+[data-style-id="marker-sketch-v1"] .caption{{background:#FAF9F5;color:#1B1C20;border-top:1px solid rgba(27,28,32,.35);border-bottom:1px solid rgba(27,28,32,.35);border-radius:0;box-shadow:none;clip-path:polygon(0 0,100% 0,99.7% 18%,100% 35%,99.7% 52%,100% 70%,99.7% 85%,100% 100%,0 100%,.3% 85%,0 70%,.3% 52%,0 35%,.3% 18%);font-weight:400}}
+[data-style-id="marker-sketch-v1"] .scene-page-number{{border-color:var(--ink);color:var(--ink)}}
 [data-style-id="math-visualization-v1"] .visual-stage{{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}}
 [data-style-id="math-visualization-v1"] .visual-stage svg{{filter:drop-shadow(0 0 12px rgba(112,215,255,.18))}}
 [data-style-id="children-illustration-v1"] .visual-stage{{border-width:2px;border-radius:2.8vw}}
@@ -615,7 +649,7 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>
 <body>
-<svg class="edumotion-svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="marker-ink" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="1" seed="8" result="inkNoise"/><feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<svg class="edumotion-svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="marker-ink" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="8" result="inkNoise"/><feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div id="root" data-style-id="{_esc(style_id)}" data-composition-id="main" data-start="0" data-duration="{_fmt(duration)}" data-width="{width}" data-height="{height}" data-fps="{fps}">
 {''.join(scene_markup)}
 <audio id="voiceover" class="clip" data-start="0" data-duration="{_fmt(duration)}" data-track-index="1" src="assets/voiceover.mp3"></audio>

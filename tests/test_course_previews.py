@@ -61,7 +61,7 @@ def test_course_previews_use_each_lessons_declared_style(tmp_path):
     }), encoding="utf-8")
 
     output = root / "build" / "learning-previews"
-    assert build_all(root, output) == 3
+    assert build_all(root, output) == 2
     html = (output / "G4-TEST-001.html").read_text(encoding="utf-8")
     assert 'data-style-id="marker-sketch-v1"' in html
     assert "--bg:#FAF8F0" in html

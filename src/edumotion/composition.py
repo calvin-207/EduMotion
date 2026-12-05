@@ -182,9 +182,9 @@ def build_storyboard_preview(
     layout = tokens.get("layout", {})
     panel_radius = str(layout.get("panel_radius", "18px"))
     panel_shadow = str(layout.get("panel_shadow", "0 8px 28px rgba(25,45,90,.05)"))
-    if not re.fullmatch(r"[0-9]+(?:\\.[0-9]+)?(?:vw|px|rem)", panel_radius):
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?:vw|px|rem)", panel_radius):
         panel_radius = "18px"
-    if not re.fullmatch(r"[A-Za-z0-9#(),.%\\s-]+", panel_shadow):
+    if not re.fullmatch(r"[A-Za-z0-9#(),.%\s-]+", panel_shadow):
         panel_shadow = "0 8px 28px rgba(25,45,90,.05)"
     typography = tokens.get("typography", {})
     scale = typography.get("scale", 1.0)

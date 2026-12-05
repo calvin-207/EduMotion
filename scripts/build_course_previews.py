@@ -26,6 +26,8 @@ def build_all(root: Path, output: Path):
         folder = root / lesson["path"]
         task = load(folder / "01_任务.json")
         style_id = task.get("style_id", "math-lab-v1")
+        if not isinstance(style_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}", style_id):
+            raise ValueError(f"lesson {lesson['id']} has an invalid style_id: {style_id!r}")
         tokens_path = root / "styles" / style_id / "tokens.json"
         if not tokens_path.is_file():
             raise ValueError(f"lesson {lesson['id']} references missing style tokens: {style_id}")

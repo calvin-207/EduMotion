@@ -5,8 +5,9 @@ import argparse
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
 from edumotion.curriculum_audit import audit_course
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> int:

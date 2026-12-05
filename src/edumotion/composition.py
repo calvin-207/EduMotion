@@ -385,6 +385,7 @@ class HyperFramesCompositionBuilder:
             display_text = scene.get("narration", {}).get("display_text", "")
             scene_documents[composition_id] = (
                 f'<section id="{element_id}" class="scene">'
+                f'<div class="scene-kicker">EDUMOTION · 第 {index:02d} 幕</div>'
                 f'<div class="scene-page-number" aria-label="第 {index} 页">{index:02d}</div>'
                 f'<h1 class="sheet-question">{_esc(title)}</h1>'
                 f'<div class="visual-stage">{_visual_markup(scene)}</div>'
@@ -558,14 +559,14 @@ class HyperFramesCompositionBuilder:
 html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:{font_family}}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}
  .scene-host{{position:absolute;inset:0;width:100%;height:100%}}
-.scene-composition{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
-.scene{{position:relative;width:100%;height:100%;padding:6.5% 8% 7%;display:block;text-align:left;opacity:1}}
-
-h1.sheet-question{{position:absolute;top:6.2%;left:8%;width:78%;font-size:calc(4.2vw * var(--type-scale));line-height:1.15;margin:0;font-weight:700;letter-spacing:.01em;color:var(--ink);text-align:left}}
-.scene-page-number{{position:absolute;top:5.8%;right:8%;width:3.5vw;height:3.5vw;border:.2vw solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:"Kalam","EduMotionMarker",sans-serif;font-size:1.55vw;font-weight:700;transform:rotate(-3deg)}}
-.visual-stage{{position:absolute;left:8%;top:22%;width:84%;height:56%;display:flex;align-items:center;justify-content:flex-start;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}}
-.display-text{{position:absolute;left:8%;bottom:9%;font-size:calc(2.8vw * var(--type-scale));line-height:1.3;font-weight:700;color:var(--accent);max-width:82%;padding:0;background:transparent;border:0}}
-.objective{{display:none}}
+.scene-composition{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:{font_family}}}
+.scene{{position:relative;width:100%;height:100%;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}}
+.scene-kicker{{font-size:1.6vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
+h1.sheet-question{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
+.scene-page-number{{display:none}}
+.visual-stage{{position:relative;width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
+.display-text{{font-size:calc(2.8vw * var(--type-scale));line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
+.objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:var(--muted)}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
 .place-groups{{display:flex;align-items:stretch;justify-content:center;gap:1vw}}
 .number-group{{min-width:10vw;padding:1vw 1.2vw;border-radius:1vw;background:var(--panel-border);display:flex;flex-direction:column;gap:.8vh}}
@@ -609,6 +610,13 @@ h1.sheet-question{{position:absolute;top:6.2%;left:8%;width:78%;font-size:calc(4
 [data-style-id="math-visualization-v1"] .group-label{{color:#E1E8F5!important}}
 [data-style-id="children-illustration-v1"] .group-label{{color:#5C4B53!important}}
 [data-style-id="chalkboard-v1"] .group-label{{color:#E1E9DF!important}}
+[data-style-id="marker-sketch-v1"] .scene{{position:relative;width:100%;height:100%;padding:6.5% 8% 7%;display:block;text-align:left;opacity:1}}
+[data-style-id="marker-sketch-v1"] .scene-kicker{{display:none}}
+[data-style-id="marker-sketch-v1"] h1.sheet-question{{position:absolute;top:6.2%;left:8%;width:78%;font-size:calc(4.2vw * var(--type-scale));line-height:1.15;margin:0;font-weight:700;letter-spacing:.01em;color:var(--ink);text-align:left}}
+[data-style-id="marker-sketch-v1"] .scene-page-number{{position:absolute;top:5.8%;right:8%;width:3.5vw;height:3.5vw;border:.2vw solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:"Kalam","EduMotionMarker",sans-serif;font-size:1.55vw;font-weight:700;transform:rotate(-3deg)}}
+[data-style-id="marker-sketch-v1"] .visual-stage{{position:absolute;left:8%;top:22%;width:84%;height:56%;display:flex;align-items:center;justify-content:flex-start;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}}
+[data-style-id="marker-sketch-v1"] .display-text{{position:absolute;left:8%;bottom:9%;font-size:calc(2.8vw * var(--type-scale));line-height:1.3;font-weight:700;color:var(--accent);max-width:82%;padding:0;background:transparent;border:0}}
+[data-style-id="marker-sketch-v1"] .objective{{display:none}}
 [data-style-id="marker-sketch-v1"] .scene-composition{{background:#FAF9F5}}
 [data-style-id="marker-sketch-v1"] .visual-stage svg:not(.edumotion-svg-defs){{filter:url(#marker-ink);overflow:visible}}
 [data-style-id="marker-sketch-v1"] .visual-stage svg path,

@@ -300,7 +300,20 @@ class HyperFramesCompositionBuilder:
         primary = colors.get("primary", "#356AE6")
         accent = colors.get("secondary", "#FFC857")
         text_color = colors.get("text", "#17233B")
-        font_family = tokens.get("typography", {}).get("font_family", "Noto Sans SC")
+        panel = colors.get("panel", "#FFFFFF")
+        panel_border = colors.get("panel_border", "#E3E9F4")
+        caption_background = colors.get("caption_background", "rgba(23,35,59,.88)")
+        layout_tokens = tokens.get("layout", {})
+        panel_radius = str(layout_tokens.get("panel_radius", "2.2vw"))
+        panel_shadow = str(layout_tokens.get("panel_shadow", "0 1.2vw 3vw rgba(40,70,130,.10)"))
+        type_scale = float(tokens.get("typography", {}).get("scale", 1.0))
+        if not re.fullmatch(r"[0-9]+(?:\\.[0-9]+)?(?:vw|px|rem)", panel_radius):
+            panel_radius = "2.2vw"
+        if not re.fullmatch(r"[A-Za-z0-9#(),.%\\s-]+", panel_shadow):
+            panel_shadow = "0 1.2vw 3vw rgba(40,70,130,.10)"
+        if not 0.7 <= type_scale <= 1.5:
+            type_scale = 1.0
+        font_family = "sans-serif"
         font_css = ""
         if font_file:
             font_file = Path(font_file)
@@ -309,9 +322,15 @@ class HyperFramesCompositionBuilder:
             font_dir = assets / "fonts"
             font_dir.mkdir(exist_ok=True)
             shutil.copy2(font_file, font_dir / font_file.name)
+            font_formats = {".woff2": "woff2", ".woff": "woff", ".ttf": "truetype",
+                            ".otf": "opentype", ".ttc": "collection"}
+            font_format = font_formats.get(font_file.suffix.lower())
+            if font_format is None:
+                raise CompositionError("font file must be WOFF2, WOFF, TTF, OTF, or TTC")
             font_css = (
                 "@font-face{font-family:'EduMotionCJK';"
-                f"src:url('assets/fonts/{_esc(font_file.name)}') format('truetype');font-display:swap;}}"
+                f"src:url('assets/fonts/{_esc(font_file.name)}') format('{font_format}');"
+                "font-style:normal;font-weight:400;font-display:block;}"
             )
             font_family = "EduMotionCJK"
 
@@ -324,9 +343,11 @@ class HyperFramesCompositionBuilder:
             raise CompositionError("invalid output resolution or frame rate")
         scene_markup = []
         animation_lines = []
+        scene_element_ids: dict[str, str] = {}
         for index, (scene, timed) in enumerate(zip(scenes, timed_scenes, strict=True), start=1):
             scene_id = _slug(str(timed["scene_id"]))
             element_id = f"scene-{index:03d}-{scene_id}"
+            scene_element_ids[str(timed["scene_id"])] = element_id
             start = float(timed["start_seconds"])
             end = float(timed["end_seconds"])
             if start < 0 or end <= start or end > duration + 0.25:
@@ -349,13 +370,14 @@ class HyperFramesCompositionBuilder:
                 f'tl.fromTo("#{element_id}",{{opacity:0,y:28}},'
                 f'{{opacity:1,y:0,duration:0.48,ease:"power2.out"}},{_fmt(start)});'
             )
-            if component == "PlaceValue":
+            has_custom_plan = bool(scene.get("animation_plan") or scene.get("visual", {}).get("animation_plan"))
+            if not has_custom_plan and component == "PlaceValue":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .number-group",{{opacity:0,y:16}},'
                     f'{{opacity:1,y:0,duration:0.35,stagger:0.18,ease:"power2.out"}},'
                     f'{_fmt(start + 0.35)});'
                 )
-            elif component == "TenThousandGrid":
+            elif not has_custom_plan and component == "TenThousandGrid":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .cluster",{{opacity:0.18,scale:0.82}},'
                     f'{{opacity:1,scale:1,duration:0.24,stagger:0.006,ease:"back.out(1.2)"}},'
@@ -364,25 +386,25 @@ class HyperFramesCompositionBuilder:
                     f'{{opacity:1,scale:1,duration:0.16,stagger:0.008,ease:"back.out(1.6)"}},'
                     f'{_fmt(start + 0.55)});'
                 )
-            elif component == "DailyCountCalendar":
+            elif not has_custom_plan and component == "DailyCountCalendar":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .time-bars i",{{scaleX:0,transformOrigin:"left center"}},'
                     f'{{scaleX:1,duration:0.32,stagger:0.08,ease:"power2.out"}},'
                     f'{_fmt(start + 0.4)});'
                 )
-            elif component == "Clock":
+            elif not has_custom_plan and component == "Clock":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .clock-number",{{scale:0.88,opacity:0}},'
                     f'{{scale:1,opacity:1,duration:0.55,ease:"back.out(1.5)"}},'
                     f'{_fmt(start + 0.35)});'
                 )
-            elif component == "QuizPrompt":
+            elif not has_custom_plan and component == "QuizPrompt":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .quiz-choice",{{opacity:0,y:12}},'
                     f'{{opacity:1,y:0,duration:0.28,stagger:0.16,ease:"power2.out"}},'
                     f'{_fmt(start + 0.5)});'
                 )
-            elif component == "SummaryCard":
+            elif not has_custom_plan and component == "SummaryCard":
                 animation_lines.append(
                     f'tl.fromTo("#{element_id} .summary-card li",{{opacity:0,x:-16}},'
                     f'{{opacity:1,x:0,duration:0.35,stagger:0.28,ease:"power2.out"}},'
@@ -392,6 +414,74 @@ class HyperFramesCompositionBuilder:
                 f'tl.to("#{element_id}",{{opacity:0,duration:0.24,ease:"power1.in"}},'
                 f'{_fmt(max(start, end - 0.24))});'
             )
+
+        target_selectors = {
+            "scene": "",
+            "visual": ".visual-stage",
+            "title": "h1",
+            "display": ".display-text",
+            "objective": ".objective",
+            "visual-items": ".visual-stage .number-group",
+            "grid-items": ".visual-stage .cluster",
+            "bar-items": ".visual-stage .time-bars i",
+            "choice-items": ".visual-stage .quiz-choice",
+            "list-items": ".visual-stage .summary-card li",
+            "formula": ".visual-stage .model-math, .visual-stage .time-equation, .visual-stage .clock-number",
+            "svg-paths": ".visual-stage svg path, .visual-stage svg line, .visual-stage svg polygon, .visual-stage svg polyline",
+            "area-parts": ".visual-stage",
+            "chart-bars": ".visual-stage .bar",
+        }
+        for event in timeline.get("animation_events", []):
+            element_id = scene_element_ids.get(str(event.get("scene_id")))
+            if not element_id:
+                raise CompositionError(f"animation references unknown scene: {event.get('scene_id')}")
+            target = event.get("target")
+            action = event.get("action")
+            if target not in target_selectors or action not in {"reveal", "highlight", "pulse", "draw", "split", "merge"}:
+                raise CompositionError("animation event has an unsupported target or action")
+            selector = f"#{element_id}" + (f" {target_selectors[target]}" if target_selectors[target] else "")
+            start = _fmt(float(event["start_seconds"]))
+            duration = _fmt(float(event["duration_seconds"]))
+            easing = event.get("easing", "power2.out")
+            if easing not in {"power1.out", "power2.out", "power3.out", "back.out(1.2)", "back.out(1.5)"}:
+                raise CompositionError("animation event has an unsupported easing")
+            params = event.get("params", {})
+            distance = min(240, max(0, float(params.get("distance", 36))))
+            scale = min(1.5, max(0.5, float(params.get("scale", 1.06))))
+            stagger = min(1, max(0, float(params.get("stagger", 0.06))))
+            color = params.get("color", "#FFC857")
+            if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(color)):
+                raise CompositionError("animation event color must be a six-digit hex color")
+            if action == "reveal":
+                animation_lines.append(
+                    f'tl.fromTo("{selector}",{{opacity:0,y:{_fmt(distance/2)}}},'
+                    f'{{opacity:1,y:0,duration:{duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
+                )
+            elif action == "highlight":
+                animation_lines.append(
+                    f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",duration:{duration},ease:"{easing}"}},{start});'
+                    f'tl.to("{selector}",{{scale:1,filter:"none",duration:0.2,ease:"power1.out"}},{_fmt(float(event["start_seconds"])+float(event["duration_seconds"]))});'
+                )
+            elif action == "pulse":
+                animation_lines.append(
+                    f'tl.fromTo("{selector}",{{scale:0.88,opacity:0.55}},'
+                    f'{{scale:1,opacity:1,duration:{duration},ease:"{easing}"}},{start});'
+                )
+            elif action == "draw":
+                animation_lines.append(
+                    f'tl.fromTo("{selector}",{{strokeDasharray:"100%",strokeDashoffset:"100%",fillOpacity:0}},'
+                    f'{{strokeDashoffset:0,fillOpacity:1,duration:{duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
+                )
+            elif action == "split":
+                animation_lines.append(
+                    f'tl.to("#{element_id} .area-part-left",{{x:-{_fmt(distance)},duration:{duration},ease:"{easing}"}},{start});'
+                    f'tl.to("#{element_id} .area-part-right",{{x:{_fmt(distance)},duration:{duration},ease:"{easing}"}},{start});'
+                )
+            elif action == "merge":
+                animation_lines.append(
+                    f'tl.to("#{element_id} .area-part-left",{{x:0,duration:{duration},ease:"{easing}"}},{start});'
+                    f'tl.to("#{element_id} .area-part-right",{{x:0,duration:{duration},ease:"{easing}"}},{start});'
+                )
 
         caption_markup = []
         for index, cue in enumerate(timeline.get("captions", []), start=1):
@@ -419,17 +509,17 @@ class HyperFramesCompositionBuilder:
 {font_css}
 :root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};}}
 *{{box-sizing:border-box}}
-html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}}
-#root{{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 80% 15%,#ffffff 0%,var(--bg) 58%,#e9efff 100%)}}
+html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
+#root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}
 .scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
 .scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
 h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
-.visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:2.2vw;background:rgba(255,255,255,.88);box-shadow:0 1.2vw 3vw rgba(40,70,130,.10);padding:2.2vw;margin-bottom:2.4vh}}
+.visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
 .display-text{{font-size:2.8vw;line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
 .objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
 .place-groups{{display:flex;align-items:stretch;justify-content:center;gap:1vw}}
-.number-group{{min-width:10vw;padding:1vw 1.2vw;border-radius:1vw;background:#edf2ff;display:flex;flex-direction:column;gap:.8vh}}
+.number-group{{min-width:10vw;padding:1vw 1.2vw;border-radius:1vw;background:var(--panel-border);display:flex;flex-direction:column;gap:.8vh}}
 .group-label{{font-size:1.3vw;color:#65728c;font-weight:700}}
 .number-digits{{font-size:3.6vw;letter-spacing:.12em;color:var(--primary);font-weight:900}}
 .number-meaning{{font-size:1.7vw;color:var(--ink);font-weight:750}}
@@ -465,7 +555,7 @@ h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spa
 .summary-card li span{{display:grid;place-items:center;width:2.7vw;height:2.7vw;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:1.2vw}}
 .concept-visual{{display:flex;flex-direction:column;align-items:center;gap:1.5vh}}
 .concept-icon{{font-size:3vw;font-weight:900;color:var(--primary)}}
-.caption{{position:absolute;left:12%;right:12%;bottom:8%;z-index:20;text-align:center;padding:1.2vh 2vw;border-radius:1vw;background:rgba(23,35,59,.88);color:#fff;font-size:2.1vw;line-height:1.35;font-weight:700;opacity:0}}
+.caption{{position:absolute;left:12%;right:12%;bottom:8%;z-index:20;text-align:center;padding:1.2vh 2vw;border-radius:1vw;background:var(--caption-bg);color:#fff;font-size:2.1vw;line-height:1.35;font-weight:700;opacity:0}}
 </style>
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>

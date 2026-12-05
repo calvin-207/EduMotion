@@ -532,6 +532,15 @@ class HyperFramesCompositionBuilder:
                 f'{{opacity:1,y:0,duration:0.12,ease:"power1.out"}},{_fmt(start)});'
             )
 
+        # HyperFrames derives render duration from the root GSAP timeline. Scene
+        # clip metadata alone is not enough: an empty root timeline can render as
+        # the renderer's 0.5s fallback and cut every scene off. A no-op clock tween
+        # keeps the root timeline alive for the full editorial duration.
+        root_animation_lines.append(
+            f'const durationClock={{value:0}};tl.to(durationClock,'
+            f'{{value:1,duration:{_fmt(duration)},ease:"none"}},0);'
+        )
+
         html_doc = f"""<!doctype html>
 <html lang="zh-CN">
 <head>

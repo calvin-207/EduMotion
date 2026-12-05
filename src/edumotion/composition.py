@@ -170,47 +170,62 @@ def build_storyboard_preview(
             '</article>'
         )
     tokens = style_tokens or {}
+    style_id = _esc(tokens.get("style_id", "math-lab-v1"))
     colors = tokens.get("colors", {})
     background = _esc(colors.get("background", "#F5F7FF"))
     primary = _esc(colors.get("primary", "#356AE6"))
     accent = _esc(colors.get("secondary", "#FFC857"))
     ink = _esc(colors.get("text", "#17233B"))
-    font = _esc(tokens.get("typography", {}).get("font_family", "Noto Sans SC"))
+    panel = _esc(colors.get("panel", "#FFFFFF"))
+    panel_border = _esc(colors.get("panel_border", "#E3E9F4"))
+    muted = _esc(colors.get("muted_text", "#66718A"))
+    layout = tokens.get("layout", {})
+    panel_radius = str(layout.get("panel_radius", "18px"))
+    panel_shadow = str(layout.get("panel_shadow", "0 8px 28px rgba(25,45,90,.05)"))
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?:vw|px|rem)", panel_radius):
+        panel_radius = "18px"
+    if not re.fullmatch(r"[A-Za-z0-9#(),.%\s-]+", panel_shadow):
+        panel_shadow = "0 8px 28px rgba(25,45,90,.05)"
+    typography = tokens.get("typography", {})
+    scale = typography.get("scale", 1.0)
+    if not isinstance(scale, (int, float)) or isinstance(scale, bool) or not 0.7 <= scale <= 1.5:
+        scale = 1.0
+    font = _esc(typography.get("font_family", "Noto Sans SC"))
     style = """
-:root{color-scheme:light;--bg:__BG__;--primary:__PRIMARY__;--accent:__ACCENT__;--ink:__INK__}
+:root{color-scheme:light;--bg:__BG__;--primary:__PRIMARY__;--accent:__ACCENT__;--ink:__INK__;--panel:__PANEL__;--panel-border:__BORDER__;--muted:__MUTED__;--panel-radius:__RADIUS__;--panel-shadow:__SHADOW__;--type-scale:__SCALE__}
 *{box-sizing:border-box}
 body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font-family:"__FONT__","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
 main{max-width:1180px;margin:0 auto}
-h1{font-size:30px;margin:0 0 8px}
+h1{font-size:calc(30px * var(--type-scale));margin:0 0 8px}
 .lead{color:var(--muted);margin:0 0 24px}
-.scene-card{background:#fff;border:1px solid #e3e9f4;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px rgba(25,45,90,.05)}
+.scene-card{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--panel-radius);padding:24px;margin:18px 0;box-shadow:var(--panel-shadow)}
 .scene-card header{display:flex;align-items:center;gap:16px}
-.scene-number{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#edf2ff;color:var(--primary);font-weight:900}
-h2{margin:0;font-size:23px}.objective{margin:4px 0 0;color:#66718a}
-.visual-stage{min-height:290px;margin:20px 0 12px;padding:24px;border-radius:16px;background:linear-gradient(140deg,#f7f9ff,#eef3ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.display-text{font-size:26px;font-weight:900;color:var(--primary);text-align:center}
+.scene-number{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--panel-border);color:var(--primary);font-weight:900}
+h2{margin:0;font-size:calc(23px * var(--type-scale))}.objective{margin:4px 0 0;color:var(--muted)}
+.visual-stage{min-height:290px;margin:20px 0 12px;padding:24px;border-radius:var(--panel-radius);border:1px solid var(--panel-border);background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.display-text{font-size:calc(26px * var(--type-scale));font-weight:900;color:var(--primary);text-align:center}
 details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--primary)}
-.spoken-text{line-height:1.8;background:#f7f9fd;padding:14px;border-radius:10px}
-.visual-note{font-size:14px;color:#66718a}
+.spoken-text{line-height:1.8;background:var(--panel-border);padding:14px;border-radius:var(--panel-radius)}
+.visual-note{font-size:14px;color:var(--muted)}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .place-groups{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap}
-.number-group{min-width:150px;padding:18px;border-radius:14px;background:#edf2ff;display:flex;flex-direction:column;gap:8px;text-align:center}
+.number-group{min-width:150px;padding:18px;border-radius:var(--panel-radius);background:var(--panel-border);display:flex;flex-direction:column;gap:8px;text-align:center}
 .group-label{font-size:16px;color:var(--muted);font-weight:700}
 .number-digits{font-size:42px;letter-spacing:.12em;color:var(--primary);font-weight:900}
 .number-meaning{font-size:20px;font-weight:750}
-.visual-caption{font-size:16px;color:#66718a;text-align:center}
+.visual-caption{font-size:16px;color:var(--muted);text-align:center}
 .big-number-model{flex-direction:row;justify-content:center;gap:30px;flex-wrap:wrap}
 .cluster-area{display:flex;flex-direction:column;align-items:center;gap:12px}
 .cluster-grid{display:grid;grid-template-columns:repeat(10,minmax(32px,48px));gap:4px}
-.cluster{height:32px;border-radius:5px;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:11px;font-weight:800}
+.cluster{height:32px;border-radius:5px;background:var(--primary);color:white;display:grid;place-items:center;font-size:11px;font-weight:800}
 .model-math{font-size:24px;font-weight:900}
-.zoom-panel{min-width:190px;padding:18px;border:2px solid #e5eaf5;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}
-.zoom-title{font-size:16px;font-weight:800;color:#66718a}
-.mini-grid{display:grid;grid-template-columns:repeat(10,8px);gap:3px;padding:10px;background:#eef3ff;border-radius:8px}
+.zoom-panel{min-width:190px;padding:18px;border:2px solid var(--panel-border);border-radius:var(--panel-radius);background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:10px}
+.zoom-title{font-size:16px;font-weight:800;color:var(--muted)}
+.mini-grid{display:grid;grid-template-columns:repeat(10,8px);gap:3px;padding:10px;background:var(--panel-border);border-radius:var(--panel-radius)}
 .mini-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.zoom-panel strong{font-size:18px;color:var(--primary)}.zoom-panel span{font-size:14px;color:#66718a}
+.zoom-panel strong{font-size:18px;color:var(--primary)}.zoom-panel span{font-size:14px;color:var(--muted)}
 .time-number{font-size:60px;font-weight:900;color:var(--primary)}.time-number small{font-size:22px;margin-left:8px}
-.time-bars{display:grid;grid-template-columns:repeat(10,42px);gap:6px}.time-bars i{height:20px;border-radius:5px;background:linear-gradient(90deg,#356ae6,#83a4f5)}
+.time-bars{display:grid;grid-template-columns:repeat(10,42px);gap:6px}.time-bars i{height:20px;border-radius:5px;background:var(--primary)}
 .time-equation{font-size:26px;font-weight:850}
 .clock-model{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:12px;color:var(--primary)}
 .clock-number{font-size:56px;font-weight:900}.clock-unit{font-size:24px;font-weight:800}
@@ -218,13 +233,26 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--prima
 .quiz-card{padding:12px}.quiz-label{font-size:17px;color:var(--primary);font-weight:900}
 .quiz-question{font-size:28px;line-height:1.4;font-weight:850;text-align:center}
 .quiz-choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.quiz-choice{padding:10px 18px;border-radius:12px;background:#edf2ff;color:var(--primary);font-size:18px;font-weight:850}
-.quiz-answer{font-size:20px;color:#16865c;font-weight:900}
+.quiz-choice{padding:10px 18px;border-radius:var(--panel-radius);background:var(--panel-border);color:var(--primary);font-size:18px;font-weight:850}
+.quiz-answer{font-size:20px;color:var(--accent);font-weight:900}
 .summary-card ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .summary-card li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800}
-.summary-card li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:15px}
+.summary-card li span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel-border);color:var(--primary);font-size:15px}
+.practice{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--panel-radius);box-shadow:var(--panel-shadow)}
+body[data-style-id="marker-sketch-v1"]{background-image:radial-gradient(rgba(38,54,74,.035) .6px,transparent .6px);background-size:6px 6px}
+body[data-style-id="marker-sketch-v1"] .scene-card{box-shadow:2px 3px 0 rgba(80,65,42,.08)}
+body[data-style-id="marker-sketch-v1"] .visual-stage{border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}
+body[data-style-id="marker-sketch-v1"] .visual-stage svg{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}
+body[data-style-id="children-illustration-v1"] .scene-card,body[data-style-id="children-illustration-v1"] .visual-stage{border-radius:24px}
+body[data-style-id="chalkboard-v1"]{background:#21483d;color:#e1e9df}
+body[data-style-id="chalkboard-v1"] .scene-card,body[data-style-id="chalkboard-v1"] .practice{background:#21483d;border-color:#42685a;color:#e1e9df}
+body[data-style-id="chalkboard-v1"] .visual-stage{background:#21483d;border-color:#42685a}
+body[data-style-id="chalkboard-v1"] .number-group{background:#2b5548}
+body[data-style-id="math-visualization-v1"]{background:#142337;color:#e1e8f5}
+body[data-style-id="math-visualization-v1"] .scene-card,body[data-style-id="math-visualization-v1"] .practice{background:#1b2f4a;border-color:#365074;color:#e1e8f5}
+body[data-style-id="math-visualization-v1"] .visual-stage{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}
 @media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{font-size:8px;height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
-""".replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__FONT__", font)
+""".replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__PANEL__", panel).replace("__BORDER__", panel_border).replace("__MUTED__", muted).replace("__RADIUS__", panel_radius).replace("__SHADOW__", panel_shadow).replace("__SCALE__", str(scale)).replace("__FONT__", font)
     learning_header = ""
     learning_footer = ""
     heading = _esc(storyboard.get("title", storyboard.get("project_id", "EduMotion")))
@@ -253,7 +281,7 @@ body{padding:24px 16px}.scene-card[hidden],.practice[hidden]{display:none}
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{_esc(storyboard.get("project_id", "EduMotion"))} · 分镜预览</title>'
-        f'<style>{style}</style></head><body><main>'
+        f'<style>{style}</style></head><body data-style-id="{style_id}"><main>'
         f'<h1>{heading} · {"学习预览" if exercises is not None else "分镜视觉预览"}</h1>'
         f'<p class="lead">{_esc(lead)}</p>'
         + learning_header + "".join(cards) + learning_footer

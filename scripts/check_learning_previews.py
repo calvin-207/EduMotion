@@ -10,6 +10,7 @@ SHOTS = ROOT / "build/learning-screenshots"
 
 def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
+    course_index = json.loads((ROOT / "curriculum/grade4/course_index.json").read_text(encoding="utf-8"))
     count = 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -19,6 +20,10 @@ def main():
             page.on("pageerror", lambda error: errors.append(str(error)))
             for path in sorted(PREVIEWS.glob("G4-*.html")):
                 page.goto(path.as_uri())
+                lesson = next(item for item in course_index["lessons"] if item["id"] == path.stem)
+                task = json.loads((ROOT / lesson["path"] / "01_任务.json").read_text(encoding="utf-8"))
+                expected_style = task.get("style_id", "math-lab-v1")
+                assert page.locator("body").get_attribute("data-style-id") == expected_style, (path.name, expected_style)
                 assert page.locator(".scene-card:visible").count() == 1
                 assert page.locator("#prev").is_disabled()
                 total = page.locator(".scene-card").count()
@@ -43,7 +48,7 @@ def main():
                 count += 1
             page.close()
         browser.close()
-    expected = len(json.loads((ROOT / "curriculum/grade4/course_index.json").read_text(encoding="utf-8"))["lessons"]) * 2
+    expected = len(course_index["lessons"]) * 2
     assert count == expected, (count, expected)
     print(f"Chromium smoke test passed: {count} lesson/viewport combinations")
 

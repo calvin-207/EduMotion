@@ -37,6 +37,10 @@ jobs:
           path: |
             build/render-smoke/*.mp4
             build/render-smoke/*.png
-            build/render-smoke/**
-          include-hidden-files: true
+            build/render-smoke/*.json
+            build/render-smoke/hyperframes/index.html
+            build/render-smoke/hyperframes/compositions/*.html
+            build/render-smoke/hyperframes/assets/**
+            build/render-smoke/hyperframes/package.json
+            build/render-smoke/hyperframes/package-lock.json
           if-no-files-found: warn

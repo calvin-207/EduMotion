@@ -162,13 +162,20 @@ def main():
             print("HYPERFRAMES_CHECK_REPORT_END")
         raise
     (OUT / "lint-check.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    lint_summary = result.get("check", {}).get("lint", {})
+    if lint_summary.get("errorCount", 0) or lint_summary.get("warningCount", 0):
+        raise RuntimeError(
+            "HyperFrames lint must be warning-free; "
+            f"errors={lint_summary.get('errorCount')}, warnings={lint_summary.get('warningCount')}"
+        )
     video = OUT / "technical-test-not-a-lesson.mp4"
     runner.render(project, video, fps=30, quality="draft")
     report = inspect_video(video, expected_width=1280, expected_height=720, expected_fps=30, expected_duration=12)
     report["fixture"] = "synthetic silent audio; marker-sketch style; includes geometry and split/merge motion; not a teaching lesson; not ElevenLabs"
     (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if report["status"] != "needs_human_review":
+        raise RuntimeError(f"real render failed media acceptance: {report}")
     extract_cover(video, OUT / "frame.png", at_seconds=2)
-    assert report["status"] == "needs_human_review", report
     print("Real HyperFrames media checks passed; this is a synthetic test only.")
 
 

@@ -1,6 +1,7 @@
 """Build offline previews and an index from checked-in candidate lesson assets."""
 import argparse
 import json
+import re
 from pathlib import Path
 from html import escape
 

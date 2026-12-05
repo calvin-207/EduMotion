@@ -184,3 +184,31 @@ def test_animation_event_duration_does_not_overwrite_root_timeline_duration(tmp_
     assert 'id="root" data-style-id="math-lab-v1" data-composition-id="main" data-start="0" data-duration="12"' in html
     child = (project / "compositions" / "scene-comp-001.html").read_text(encoding="utf-8")
     assert "duration:0.5" in child
+
+
+
+def test_builder_keeps_root_gsap_timeline_alive_for_full_duration(tmp_path):
+    audio = tmp_path / "voice.mp3"
+    audio.write_bytes(b"fake mp3")
+    storyboard = {
+        "project_id": "MATH-G4-TEST",
+        "scenes": [{
+            "scene_id": "S001",
+            "title": "完整时长",
+            "learning_objective": "验证主时间轴不会被空动画截断",
+            "narration": {"spoken_text": "完整时长", "display_text": "12秒"},
+            "visual": {"component": "ConceptCard", "props": {}},
+        }],
+    }
+    timeline = {
+        "fps": 30,
+        "total_duration_seconds": 12.0,
+        "scenes": [{"scene_id": "S001", "start_seconds": 0.0, "end_seconds": 12.0}],
+        "captions": [],
+    }
+    index = HyperFramesCompositionBuilder().build(
+        tmp_path / "hyperframes", storyboard, timeline, audio
+    )
+    html = index.read_text(encoding="utf-8")
+    assert 'data-duration="12"' in html
+    assert 'const durationClock={value:0};tl.to(durationClock,{value:1,duration:12,ease:"none"},0);' in html

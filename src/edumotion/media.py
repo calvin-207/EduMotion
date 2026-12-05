@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -110,16 +111,43 @@ def extract_cover(
     output_path: Path,
     at_seconds: float = 1.0,
     ffmpeg_bin: str = "ffmpeg",
+    ffprobe_bin: str = "ffprobe",
 ) -> Path:
-    if at_seconds < 0:
-        raise MediaError("cover timestamp must be non-negative")
+    if not math.isfinite(at_seconds) or at_seconds < 0:
+        raise MediaError("cover timestamp must be a finite, non-negative number")
+    video_path = Path(video_path)
     output_path = Path(output_path)
+    probe = probe_media(video_path, ffprobe_bin=ffprobe_bin)
+    try:
+        duration = float(probe.get("format", {}).get("duration") or 0)
+    except (TypeError, ValueError) as exc:
+        raise MediaError("video has an invalid duration; cannot extract a cover") from exc
+    if not math.isfinite(duration) or duration <= 0:
+        raise MediaError("video duration must be positive to extract a cover")
+    video_stream = next(
+        (stream for stream in probe.get("streams", []) if stream.get("codec_type") == "video"),
+        {},
+    )
+    fps = _fraction(video_stream.get("avg_frame_rate") or video_stream.get("r_frame_rate")) or 30.0
+    # Leave at least two frames before EOF so the last seek never lands outside
+    # the decodable presentation interval of short clips.
+    margin = min(duration / 2, max(0.05, 2.0 / fps))
+    safe_timestamp = min(at_seconds, max(0.0, duration - margin))
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.unlink(missing_ok=True)
     _run([
         ffmpeg_bin, "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", str(at_seconds), "-i", str(video_path),
+        "-i", str(video_path), "-ss", f"{safe_timestamp:.3f}",
         "-frames:v", "1", "-q:v", "2", str(output_path),
     ])
+    if not output_path.is_file() or output_path.stat().st_size == 0:
+        # Some unusual containers have sparse keyframes/timestamps. A first-frame
+        # fallback is still a valid cover and is preferable to a false success.
+        output_path.unlink(missing_ok=True)
+        _run([
+            ffmpeg_bin, "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(video_path), "-frames:v", "1", "-q:v", "2", str(output_path),
+        ])
     if not output_path.is_file() or output_path.stat().st_size == 0:
         raise MediaError("FFmpeg did not create a valid cover image")
     return output_path

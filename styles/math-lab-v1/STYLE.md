@@ -1,3 +1,3 @@
-# Math Lab v1
+# 数学实验室风格规范
 
-Audience ages 9–11. Curious, warm, precise and playful. Canvas 1920×1080, 30fps, 16:9. Soft blue-white background; blue explanation, amber focus, green verified results, coral warnings. One visual idea per shot; equations large and readable. No flashing, rapid cuts or clutter. Exact geometry uses programmatic SVG. Verify CJK font coverage.
+采用干净、明亮、蓝白配色。强调结构化图表、清晰数字、稳定网格和逐步演示，适用于基础知识讲解与数据分析。

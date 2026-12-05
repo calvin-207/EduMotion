@@ -12,6 +12,7 @@ from rich import print
 from rich.table import Table
 
 from .composition import HyperFramesCompositionBuilder, build_storyboard_preview
+from .fonts import FontDownloadError, ensure_marker_fonts
 from .diagnostics import environment_report
 from .media import MediaError, copy_delivery_bundle, extract_cover, inspect_video, probe_media
 from .pipeline import Pipeline, PipelineError
@@ -261,8 +262,10 @@ def storyboard_preview(project: Path):
 @app.command()
 def compose(
     project: Path,
-    font_file: Path | None = typer.Option(None, help="Licensed local CJK font file (prefer WOFF2)."),
+    font_file: Path | None = typer.Option(None, help="CJK font file; Marker on Paper downloads its OFL default."),
     style_id: str | None = typer.Option(None, help="Visual style profile; defaults to 01_任务.json style_id."),
+    latin_font_file: Path | None = typer.Option(None, help="Optional Latin handwriting font file."),
+    latin_bold_font_file: Path | None = typer.Option(None, help="Optional bold Latin handwriting font file."),
 ):
     _require_running(project, "animation")
     task = _read_json(project / "01_任务.json")
@@ -271,6 +274,16 @@ def compose(
     tokens = _read_json(_style_tokens_path(style_id or task.get("style_id", "math-lab-v1")))
     if font_file is None and os.getenv("EDUMOTION_CJK_FONT"):
         font_file = Path(os.environ["EDUMOTION_CJK_FONT"])
+    if tokens.get("style_id") == "marker-sketch-v1":
+        try:
+            marker_fonts = ensure_marker_fonts(ROOT / "fonts")
+        except FontDownloadError as exc:
+            raise typer.BadParameter(
+                f"Marker on Paper fonts are required; run 'python scripts/download_fonts.py' or provide font options: {exc}"
+            ) from exc
+        font_file = font_file or marker_fonts["cjk"]
+        latin_font_file = latin_font_file or marker_fonts["latin_regular"]
+        latin_bold_font_file = latin_bold_font_file or marker_fonts["latin_bold"]
     try:
         index_file = HyperFramesCompositionBuilder().build(
             project / "10_hyperframes",
@@ -280,6 +293,8 @@ def compose(
             style_tokens=tokens,
             font_file=font_file,
             resolution=task.get("resolution"),
+            latin_font_file=latin_font_file,
+            latin_bold_font_file=latin_bold_font_file,
         )
     except (OSError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc

@@ -23,3 +23,6 @@ projects/*/11_封面.png
 projects/*/10_hyperframes/node_modules/
 projects/*/10_hyperframes/.hyperframes/
 projects/*/output/
+
+# Locally cached OFL Marker on Paper fonts
+fonts/*.ttf

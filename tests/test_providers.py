@@ -111,7 +111,7 @@ def test_scene_voice_segments_merge_alignment_and_cache(monkeypatch, tmp_path):
     def fake_run(command, **kwargs):
         if command[0] == "ffprobe":
             target = Path(command[-1])
-            duration = 2.12 if target.name.startswith(".voice.") else 1.0
+            duration = 2.12 if target.name.startswith(".08_旁白.") else 1.0
             return CompletedProcess(command, 0, stdout=json.dumps({"format": {"duration": str(duration)}}), stderr="")
         output = Path(command[-1])
         output.write_bytes(b"merged-audio")

@@ -20,6 +20,9 @@ def main() -> int:
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if report["errors"]:
+        for error in report["errors"][:100]:
+            print("AUDIT_ERROR " + json.dumps(error, ensure_ascii=False))
     print(json.dumps({
         "status": report["status"],
         "lesson_count": report["lesson_count"],

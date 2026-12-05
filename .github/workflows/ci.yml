@@ -34,7 +34,7 @@ jobs:
         if: matrix.python-version == '3.12'
         run: python scripts/check_learning_previews.py
       - name: Upload learning previews
-        if: matrix.python-version == '3.12'
+        if: always() && matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
           name: learning-previews

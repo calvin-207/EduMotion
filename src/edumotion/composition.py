@@ -507,15 +507,15 @@ class HyperFramesCompositionBuilder:
 <title>{_esc(storyboard.get("project_id", "EduMotion"))}</title>
 <style>
 {font_css}
-:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};}}
+:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}
 .scene{{position:absolute;inset:0;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}}
 .scene-kicker{{font-size:1.4vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
-h1{{font-size:4.1vw;line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
+h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
 .visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
-.display-text{{font-size:2.8vw;line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
+.display-text{{font-size:calc(2.8vw * var(--type-scale));line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
 .objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
 .place-groups{{display:flex;align-items:stretch;justify-content:center;gap:1vw}}

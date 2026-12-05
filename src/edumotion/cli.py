@@ -181,15 +181,16 @@ def validate(project: Path, stage: str):
 def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace existing narration artifacts.")):
     _require_running(project, "voice")
     storyboard = _read_json(project / "07_分镜.json")
-    spoken_text = "\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
     provider = ElevenLabsTTS()
     try:
-        result = provider.synthesize(
-            spoken_text,
+        result = provider.synthesize_segments(
+            storyboard["scenes"],
             project / "08_旁白.mp3",
             project / "08_旁白原始对齐.json",
             output_format=os.getenv("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_128"),
             overwrite=overwrite,
+            ffmpeg_bin=os.getenv("FFMPEG_COMMAND", "ffmpeg"),
+            ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"),
         )
         probe = probe_media(project / "08_旁白.mp3", ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"))
         duration = float(probe.get("format", {}).get("duration") or 0)

@@ -118,3 +118,12 @@ HyperFrames CLI and GSAP versions are pinned in generated projects. The first CL
 ## Test boundaries
 
 `pytest` and GitHub Actions test the Python workflow, JSON contracts, provider adapters with mocked HTTP/process boundaries, timeline generation, composition output and media-check logic. A mock test is not proof that an actual ElevenLabs account, local font, HyperFrames/Chrome/FFmpeg installation or provider quota works. A real production render must be smoke-tested on the target machine and visually reviewed frame by frame.
+
+
+## Curriculum audit and Marker on Paper style
+
+- Audit the 41 Grade 4 lesson packages: `python scripts/audit_curriculum.py --json-out build/curriculum-audit.json`.
+- Download the OFL handwriting fonts: `python scripts/download_fonts.py`. Marker-style `edumotion compose` also prepares the fonts automatically.
+- The Marker on Paper adaptation, its HyperFrames limitations and remaining style gates are documented in `styles/marker-sketch-v1/STYLE.md` and `styles/marker-sketch-v1/STYLE_ADAPTATION.md`.
+
+A structural audit pass does not approve educational content or publish a lesson. Script and storyboard review remain human gates.

@@ -26,3 +26,4 @@ projects/*/output/
 
 # Locally cached OFL Marker on Paper fonts
 fonts/*.ttf
+fonts/*.woff2

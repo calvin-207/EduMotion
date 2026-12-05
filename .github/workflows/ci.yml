@@ -16,6 +16,9 @@ jobs:
       - run: python -m build --wheel
       - run: ruff check --select E4,E7,E9,F --ignore E701,E702 .
       - run: pytest -q
+      - name: Audit all Grade 4 lesson packages
+        if: matrix.python-version == '3.12'
+        run: python scripts/audit_curriculum.py --json-out build/curriculum-audit.json
       - name: Build offline learning previews
         if: matrix.python-version == '3.12'
         run: python scripts/build_course_previews.py
@@ -31,11 +34,13 @@ jobs:
         if: matrix.python-version == '3.12'
         run: python scripts/check_learning_previews.py
       - name: Upload learning previews
-        if: matrix.python-version == '3.12'
+        if: always() && matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
           name: learning-previews
-          path: build/learning-previews/
+          path: |
+            build/learning-previews/
+            build/curriculum-audit.json
       - name: Upload visual evidence
         if: always() && matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4

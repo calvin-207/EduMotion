@@ -590,16 +590,16 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 .summary-card li span{{display:grid;place-items:center;width:2.7vw;height:2.7vw;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:1.2vw}}
 .concept-visual{{display:flex;flex-direction:column;align-items:center;gap:1.5vh}}
 .concept-icon{{font-size:3vw;font-weight:900;color:var(--primary)}}
-[data-style-id="marker-sketch-v1"] .visual-stage{background:#fffdf7;border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}
-[data-style-id="marker-sketch-v1"] .visual-stage svg{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}
-[data-style-id="marker-sketch-v1"] .scene-kicker{letter-spacing:.12em}
-[data-style-id="math-visualization-v1"] .visual-stage{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}
-[data-style-id="math-visualization-v1"] .visual-stage svg{filter:drop-shadow(0 0 12px rgba(112,215,255,.18))}
-[data-style-id="children-illustration-v1"] .visual-stage{border-width:2px;border-radius:2.8vw}
-[data-style-id="children-illustration-v1"] .number-group,[data-style-id="children-illustration-v1"] .quiz-choice{border-radius:1.6vw}
-[data-style-id="chalkboard-v1"] .visual-stage{background:repeating-linear-gradient(0deg,rgba(255,255,255,.018),rgba(255,255,255,.018) 1px,transparent 1px,transparent 5px),#21483d;border-color:#42685a;box-shadow:inset 0 0 28px rgba(0,0,0,.16)}
-[data-style-id="chalkboard-v1"] .number-group{background:#2b5548}
-[data-style-id="chalkboard-v1"] .group-label,[data-style-id="chalkboard-v1"] .visual-caption{color:#d5e3d7}
+[data-style-id="marker-sketch-v1"] .visual-stage{{background:#fffdf7;border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
+[data-style-id="marker-sketch-v1"] .visual-stage svg{{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
+[data-style-id="marker-sketch-v1"] .scene-kicker{{letter-spacing:.12em}}
+[data-style-id="math-visualization-v1"] .visual-stage{{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}}
+[data-style-id="math-visualization-v1"] .visual-stage svg{{filter:drop-shadow(0 0 12px rgba(112,215,255,.18))}}
+[data-style-id="children-illustration-v1"] .visual-stage{{border-width:2px;border-radius:2.8vw}}
+[data-style-id="children-illustration-v1"] .number-group,[data-style-id="children-illustration-v1"] .quiz-choice{{border-radius:1.6vw}}
+[data-style-id="chalkboard-v1"] .visual-stage{{background:repeating-linear-gradient(0deg,rgba(255,255,255,.018),rgba(255,255,255,.018) 1px,transparent 1px,transparent 5px),#21483d;border-color:#42685a;box-shadow:inset 0 0 28px rgba(0,0,0,.16)}}
+[data-style-id="chalkboard-v1"] .number-group{{background:#2b5548}}
+[data-style-id="chalkboard-v1"] .group-label,[data-style-id="chalkboard-v1"] .visual-caption{{color:#d5e3d7}}
 .caption{{position:absolute;left:12%;right:12%;bottom:8%;z-index:20;text-align:center;padding:1.2vh 2vw;border-radius:1vw;background:var(--caption-bg);color:#fff;font-size:2.1vw;line-height:1.35;font-weight:700;opacity:0}}
 </style>
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>

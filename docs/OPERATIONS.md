@@ -5,7 +5,8 @@
 2. Install EduMotion with `pip install -e ".[dev]"`.
 3. Copy `.env.example` to `.env`; set ElevenLabs API key and voice ID locally.
 4. Confirm `HYPERFRAMES_CLI_VERSION=0.10.13`; do not float to latest in a reproducible pipeline.
-5. Provide a licensed local CJK font with `edumotion compose --font-file <font>` if the host does not have a verified Chinese font.
+5. Provide a licensed CJK WOFF2 with `edumotion compose PROJECT --font-file <font.woff2>`; the font is copied into the generated composition. Do not assume a system fallback exists in cloud rendering.
+6. Check the task `style_id`; the Grade 4 lesson set uses `marker-sketch-v1`. You can override with `--style-id` without changing lesson content.
 
 ## Stage execution
 - Start a stage before running its work.

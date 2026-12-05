@@ -98,15 +98,18 @@ The sample project is intentionally **not approved** because human review has no
 - `.workbuddy/skills/`: orchestration and focused production Skills.
 - `curriculum/grade4/`: cross-edition topic map and 41-lesson candidate backlog; verify against the learner's actual textbook.
 - `schemas/`: task, review, storyboard, alignment, timeline and quality contracts.
-- `styles/`: original EduMotion visual systems and reusable tokens.
+- `styles/`: five original EduMotion visual systems, style guides and reusable tokens. The Grade 4 lesson set defaults to the marker-on-white-paper adaptation.
 - `components/`: deterministic educational animation component catalog.
+- `motions/` (timeline contract in `docs/MOTION_EVENTS.md`): whitelisted, seekable motion events bound to exact narration words.
+
+The HyperFrames composition is split into one subcomposition per shot. The real render smoke workflow checks CJK font embedding, HyperFrames lint/check, and a synthetic MP4 render. It does not call ElevenLabs or approve a lesson.
 - `examples/`: non-approved sample project; `projects/`: working production projects.
 
 ## Providers
 
 - **WorkBuddy** orchestrates Skills and stage transitions.
 - **Lemo-Opuscar** is used for creative-direction/style guidance; approved choices are normalized into versioned EduMotion tokens.
-- **ElevenLabs** generates speech and original-character timestamps.
+- **ElevenLabs** generates per-scene speech and original-character timestamps; scene MP3s are cached and merged with aligned pause offsets.
 - **HyperFrames** is the sole canonical HTML-to-MP4 renderer.
 - **FFmpeg/FFprobe** perform media probing, cover extraction and technical inspection.
 

@@ -9,10 +9,10 @@
 | review | 05_改稿.html, 05_审核意见.json | human approval; approved=true; blocking empty |
 | final_script | 06_定稿.md | explicit human approval |
 | storyboard | 07_分镜.json, 07_分镜预览.html, 07_分镜审核.json | schema validation and human approval before TTS |
-| voice | 08_旁白.mp3, 08_旁白原始对齐.json | provider output and alignment schema |
+| voice | 08_旁白.mp3, 08_旁白原始对齐.json, 08_旁白分段/*.mp3, 08_旁白分段/*.json | per-scene cache, provider output, exact original-text alignment |
 | alignment | 08_旁白对齐.json | measured audio duration and monotonic timestamps |
-| timeline | 09_时间轴.json, 09_字幕.srt | timeline schema; scenes mapped to exact narration text |
-| animation | 10_hyperframes/index.html, package.json, assets/voiceover.mp3 | HyperFrames contract; human preview approval |
+| timeline | 09_时间轴.json, 09_字幕.srt | timeline schema; scenes mapped to exact narration text; animation events anchored to character timestamps |
+| animation | 10_hyperframes/index.html, compositions/*.html, package.json, assets/voiceover.mp3, assets/fonts/* | HyperFrames root timeline plus one seekable subcomposition per shot; human preview approval |
 | render | 11_预览.mp4 | HyperFrames lint/check and render success |
 | inspection | 11_质检.json | ffprobe checks pass; status needs_human_review |
 | delivery | output/成片.mp4, 字幕.srt, 封面.png | explicit human approval |
@@ -28,3 +28,11 @@ A changed artifact must invalidate its stage and every downstream stage. Do not 
 ## Timeline truth
 
 Provider-returned character timestamps are authoritative. Do not estimate word timing from character count or storyboard estimates. EduMotion maps each scene's exact spoken text into the original-text alignment and fails closed if the text cannot be found. Captions are derived from those timestamps.
+
+## Animation event timing
+
+A scene's optional `animation_plan` may bind an event to an exact `trigger_text`. The timeline builder finds that phrase in the scene's spoken text and resolves its start time from the provider's character alignment. Scene-relative offsets are available for nonverbal cues. Only whitelisted actions, targets, easing and numeric parameters are accepted. Never estimate word timing from character counts.
+
+## Visual style
+
+Each task selects a versioned `style_id`; the default Grade 4 course uses `marker-sketch-v1`. Override at composition time with `edumotion compose PROJECT --style-id math-visualization-v1`. A licensed CJK WOFF2 can be embedded using `--font-file`.

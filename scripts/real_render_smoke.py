@@ -152,6 +152,17 @@ def main():
     runner = HyperFramesRunner(timeout_seconds=300)
     try:
         result = runner.lint_and_check(project)
+        check_duration = float(result["check"].get("layout", {}).get("duration") or 0)
+        if abs(check_duration - 12.0) > 0.25:
+            raise RuntimeError(
+                f"HyperFrames check duration mismatch: expected 12s, got {check_duration:.3f}s"
+            )
+        duration_warnings = [
+            finding for finding in result["check"].get("lint", {}).get("findings", [])
+            if finding.get("code") == "clip_ends_past_root_duration"
+        ]
+        if duration_warnings:
+            raise RuntimeError(f"HyperFrames root timeline clips scenes: {duration_warnings}")
     except Exception:
         reports = sorted((project / ".hyperframes" / "artifacts" / "checks").glob("*.json"))
         if reports:

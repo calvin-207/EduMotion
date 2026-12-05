@@ -1,6 +1,13 @@
+import importlib.util
 import json
+from pathlib import Path
 
-from scripts.build_course_previews import build_all
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "build_course_previews.py"
+SPEC = importlib.util.spec_from_file_location("edumotion_build_course_previews", SCRIPT_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC is not None and SPEC.loader is not None
+SPEC.loader.exec_module(MODULE)
+build_all = MODULE.build_all
 
 
 def test_course_previews_use_each_lessons_declared_style(tmp_path):

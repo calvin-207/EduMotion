@@ -590,11 +590,11 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 .summary-card li span{{display:grid;place-items:center;width:2.7vw;height:2.7vw;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:1.2vw}}
 .concept-visual{{display:flex;flex-direction:column;align-items:center;gap:1.5vh}}
 .concept-icon{{font-size:3vw;font-weight:900;color:var(--primary)}}
-[data-style-id="math-lab-v1"] .group-label{color:#4B5A73!important}
-[data-style-id="marker-sketch-v1"] .group-label{color:#4F4A42!important}
-[data-style-id="math-visualization-v1"] .group-label{color:#E1E8F5!important}
-[data-style-id="children-illustration-v1"] .group-label{color:#5C4B53!important}
-[data-style-id="chalkboard-v1"] .group-label{color:#E1E9DF!important}
+[data-style-id="math-lab-v1"] .group-label{{color:#4B5A73!important}}
+[data-style-id="marker-sketch-v1"] .group-label{{color:#4F4A42!important}}
+[data-style-id="math-visualization-v1"] .group-label{{color:#E1E8F5!important}}
+[data-style-id="children-illustration-v1"] .group-label{{color:#5C4B53!important}}
+[data-style-id="chalkboard-v1"] .group-label{{color:#E1E9DF!important}}
 [data-style-id="marker-sketch-v1"] .visual-stage{{background:#fffdf7;border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
 [data-style-id="marker-sketch-v1"] .visual-stage svg{{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
 [data-style-id="marker-sketch-v1"] .scene-kicker{{letter-spacing:.12em}}

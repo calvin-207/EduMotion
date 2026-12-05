@@ -1,10 +1,13 @@
 """Real renderer integration test with synthetic silence; NOT an approved lesson."""
+import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 
 from edumotion.composition import HyperFramesCompositionBuilder
 from edumotion.providers.hyperframes import HyperFramesRunner
+from edumotion.providers.elevenlabs import ElevenLabsTTS
 from edumotion.media import inspect_video, extract_cover
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,10 +17,59 @@ OUT = ROOT / "build/render-smoke"
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     audio = OUT / "synthetic-test-audio.mp3"
+    voice_fixture = OUT / "synthetic-voice-segment.mp3"
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
         "-i", "anullsrc=r=44100:cl=stereo", "-t", "12", "-c:a", "libmp3lame", str(audio)
     ], check=True)
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+        "-i", "anullsrc=r=44100:cl=stereo", "-t", "1", "-c:a", "libmp3lame", str(voice_fixture)
+    ], check=True)
+
+    class FakeTTS(ElevenLabsTTS):
+        def synthesize(self, text, audio_path, alignment_path, output_format="mp3_44100_128", overwrite=False):
+            audio_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(voice_fixture, audio_path)
+            audio_bytes = audio_path.read_bytes()
+            alignment = {
+                "characters": list(text),
+                "character_start_times_seconds": [0.1 + index * 0.12 for index in range(len(text))],
+                "character_end_times_seconds": [0.2 + index * 0.12 for index in range(len(text))],
+            }
+            metadata = {
+                "schema_version": 1, "provider": "elevenlabs", "voice_id": self.voice_id,
+                "model_id": self.model_id, "text": text, "alignment": alignment,
+                "audio_sha256": hashlib.sha256(audio_bytes).hexdigest(),
+            }
+            alignment_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+            return {"audio_path": str(audio_path), "alignment_path": str(alignment_path)}
+
+    fake_tts = FakeTTS(api_key="synthetic-test-key", voice_id="synthetic-test-voice")
+    voice_result = fake_tts.synthesize_segments(
+        [
+            {"scene_id": "S001", "narration": {"spoken_text": "你好"}},
+            {"scene_id": "S002", "narration": {"spoken_text": "数学"}},
+        ],
+        OUT / "voice-segment-smoke.mp3",
+        OUT / "voice-segment-smoke.json",
+        ffmpeg_bin="ffmpeg",
+        ffprobe_bin="ffprobe",
+    )
+    if voice_result["characters_aligned"] != len("你好\n数学") or voice_result["duration_seconds"] <= 0:
+        raise RuntimeError("synthetic per-scene voice merge failed")
+    if not fake_tts.synthesize_segments(
+        [
+            {"scene_id": "S001", "narration": {"spoken_text": "你好"}},
+            {"scene_id": "S002", "narration": {"spoken_text": "数学"}},
+        ],
+        OUT / "voice-segment-smoke.mp3",
+        OUT / "voice-segment-smoke.json",
+        ffmpeg_bin="ffmpeg",
+        ffprobe_bin="ffprobe",
+    )["cached"]:
+        raise RuntimeError("synthetic per-scene voice cache did not hit")
+
     scene = {
         "scene_id": "S001",
         "title": "技术测试 · 非正式课",

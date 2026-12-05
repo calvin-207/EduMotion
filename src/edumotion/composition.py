@@ -549,7 +549,7 @@ html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);
 .scene{{position:relative;width:100%;height:100%;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}}
  .scene-kicker{{font-size:1.6vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
 h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
-.visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
+.visual-stage{{position:relative;width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
 .display-text{{font-size:calc(2.8vw * var(--type-scale));line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
 .objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
@@ -595,8 +595,13 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 [data-style-id="math-visualization-v1"] .group-label{{color:#E1E8F5!important}}
 [data-style-id="children-illustration-v1"] .group-label{{color:#5C4B53!important}}
 [data-style-id="chalkboard-v1"] .group-label{{color:#E1E9DF!important}}
-[data-style-id="marker-sketch-v1"] .visual-stage{{background:#fffdf7;border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
-[data-style-id="marker-sketch-v1"] .visual-stage svg{{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
+[data-style-id="marker-sketch-v1"] .scene-composition{{background-color:#faf8f0;background-image:radial-gradient(rgba(94,79,55,.055) .55px,transparent .65px);background-size:13px 13px}}
+[data-style-id="marker-sketch-v1"] .visual-stage{{background-color:#fffdf7;background-image:radial-gradient(rgba(94,79,55,.075) .55px,transparent .7px),linear-gradient(115deg,rgba(255,255,255,.8),rgba(247,242,230,.45));background-size:11px 11px,100% 100%;border:2px solid #c9c1b2;border-radius:1.1vw;box-shadow:4px 5px 0 rgba(80,65,42,.10),inset 0 0 0 1px rgba(255,255,255,.75)}}
+[data-style-id="marker-sketch-v1"] .visual-stage::after{{content:"";position:absolute;inset:9px;border:1.4px solid rgba(91,82,66,.18);border-radius:1vw;transform:rotate(-.16deg);pointer-events:none}}
+[data-style-id="marker-sketch-v1"] .visual-stage svg:not(.edumotion-svg-defs){{stroke-linecap:round;stroke-linejoin:round;filter:url(#marker-ink) drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
+[data-style-id="marker-sketch-v1"] h1{{text-decoration:underline;text-decoration-color:rgba(232,184,75,.72);text-decoration-thickness:.18vw;text-underline-offset:.22em}}
+[data-style-id="marker-sketch-v1"] .display-text{{padding:.18em .55em;background:linear-gradient(transparent 58%,rgba(232,184,75,.34) 58%,rgba(232,184,75,.34) 91%,transparent 91%);border-radius:.2em}}
+[data-style-id="marker-sketch-v1"] .number-group{{border:1.4px solid rgba(75,68,56,.22);box-shadow:2px 3px 0 rgba(75,68,56,.08)}}
 [data-style-id="marker-sketch-v1"] .scene-kicker{{letter-spacing:.12em}}
 [data-style-id="math-visualization-v1"] .visual-stage{{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}}
 [data-style-id="math-visualization-v1"] .visual-stage svg{{filter:drop-shadow(0 0 12px rgba(112,215,255,.18))}}
@@ -610,6 +615,7 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>
 <body>
+<svg class="edumotion-svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="marker-ink" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="1" seed="8" result="inkNoise"/><feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div id="root" data-style-id="{_esc(style_id)}" data-composition-id="main" data-start="0" data-duration="{_fmt(duration)}" data-width="{width}" data-height="{height}" data-fps="{fps}">
 {''.join(scene_markup)}
 <audio id="voiceover" class="clip" data-start="0" data-duration="{_fmt(duration)}" data-track-index="1" src="assets/voiceover.mp3"></audio>

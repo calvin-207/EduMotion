@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from importlib.resources import files
 from pathlib import Path
 import shutil
@@ -36,11 +37,16 @@ def _demo_path() -> Path:
     return Path(str(files("edumotion").joinpath("data/demo")))
 
 
-def _style_tokens_path() -> Path:
-    source_tokens = ROOT / "styles" / "math-lab-v1" / "tokens.json"
+def _style_tokens_path(style_id: str = "math-lab-v1") -> Path:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}", style_id):
+        raise typer.BadParameter("style_id must contain lowercase letters, digits, and hyphens")
+    source_tokens = ROOT / "styles" / style_id / "tokens.json"
     if source_tokens.is_file():
         return source_tokens
-    return Path(str(files("edumotion").joinpath("data/styles/math-lab-v1/tokens.json")))
+    packaged = Path(str(files("edumotion").joinpath(f"data/styles/{style_id}/tokens.json")))
+    if packaged.is_file():
+        return packaged
+    raise typer.BadParameter(f"unknown visual style: {style_id}")
 
 
 def get_pipeline() -> Pipeline:
@@ -175,15 +181,16 @@ def validate(project: Path, stage: str):
 def voice(project: Path, overwrite: bool = typer.Option(False, help="Replace existing narration artifacts.")):
     _require_running(project, "voice")
     storyboard = _read_json(project / "07_分镜.json")
-    spoken_text = "\n".join(scene["narration"]["spoken_text"] for scene in storyboard["scenes"])
     provider = ElevenLabsTTS()
     try:
-        result = provider.synthesize(
-            spoken_text,
+        result = provider.synthesize_segments(
+            storyboard["scenes"],
             project / "08_旁白.mp3",
             project / "08_旁白原始对齐.json",
             output_format=os.getenv("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_128"),
             overwrite=overwrite,
+            ffmpeg_bin=os.getenv("FFMPEG_COMMAND", "ffmpeg"),
+            ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"),
         )
         probe = probe_media(project / "08_旁白.mp3", ffprobe_bin=os.getenv("FFPROBE_COMMAND", "ffprobe"))
         duration = float(probe.get("format", {}).get("duration") or 0)
@@ -254,13 +261,14 @@ def storyboard_preview(project: Path):
 @app.command()
 def compose(
     project: Path,
-    font_file: Path | None = typer.Option(None, help="Optional licensed local CJK font file."),
+    font_file: Path | None = typer.Option(None, help="Licensed local CJK font file (prefer WOFF2)."),
+    style_id: str | None = typer.Option(None, help="Visual style profile; defaults to 01_任务.json style_id."),
 ):
     _require_running(project, "animation")
     task = _read_json(project / "01_任务.json")
     storyboard = _read_json(project / "07_分镜.json")
     timeline = _read_json(project / "09_时间轴.json")
-    tokens = _read_json(_style_tokens_path())
+    tokens = _read_json(_style_tokens_path(style_id or task.get("style_id", "math-lab-v1")))
     if font_file is None and os.getenv("EDUMOTION_CJK_FONT"):
         font_file = Path(os.environ["EDUMOTION_CJK_FONT"])
     try:

@@ -24,6 +24,7 @@ def test_each_lesson_has_consistent_artifacts_and_valid_visuals(lesson, tmp_path
     storyboard = load(folder / "07_分镜.json")
     validate(task, load(ROOT / "schemas/task.schema.json"))
     validate(storyboard, load(ROOT / "schemas/storyboard.schema.json"))
+    assert task["style_id"] == "marker-sketch-v1"
     assert len(storyboard["scenes"]) == lesson["scenes"]
     assert len({s["scene_id"] for s in storyboard["scenes"]}) == lesson["scenes"]
     final = (folder / "06_定稿.md").read_text(encoding="utf-8")

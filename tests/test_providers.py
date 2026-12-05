@@ -84,3 +84,63 @@ def test_elevenlabs_sanitizes_http_errors(tmp_path):
     provider = ElevenLabsTTS(api_key="key", voice_id="voice", opener=opener)
     with pytest.raises(ProviderError, match="HTTP 401"):
         provider.synthesize("你好", tmp_path / "voice.mp3", tmp_path / "alignment.json")
+
+
+def test_scene_voice_segments_merge_alignment_and_cache(monkeypatch, tmp_path):
+    import hashlib
+    from pathlib import Path
+    from subprocess import CompletedProcess
+    import edumotion.providers.elevenlabs as elevenlabs_module
+
+    calls = []
+
+    class FakeSegmentProvider(ElevenLabsTTS):
+        def synthesize(self, text, audio_path, alignment_path, output_format="mp3_44100_128", overwrite=False):
+            calls.append(text)
+            audio_bytes = f"segment:{text}".encode("utf-8")
+            audio_path.parent.mkdir(parents=True, exist_ok=True)
+            audio_path.write_bytes(audio_bytes)
+            alignment = payload_for(text)["alignment"]
+            alignment_path.write_text(json.dumps({
+                "schema_version": 1, "provider": "elevenlabs", "voice_id": self.voice_id,
+                "model_id": self.model_id, "text": text, "alignment": alignment,
+                "audio_sha256": hashlib.sha256(audio_bytes).hexdigest(),
+            }), encoding="utf-8")
+            return {"audio_path": str(audio_path), "alignment_path": str(alignment_path)}
+
+    def fake_run(command, **kwargs):
+        if command[0] == "ffprobe":
+            target = Path(command[-1])
+            duration = 2.12 if target.name.startswith(".08_旁白.") else 1.0
+            return CompletedProcess(command, 0, stdout=json.dumps({"format": {"duration": str(duration)}}), stderr="")
+        output = Path(command[-1])
+        output.write_bytes(b"merged-audio")
+        return CompletedProcess(command, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(elevenlabs_module.subprocess, "run", fake_run)
+    provider = FakeSegmentProvider(api_key="test-key", voice_id="test-voice")
+    scenes = [
+        {"scene_id": "S001", "narration": {"spoken_text": "你好"}},
+        {"scene_id": "S002", "narration": {"spoken_text": "世界"}},
+    ]
+    audio = tmp_path / "08_旁白.mp3"
+    alignment_path = tmp_path / "08_旁白原始对齐.json"
+
+    result = provider.synthesize_segments(scenes, audio, alignment_path, pause_seconds=0.12)
+    assert result["duration_seconds"] == 2.12
+    assert calls == ["你好", "世界"]
+    saved = json.loads(alignment_path.read_text(encoding="utf-8"))
+    assert saved["text"] == "你好\n世界"
+    assert saved["alignment"]["characters"] == ["你", "好", "\n", "世", "界"]
+    assert saved["segments"][1]["start_seconds"] == 1.12
+
+    cached = provider.synthesize_segments(scenes, audio, alignment_path, pause_seconds=0.12)
+    assert cached["cached"] is True
+    assert calls == ["你好", "世界"]
+
+
+def test_scene_voice_segments_reject_oversized_scene(tmp_path):
+    provider = ElevenLabsTTS(api_key="key", voice_id="voice")
+    scenes = [{"scene_id": "S001", "narration": {"spoken_text": "字" * 4501}}]
+    with pytest.raises(ProviderError, match="exceeds 4500"):
+        provider.synthesize_segments(scenes, tmp_path / "voice.mp3", tmp_path / "alignment.json")

@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/render-smoke.yml'
       - 'scripts/real_render_smoke.py'
+      - 'src/edumotion/**'
+      - 'styles/**'
+      - 'tests/test_composition.py'
   workflow_dispatch:
 jobs:
   render:
@@ -22,6 +25,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - name: Install font subset tooling
+        run: pip install fonttools brotli
       - name: Run real HyperFrames smoke
         run: python scripts/real_render_smoke.py
       - name: Upload real rendering evidence
@@ -33,4 +38,9 @@ jobs:
             build/render-smoke/*.mp4
             build/render-smoke/*.png
             build/render-smoke/*.json
+            build/render-smoke/hyperframes/index.html
+            build/render-smoke/hyperframes/compositions/*.html
+            build/render-smoke/hyperframes/assets/**
+            build/render-smoke/hyperframes/package.json
+            build/render-smoke/hyperframes/package-lock.json
           if-no-files-found: warn

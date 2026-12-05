@@ -16,12 +16,24 @@
           "length": 6,
           "width": 5,
           "unit": "格",
-          "show_grid": true
+          "show_grid": true,
+          "split_at": 4
         },
         "description": "用确定性数学图形呈现本步关系"
       },
       "estimated_duration_seconds": 14,
-      "transition": "在关键图形与数量关系处停留"
+      "transition": "在关键图形与数量关系处停留",
+      "animation_plan": [
+        {
+          "trigger_text": "四列加两列",
+          "action": "split",
+          "target": "area-parts",
+          "duration_seconds": 0.7,
+          "params": {
+            "distance": 28
+          }
+        }
+      ]
     },
     {
       "scene_id": "S002",

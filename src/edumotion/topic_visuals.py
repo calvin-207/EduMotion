@@ -130,7 +130,20 @@ def render_topic_visual(component, props):
         scale = min(600/length, 180/width)
         w,h=length*scale,width*scale
         x,y=480-w/2,135-h/2
-        body = _grid(min(length,10),min(width,10),x,y,w,h) if props.get("show_grid") and length<=10 and width<=10 else _box(x,y,w,h,"#dceaff","#245bc2")
+        split_at = props.get("split_at")
+        if split_at is not None:
+            split_at = _integer(split_at)
+            if not 0 < split_at < length:
+                raise ValueError("split_at must be inside the rectangle length")
+            left_width = w * split_at / length
+            right_width = w - left_width
+            body = (
+                f'<g class="area-part area-part-left"><rect x="{x}" y="{y}" width="{left_width}" height="{h}" rx="3" fill="#b9d2fc" stroke="#245bc2" stroke-width="3"/></g>'
+                f'<g class="area-part area-part-right"><rect x="{x+left_width}" y="{y}" width="{right_width}" height="{h}" rx="3" fill="#ffe1a6" stroke="#c68c2d" stroke-width="3"/></g>'
+                + _line(x+left_width,y,x+left_width,y+h,"#925400")
+            )
+        else:
+            body = _grid(min(length,10),min(width,10),x,y,w,h) if props.get("show_grid") and length<=10 and width<=10 else _box(x,y,w,h,"#dceaff","#245bc2")
         body += _label(480,y-10,f"{length}{unit}",25)
         body += _label(x-65,135,f"{width}{unit}",24)
         area_unit = "平方"+unit if unit!="格" else "格"
@@ -256,7 +269,7 @@ def render_topic_visual(component, props):
         width=730/len(values)
         for i,(value,label) in enumerate(zip(values,labels)):
             x=120+i*width
-            body+=_box(x,230-value*scale,width*.65,value*scale,"#b9d2fc","#245bc2")
+            body+=_box(x,230-value*scale,width*.65,value*scale,"#b9d2fc","#245bc2").replace("<rect ", '<rect class="bar" ', 1)
             body+=_label(x+width*.325,220-value*scale,value,25)
             body+=_label(x+width*.325,267,label,25)
         if component=="MeanModel":

@@ -30,7 +30,8 @@ def test_builder_creates_seekable_hyperframes_project(tmp_path):
     package = json.loads((project / "package.json").read_text(encoding="utf-8"))
     assert 'data-composition-id="main"' in html
     assert 'data-duration="5"' in html
-    assert 'class="clip scene"' in html
+    assert 'class="clip scene-host"' in html
+    assert 'data-composition-src="compositions/scene-comp-001.html"' in html
     assert 'data-start="0"' in html
     assert 'window.__timelines["main"]=tl' in html
     assert 'src="assets/voiceover.mp3"' in html
@@ -110,10 +111,14 @@ def test_builder_adds_learning_paced_component_animations(tmp_path):
         tmp_path / "10_hyperframes", storyboard, timeline, audio
     )
     html = index.read_text(encoding="utf-8")
+    child_files = sorted((tmp_path / "10_hyperframes" / "compositions").glob("*.html"))
+    assert len(child_files) == 2
+    child_html = child_files[0].read_text(encoding="utf-8")
+    second_html = child_files[1].read_text(encoding="utf-8")
     assert '.number-group' in html
     assert '.cluster' in html
-    assert 'stagger:0.18' in html
-    assert 'stagger:0.006' in html
+    assert 'stagger:0.18' in child_html
+    assert 'stagger:0.006' in second_html
 
 
 def test_storyboard_preview_is_static_and_shows_visual_and_spoken_copy(tmp_path):
@@ -136,3 +141,46 @@ def test_storyboard_preview_is_static_and_shows_visual_and_spoken_copy(tmp_path)
     assert "亿级" in html
     assert "查看本幕旁白" in html
     assert "<script" not in html
+
+
+def test_area_model_exposes_split_parts_for_animation():
+    from edumotion.composition import _visual_markup
+
+    markup = _visual_markup({
+        "visual": {"component": "AreaModel", "props": {"length": 6, "width": 5, "split_at": 4}},
+        "narration": {"display_text": "6 × 5 = (4 + 2) × 5"},
+    })
+    assert 'class="area-part area-part-left"' in markup
+    assert 'class="area-part area-part-right"' in markup
+
+
+def test_animation_event_duration_does_not_overwrite_root_timeline_duration(tmp_path):
+    audio = tmp_path / "voice.mp3"
+    audio.write_bytes(b"fake mp3")
+    storyboard = {
+        "project_id": "MATH-G4-TEST",
+        "scenes": [{
+            "scene_id": "S001",
+            "title": "动画测试",
+            "learning_objective": "验证根合成时长",
+            "narration": {"spoken_text": "拆分", "display_text": "6 × 5"},
+            "visual": {"component": "AreaModel", "props": {"length": 6, "width": 5, "split_at": 4}},
+        }],
+    }
+    timeline = {
+        "fps": 30,
+        "total_duration_seconds": 12.0,
+        "scenes": [{"scene_id": "S001", "start_seconds": 0.0, "end_seconds": 12.0}],
+        "animation_events": [{
+            "scene_id": "S001", "action": "split", "target": "area-parts",
+            "start_seconds": 2.0, "duration_seconds": 0.5,
+            "easing": "power2.out", "params": {"distance": 36},
+        }],
+        "captions": [],
+    }
+    project = tmp_path / "hyperframes"
+    index = HyperFramesCompositionBuilder().build(project, storyboard, timeline, audio)
+    html = index.read_text(encoding="utf-8")
+    assert 'id="root" data-style-id="math-lab-v1" data-composition-id="main" data-start="0" data-duration="12"' in html
+    child = (project / "compositions" / "scene-comp-001.html").read_text(encoding="utf-8")
+    assert "duration:0.5" in child

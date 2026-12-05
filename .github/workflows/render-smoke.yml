@@ -25,8 +25,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-noto-cjk
-      - name: Install font subset tooling
-        run: pip install fonttools brotli
+      - name: Download pinned OFL marker fonts
+        run: python scripts/download_fonts.py
       - name: Run real HyperFrames smoke
         run: python scripts/real_render_smoke.py
       - name: Upload real rendering evidence

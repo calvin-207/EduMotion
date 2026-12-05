@@ -184,3 +184,45 @@ def test_animation_event_duration_does_not_overwrite_root_timeline_duration(tmp_
     assert 'id="root" data-style-id="math-lab-v1" data-composition-id="main" data-start="0" data-duration="12"' in html
     child = (project / "compositions" / "scene-comp-001.html").read_text(encoding="utf-8")
     assert "duration:0.5" in child
+
+
+def test_marker_paper_embeds_open_handwriting_fonts_and_sheet_layout(tmp_path):
+    audio = tmp_path / "voice.mp3"
+    audio.write_bytes(b"fake mp3")
+    cjk = tmp_path / "LXGWMarkerGothic-Regular.ttf"
+    latin = tmp_path / "Kalam-Regular.ttf"
+    latin_bold = tmp_path / "Kalam-Bold.ttf"
+    for path in (cjk, latin, latin_bold):
+        path.write_bytes(b"font-fixture")
+    storyboard = {
+        "project_id": "MARKER-TEST",
+        "scenes": [{
+            "scene_id": "S001",
+            "title": "一亿有多大？",
+            "learning_objective": "认识一亿",
+            "narration": {"spoken_text": "一亿就是一万个一万。", "display_text": "一亿"},
+            "visual": {"component": "PlaceValue", "props": {"focus": "100000000"}},
+        }],
+    }
+    timeline = {
+        "fps": 30,
+        "total_duration_seconds": 5.0,
+        "scenes": [{"scene_id": "S001", "start_seconds": 0.0, "end_seconds": 5.0}],
+        "captions": [],
+    }
+    project = tmp_path / "hyperframes"
+    index = HyperFramesCompositionBuilder().build(
+        project, storyboard, timeline, audio,
+        style_tokens={"style_id": "marker-sketch-v1", "colors": {"background": "#FAF9F5", "given": "#2456D6"}},
+        font_file=cjk, latin_font_file=latin, latin_bold_font_file=latin_bold,
+    )
+    html = index.read_text(encoding="utf-8")
+    child = (project / "compositions" / "scene-comp-001.html").read_text(encoding="utf-8")
+    assert "LXGWMarkerGothic-Regular.ttf" in html
+    assert "Kalam-Regular.ttf" in html
+    assert "Kalam-Bold.ttf" in html
+    assert 'class="scene-page-number"' in child
+    assert 'class="sheet-question"' in child
+    assert "marker-ink" in html
+    assert "var(--given)" in html
+    assert (project / "assets" / "fonts" / cjk.name).is_file()

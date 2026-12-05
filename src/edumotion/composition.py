@@ -553,7 +553,7 @@ class HyperFramesCompositionBuilder:
 <title>{_esc(storyboard.get("project_id", "EduMotion"))}</title>
 <style>
 {font_css}
-:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--muted:{_esc(muted_text)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
+:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--given:{_esc(colors.get("given", "#2456D6"))};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--muted:{_esc(muted_text)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:{font_family}}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}

@@ -110,45 +110,16 @@ def main():
     project = OUT / "hyperframes"
     storyboard = {"project_id": "SMOKE-ONLY", "scenes": [scene, scene2, scene3]}
     builder = HyperFramesCompositionBuilder()
-    index = builder.build(
-        project, storyboard, timeline, audio, style_tokens=style_tokens,
-        resolution={"width": 1280, "height": 720, "fps": 30})
-    source = subprocess.run(
-        ["fc-match", "-f", "%{file}", "Noto Sans CJK SC"],
-        check=True, capture_output=True, text=True,
-    ).stdout.strip()
-    if not source or not Path(source).is_file():
-        raise RuntimeError("Noto Sans CJK SC font was not found by fontconfig")
-    from fontTools.subset import Options, Subsetter
-    from fontTools.ttLib import TTCollection
+    from edumotion.fonts import ensure_marker_fonts
 
-    collection = TTCollection(source)
-    font = collection.fonts[0]
-    for candidate in collection.fonts:
-        names = []
-        for record in candidate["name"].names:
-            if record.nameID in {1, 4, 16}:
-                try:
-                    names.append(record.toUnicode())
-                except UnicodeDecodeError:
-                    pass
-        if any("SC" in name or "Simplified" in name for name in names):
-            font = candidate
-            break
-    html_text = index.read_text(encoding="utf-8")
-    options = Options()
-    options.flavor = "woff2"
-    subsetter = Subsetter(options=options)
-    codepoints = {ord(char) for char in html_text}
-    codepoints.update(range(32, 127))
-    subsetter.populate(unicodes=codepoints)
-    subsetter.subset(font)
-    font.flavor = "woff2"
-    font_path = OUT / "EduMotionCJK.woff2"
-    font.save(font_path)
+    marker_fonts = ensure_marker_fonts(ROOT / "fonts")
     builder.build(
-        project, storyboard, timeline, audio, style_tokens=style_tokens, font_file=font_path,
-        resolution={"width": 1280, "height": 720, "fps": 30})
+        project, storyboard, timeline, audio, style_tokens=style_tokens,
+        font_file=marker_fonts["cjk"],
+        latin_font_file=marker_fonts["latin_regular"],
+        latin_bold_font_file=marker_fonts["latin_bold"],
+        resolution={"width": 1280, "height": 720, "fps": 30},
+    )
     runner = HyperFramesRunner(timeout_seconds=300)
     try:
         result = runner.lint_and_check(project)

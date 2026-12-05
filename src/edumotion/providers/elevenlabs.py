@@ -343,6 +343,15 @@ class ElevenLabsTTS:
             except (OSError, subprocess.SubprocessError) as exc:
                 raise ProviderError(f"could not merge scene voice segments: {exc}") from exc
             final_duration = self._probe_duration(temporary_audio, ffprobe_bin)
+            expected_duration = sum(segment_durations) + pause_seconds * max(0, len(segment_durations) - 1)
+            if expected_duration <= 0:
+                raise ProviderError("expected merged narration duration is invalid")
+            time_scale = final_duration / expected_duration
+            if not 0.98 <= time_scale <= 1.02:
+                raise ProviderError(
+                    f"merged narration duration drift is too large ({time_scale:.4f}); "
+                    "check segment encodings and ffmpeg settings"
+                )
 
             combined_characters: list[str] = []
             combined_starts: list[float] = []
@@ -350,16 +359,16 @@ class ElevenLabsTTS:
             offsets: list[float] = []
             offset = 0.0
             for index, (metadata, duration) in enumerate(zip(segment_meta, segment_durations, strict=True)):
-                offsets.append(offset)
+                offsets.append(offset * time_scale)
                 alignment = metadata["alignment"]
                 combined_characters.extend(alignment["characters"])
-                combined_starts.extend(offset + float(value) for value in alignment["character_start_times_seconds"])
-                combined_ends.extend(offset + float(value) for value in alignment["character_end_times_seconds"])
+                combined_starts.extend((offset + float(value)) * time_scale for value in alignment["character_start_times_seconds"])
+                combined_ends.extend((offset + float(value)) * time_scale for value in alignment["character_end_times_seconds"])
                 offset += duration
                 if index < len(segment_meta) - 1:
                     combined_characters.append("\n")
-                    combined_starts.append(offset)
-                    combined_ends.append(offset)
+                    combined_starts.append(offset * time_scale)
+                    combined_ends.append(offset * time_scale)
                     offset += pause_seconds
 
             combined_alignment = {

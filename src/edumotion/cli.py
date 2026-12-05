@@ -237,8 +237,9 @@ def create_timeline(project: Path, fps: int = typer.Option(30, min=1, max=120)):
 @app.command("storyboard-preview")
 def storyboard_preview(project: Path):
     _require_running(project, "storyboard")
+    task = _read_json(project / "01_任务.json")
     storyboard = _read_json(project / "07_分镜.json")
-    tokens = _read_json(_style_tokens_path(style_id or task.get("style_id", "math-lab-v1")))
+    tokens = _read_json(_style_tokens_path(task.get("style_id", "math-lab-v1")))
     preview_path = build_storyboard_preview(
         storyboard, project / "07_分镜预览.html", style_tokens=tokens
     )
@@ -267,7 +268,7 @@ def compose(
     task = _read_json(project / "01_任务.json")
     storyboard = _read_json(project / "07_分镜.json")
     timeline = _read_json(project / "09_时间轴.json")
-    tokens = _read_json(_style_tokens_path())
+    tokens = _read_json(_style_tokens_path(style_id or task.get("style_id", "math-lab-v1")))
     if font_file is None and os.getenv("EDUMOTION_CJK_FONT"):
         font_file = Path(os.environ["EDUMOTION_CJK_FONT"])
     try:

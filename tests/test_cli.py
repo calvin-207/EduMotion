@@ -101,3 +101,15 @@ def test_storyboard_preview_resets_stale_approval(monkeypatch, tmp_path):
     assert review["approved"] is False
     assert review["blocking"]
     assert review["suggestions"] == "把标题再放大一点"
+
+
+def test_visual_style_profiles_are_available_and_valid():
+    from edumotion.cli import _style_tokens_path
+
+    for style_id in (
+        "math-lab-v1", "marker-sketch-v1", "math-visualization-v1",
+        "children-illustration-v1", "chalkboard-v1",
+    ):
+        payload = json.loads(_style_tokens_path(style_id).read_text(encoding="utf-8"))
+        assert payload["style_id"] == style_id
+        assert payload["colors"]["background"].startswith("#")

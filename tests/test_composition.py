@@ -136,3 +136,14 @@ def test_storyboard_preview_is_static_and_shows_visual_and_spoken_copy(tmp_path)
     assert "亿级" in html
     assert "查看本幕旁白" in html
     assert "<script" not in html
+
+
+def test_area_model_exposes_split_parts_for_animation():
+    from edumotion.composition import _visual_markup
+
+    markup = _visual_markup({
+        "visual": {"component": "AreaModel", "props": {"length": 6, "width": 5, "split_at": 4}},
+        "narration": {"display_text": "6 × 5 = (4 + 2) × 5"},
+    })
+    assert 'class="area-part area-part-left"' in markup
+    assert 'class="area-part area-part-right"' in markup

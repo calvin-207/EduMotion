@@ -87,7 +87,7 @@ def _caption_cues(alignment: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _default_animation_plan(scene: dict[str, Any]) -> list[dict[str, Any]]:
     component = scene.get("visual", {}).get("component", "ConceptCard")
-    legacy = {"PlaceValue", "TenThousandGrid", "DailyCountCalendar", "Clock", "QuizPrompt", "SummaryCard"}
+    legacy = {"ConceptCard", "PlaceValue", "TenThousandGrid", "DailyCountCalendar", "Clock", "QuizPrompt", "SummaryCard"}
     if component in legacy:
         return []
     if component in {"AreaModel", "Triangle", "TriangleAngleSum", "Protractor", "Angle",

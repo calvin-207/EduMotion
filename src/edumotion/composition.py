@@ -182,7 +182,7 @@ def build_storyboard_preview(
 body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font-family:"__FONT__","Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
 main{max-width:1180px;margin:0 auto}
 h1{font-size:30px;margin:0 0 8px}
-.lead{color:#66718a;margin:0 0 24px}
+.lead{color:var(--muted);margin:0 0 24px}
 .scene-card{background:#fff;border:1px solid #e3e9f4;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px rgba(25,45,90,.05)}
 .scene-card header{display:flex;align-items:center;gap:16px}
 .scene-number{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#edf2ff;color:var(--primary);font-weight:900}
@@ -195,7 +195,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--prima
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .place-groups{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap}
 .number-group{min-width:150px;padding:18px;border-radius:14px;background:#edf2ff;display:flex;flex-direction:column;gap:8px;text-align:center}
-.group-label{font-size:16px;color:#65728c;font-weight:700}
+.group-label{font-size:16px;color:var(--muted);font-weight:700}
 .number-digits{font-size:42px;letter-spacing:.12em;color:var(--primary);font-weight:900}
 .number-meaning{font-size:20px;font-weight:750}
 .visual-caption{font-size:16px;color:#66718a;text-align:center}
@@ -303,6 +303,7 @@ class HyperFramesCompositionBuilder:
         panel = colors.get("panel", "#FFFFFF")
         panel_border = colors.get("panel_border", "#E3E9F4")
         caption_background = colors.get("caption_background", "rgba(23,35,59,.88)")
+        muted_text = colors.get("muted_text", "#5D6981")
         layout_tokens = tokens.get("layout", {})
         panel_radius = str(layout_tokens.get("panel_radius", "2.2vw"))
         panel_shadow = str(layout_tokens.get("panel_shadow", "0 1.2vw 3vw rgba(40,70,130,.10)"))
@@ -376,7 +377,7 @@ class HyperFramesCompositionBuilder:
                 '</section>'
             )
             scene_markup.append(
-                f'<div id="host-{index:03d}" class="clip scene" data-composition-id="{composition_id}" '
+                f'<div id="host-{index:03d}" class="clip scene-host" data-composition-id="{composition_id}" '
                 f'data-composition-src="compositions/{composition_id}.html" data-start="{_fmt(start)}" '
                 f'data-duration="{_fmt(end - start)}" data-track-index="0" '
                 f'data-width="{width}" data-height="{height}"></div>'
@@ -472,7 +473,7 @@ class HyperFramesCompositionBuilder:
             elif action == "highlight":
                 scene_lines.append(
                     f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",duration:{duration},ease:"{easing}"}},{start});'
-                    f'tl.to("{selector}",{{scale:1,filter:"none",duration:0.2,ease:"power1.out"}},{_fmt(float(event["start_seconds"])+float(event["duration_seconds"]))});'
+                    f'tl.to("{selector}",{{scale:1,filter:"none",duration:0.2,ease:"power1.out"}},{_fmt(float(event["start_seconds"])-scene_start_times[source_scene_id]+float(event["duration_seconds"]))});'
                 )
             elif action == "pulse":
                 scene_lines.append(
@@ -536,7 +537,7 @@ class HyperFramesCompositionBuilder:
 <title>{_esc(storyboard.get("project_id", "EduMotion"))}</title>
 <style>
 {font_css}
-:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
+:root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--muted:{_esc(muted_text)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}

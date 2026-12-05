@@ -30,7 +30,8 @@ def test_builder_creates_seekable_hyperframes_project(tmp_path):
     package = json.loads((project / "package.json").read_text(encoding="utf-8"))
     assert 'data-composition-id="main"' in html
     assert 'data-duration="5"' in html
-    assert 'class="clip scene"' in html
+    assert 'class="clip scene-host"' in html
+    assert 'data-composition-src="compositions/scene-comp-001.html"' in html
     assert 'data-start="0"' in html
     assert 'window.__timelines["main"]=tl' in html
     assert 'src="assets/voiceover.mp3"' in html
@@ -110,10 +111,14 @@ def test_builder_adds_learning_paced_component_animations(tmp_path):
         tmp_path / "10_hyperframes", storyboard, timeline, audio
     )
     html = index.read_text(encoding="utf-8")
+    child_files = sorted((tmp_path / "10_hyperframes" / "compositions").glob("*.html"))
+    assert len(child_files) == 2
+    child_html = child_files[0].read_text(encoding="utf-8")
+    second_html = child_files[1].read_text(encoding="utf-8")
     assert '.number-group' in html
     assert '.cluster' in html
-    assert 'stagger:0.18' in html
-    assert 'stagger:0.006' in html
+    assert 'stagger:0.18' in child_html
+    assert 'stagger:0.006' in second_html
 
 
 def test_storyboard_preview_is_static_and_shows_visual_and_spoken_copy(tmp_path):

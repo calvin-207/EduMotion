@@ -14,7 +14,7 @@ class MediaError(RuntimeError):
 
 def _run(args: list[str], timeout: int = 120) -> subprocess.CompletedProcess[str]:
     try:
-        result = subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
+        result = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
     except FileNotFoundError as exc:
         raise MediaError(f"required media executable not found: {args[0]}") from exc
     except subprocess.TimeoutExpired as exc:

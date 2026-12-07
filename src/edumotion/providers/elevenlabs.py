@@ -185,7 +185,7 @@ class ElevenLabsTTS:
             result = subprocess.run(
                 [ffprobe_bin, "-v", "error", "-show_entries", "format=duration",
                  "-of", "json", str(path)],
-                check=True, capture_output=True, text=True, timeout=45,
+                check=True, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45,
             )
             duration = float(json.loads(result.stdout).get("format", {}).get("duration") or 0)
         except (OSError, subprocess.SubprocessError, ValueError, json.JSONDecodeError) as exc:
@@ -339,7 +339,7 @@ class ElevenLabsTTS:
                 "-ar", str(sample_rate), "-ac", "2", str(temporary_audio),
             ])
             try:
-                subprocess.run(command, check=True, capture_output=True, text=True, timeout=300)
+                subprocess.run(command, check=True, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
             except (OSError, subprocess.SubprocessError) as exc:
                 raise ProviderError(f"could not merge scene voice segments: {exc}") from exc
             final_duration = self._probe_duration(temporary_audio, ffprobe_bin)

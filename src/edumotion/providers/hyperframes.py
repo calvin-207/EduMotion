@@ -60,6 +60,8 @@ class HyperFramesRunner:
                 env=environment,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=self.timeout_seconds,
                 check=False,
             )
@@ -102,6 +104,8 @@ class HyperFramesRunner:
                 cwd=project_dir,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=min(self.timeout_seconds, 900),
                 check=False,
             )

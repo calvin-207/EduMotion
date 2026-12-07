@@ -5,7 +5,7 @@
 - [x] Timeline-driven, whitelist-only animation event contract
 - [x] Five selectable visual style profiles
 - [x] Local font embedding contract for HyperFrames
-- [ ] Real HyperFrames render smoke passes on GitHub Actions
+- [x] Real HyperFrames render smoke passes on GitHub Actions (verified green on `main` @ `43a0ffc`, 2026-12-05)
 - [ ] Human review of the rendered keyframes
 - [ ] Paid ElevenLabs voice generation on a small approved lesson
 - [ ] Compare word-level alignment against the final MP3

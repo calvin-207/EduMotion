@@ -17,6 +17,8 @@ def _version(binary: str, args: list[str]) -> str | None:
             [executable, *args],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=10,
             check=False,
         )

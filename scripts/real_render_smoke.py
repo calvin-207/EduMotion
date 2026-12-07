@@ -1,6 +1,7 @@
 """Real renderer integration test with synthetic silence; NOT an approved lesson."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +13,24 @@ from edumotion.media import inspect_video, extract_cover
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/render-smoke"
+
+
+def _resolve_cjk_font_source() -> Path:
+    """Prefer fontconfig Noto (CI/Linux); fall back to EDUMOTION_CJK_FONT (e.g. Windows)."""
+    if shutil.which("fc-match"):
+        source = subprocess.run(
+            ["fc-match", "-f", "%{file}", "Noto Sans CJK SC"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        if source and Path(source).is_file():
+            return Path(source)
+    fallback = os.getenv("EDUMOTION_CJK_FONT")
+    if fallback and Path(fallback).is_file():
+        return Path(fallback)
+    raise RuntimeError(
+        "no CJK font source: install fontconfig with Noto Sans CJK SC, "
+        "or set EDUMOTION_CJK_FONT to a local TTF/OTF/TTC file"
+    )
 
 
 def main():
@@ -113,28 +132,26 @@ def main():
     index = builder.build(
         project, storyboard, timeline, audio, style_tokens=style_tokens,
         resolution={"width": 1280, "height": 720, "fps": 30})
-    source = subprocess.run(
-        ["fc-match", "-f", "%{file}", "Noto Sans CJK SC"],
-        check=True, capture_output=True, text=True,
-    ).stdout.strip()
-    if not source or not Path(source).is_file():
-        raise RuntimeError("Noto Sans CJK SC font was not found by fontconfig")
+    source = _resolve_cjk_font_source()
     from fontTools.subset import Options, Subsetter
-    from fontTools.ttLib import TTCollection
+    from fontTools.ttLib import TTCollection, TTFont
 
-    collection = TTCollection(source)
-    font = collection.fonts[0]
-    for candidate in collection.fonts:
-        names = []
-        for record in candidate["name"].names:
-            if record.nameID in {1, 4, 16}:
-                try:
-                    names.append(record.toUnicode())
-                except UnicodeDecodeError:
-                    pass
-        if any("SC" in name or "Simplified" in name for name in names):
-            font = candidate
-            break
+    if source.suffix.lower() == ".ttc":
+        collection = TTCollection(source)
+        font = collection.fonts[0]
+        for candidate in collection.fonts:
+            names = []
+            for record in candidate["name"].names:
+                if record.nameID in {1, 4, 16}:
+                    try:
+                        names.append(record.toUnicode())
+                    except UnicodeDecodeError:
+                        pass
+            if any("SC" in name or "Simplified" in name for name in names):
+                font = candidate
+                break
+    else:
+        font = TTFont(source)
     html_text = index.read_text(encoding="utf-8")
     options = Options()
     options.flavor = "woff2"

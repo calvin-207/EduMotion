@@ -74,3 +74,5 @@ def test_course_previews_use_each_lessons_declared_style(tmp_path):
     assert "--bg:#FAF8F0" in html
     assert "--primary:#26364A" in html
     assert "background:var(--panel)" in html
+    assert "body[data-style-id=\"marker-sketch-v1\"] .quiz-choice" in html
+    assert "text-decoration:underline wavy var(--accent)" in html

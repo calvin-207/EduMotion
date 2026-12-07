@@ -243,6 +243,12 @@ body[data-style-id="marker-sketch-v1"]{background-image:radial-gradient(rgba(38,
 body[data-style-id="marker-sketch-v1"] .scene-card{box-shadow:2px 3px 0 rgba(80,65,42,.08)}
 body[data-style-id="marker-sketch-v1"] .visual-stage{border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}
 body[data-style-id="marker-sketch-v1"] .visual-stage svg{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}
+body[data-style-id="marker-sketch-v1"] .visual-stage{border-radius:8px 12px 10px 9px}
+body[data-style-id="marker-sketch-v1"] .number-group,body[data-style-id="marker-sketch-v1"] .quiz-choice{background:var(--panel);border:2px solid var(--primary);border-radius:8px 11px 9px 10px;box-shadow:1px 2px 0 rgba(80,65,42,.08)}
+body[data-style-id="marker-sketch-v1"] .scene-number{background:var(--panel);border:2px solid var(--primary)}
+body[data-style-id="marker-sketch-v1"] .display-text{text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+body[data-style-id="marker-sketch-v1"] .spoken-text{background:var(--panel);border-left:3px solid var(--accent)}
+body[data-style-id="marker-sketch-v1"] .summary-card li span{background:var(--panel);border:1.5px solid var(--primary)}
 body[data-style-id="children-illustration-v1"] .scene-card,body[data-style-id="children-illustration-v1"] .visual-stage{border-radius:24px}
 body[data-style-id="chalkboard-v1"]{background:#21483d;color:#e1e9df}
 body[data-style-id="chalkboard-v1"] .scene-card,body[data-style-id="chalkboard-v1"] .practice{background:#21483d;border-color:#42685a;color:#e1e9df}
@@ -635,6 +641,12 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 [data-style-id="marker-sketch-v1"] .visual-stage{{background:#fffdf7;border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
 [data-style-id="marker-sketch-v1"] .visual-stage svg{{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
 [data-style-id="marker-sketch-v1"] .scene-kicker{{letter-spacing:.12em}}
+[data-style-id="marker-sketch-v1"] .number-group{{background:#fffdf7!important;border:2px solid #26364A;border-radius:.65vw .9vw .7vw .8vw;box-shadow:1px 2px 0 rgba(80,65,42,.08)}}
+[data-style-id="marker-sketch-v1"] .quiz-choice{{background:#fffdf7!important;border:2px solid #26364A;border-radius:.65vw .9vw .7vw .8vw;box-shadow:1px 2px 0 rgba(80,65,42,.08)}}
+[data-style-id="marker-sketch-v1"] .scene-number{{background:#fffdf7;border:2px solid #26364A}}
+[data-style-id="marker-sketch-v1"] .display-text{{text-decoration:underline wavy #E8B84B;text-decoration-thickness:2px;text-underline-offset:.3em}}
+[data-style-id="marker-sketch-v1"] .spoken-text{{background:#fffdf7;border-left:3px solid #E8B84B}}
+[data-style-id="marker-sketch-v1"] .summary-card li span{{background:#fffdf7;border:1.5px solid #26364A}}
 [data-style-id="math-visualization-v1"] .visual-stage{{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}}
 [data-style-id="math-visualization-v1"] .visual-stage svg{{filter:drop-shadow(0 0 12px rgba(112,215,255,.18))}}
 [data-style-id="children-illustration-v1"] .visual-stage{{border-width:2px;border-radius:2.8vw}}

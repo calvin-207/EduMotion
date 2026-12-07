@@ -15,6 +15,9 @@ def test_hyperframes_cli_is_pinned():
 
 def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
     calls = []
+    # Keep argv POSIX-shaped on Windows so the fake can match commands;
+    # the cmd.exe shim itself is exercised by the real render smoke.
+    monkeypatch.setattr(HyperFramesRunner, "_portable_argv", staticmethod(lambda arguments: arguments))
 
     def fake_run(command, **kwargs):
         calls.append(command)
@@ -38,6 +41,8 @@ def test_hyperframes_lint_and_check(monkeypatch, tmp_path):
 
 
 def test_hyperframes_render_requires_nonempty_output(monkeypatch, tmp_path):
+    monkeypatch.setattr(HyperFramesRunner, "_portable_argv", staticmethod(lambda arguments: arguments))
+
     def fake_run(command, **kwargs):
         if command[0] == "npm":
             project = Path(kwargs["cwd"])

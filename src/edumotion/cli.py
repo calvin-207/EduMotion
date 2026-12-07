@@ -91,6 +91,8 @@ def init_demo(project: Path | None = typer.Option(None, help="Destination projec
 
 @app.command()
 def doctor():
+    load_dotenv(Path.cwd() / ".env", override=False)
+    load_dotenv(ROOT / ".env", override=False)
     report = environment_report()
     table = Table(title="EduMotion · Environment Doctor")
     table.add_column("Check")

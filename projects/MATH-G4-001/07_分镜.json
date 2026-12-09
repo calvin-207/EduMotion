@@ -1,0 +1,191 @@
+{
+  "project_id": "MATH-G4-001",
+  "version": 7,
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "title": "一亿粒米有多少？",
+      "learning_objective": "提出问题并激活学生对大数的直觉",
+      "narration": {
+        "spoken_text": "你觉得，一亿粒米有多少呢？如果每天数一万粒，要数多少天才能数完？先别急着看答案，在心里猜一猜。",
+        "display_text": "先猜一猜，再看答案"
+      },
+      "visual": {
+        "component": "QuizPrompt",
+        "props": {
+          "question": "每天数1万粒，数完1亿粒要多久？",
+          "options": [
+            "100天",
+            "1,000天",
+            "10,000天"
+          ]
+        },
+        "description": "问题卡片与题目静态呈现，三个选项在本幕开始后依次淡入；不显示答案。"
+      },
+      "estimated_duration_seconds": 14,
+      "pause_after_seconds": 1,
+      "transition": "问题卡停留供思考"
+    },
+    {
+      "scene_id": "S002",
+      "title": "认识一亿",
+      "learning_objective": "认识100000000并理解每四位分一级",
+      "narration": {
+        "spoken_text": "先把一亿写出来：100000000，也就是一后面跟着八个零。读大数时，我们可以从右边起，每四个数位分成一级。这样，一亿可以分成三级来写：亿级是一，万级是四个零，个级也是四个零。最左边的1在亿位，表示一个亿。",
+        "display_text": "1亿 = 100,000,000"
+      },
+      "visual": {
+        "component": "PlaceValue",
+        "props": {
+          "focus": "100000000"
+        },
+        "description": "三个数位分组在本幕开始后依次淡入；旁白说到“亿级是一”时，亿级、万级、个级从左到右依次高亮。"
+      },
+      "animation_plan": [
+        {"action": "reveal", "target": "visual-items", "offset_seconds": 0.35, "duration_seconds": 0.35, "easing": "power2.out", "params": {"distance": 32, "stagger": 0.18}},
+        {"action": "highlight", "target": "visual-items", "trigger_text": "亿级是一", "duration_seconds": 0.6, "easing": "power2.out", "params": {"scale": 1.05, "stagger": 0.9, "color": "#E8B84B"}}
+      ],
+      "estimated_duration_seconds": 20,
+      "transition": "数位分组从左到右依次高亮一遍，再回到整体"
+    },
+    {
+      "scene_id": "S003",
+      "title": "一万个一万",
+      "learning_objective": "理解1亿等于10000个1万",
+      "narration": {
+        "spoken_text": "一万是10000。一亿是100000000。把一亿分成一万个相同的组，每组就是一万。所以，一亿里面有一万个一万，也就是10000乘10000，等于100000000。",
+        "display_text": "1亿 = 10,000个1万"
+      },
+      "visual": {
+        "component": "TenThousandGrid",
+        "props": {
+          "groups": 100,
+          "items_per_group": 100,
+          "value_per_item": 10000,
+          "total": 100000000
+        },
+        "description": "左侧100个大格，每格代表100万；右侧放大一个大格，显示100个小点，每个小点代表1万。"
+      },
+      "estimated_duration_seconds": 20,
+      "transition": "大格逐个亮起，放大图中的小点依次出现"
+    },
+    {
+      "scene_id": "S004",
+      "title": "把一万个一万看见",
+      "learning_objective": "借助分组图理解100组100万合成1亿",
+      "narration": {
+        "spoken_text": "我们用图来想一想。每个小点代表一万。放大其中一组，里面有一百个小点，所以这一组是100万。画面左边这样的组一共有100组。100组，每组100万，合起来就是一亿。",
+        "display_text": "100组，每组100万，合起来是1亿"
+      },
+      "visual": {
+        "component": "TenThousandGrid",
+        "props": {
+          "groups": 100,
+          "items_per_group": 100,
+          "value_per_item": 10000,
+          "total": 100000000
+        },
+        "description": "图示出现时，左侧100个大格为浅色，右侧放大图完整显示；旁白说到“一共有100组”时，大格逐个点亮；说到“合起来就是一亿”时，高亮算式“100组 × 100万 = 1亿”。"
+      },
+      "animation_plan": [
+        {"action": "pulse", "target": "grid-items", "trigger_text": "一共有100组", "duration_seconds": 0.3, "easing": "back.out(1.2)", "params": {"stagger": 0.025}},
+        {"action": "highlight", "target": "formula", "trigger_text": "合起来就是一亿", "duration_seconds": 0.6, "easing": "power2.out", "params": {"scale": 1.06, "color": "#E8B84B"}}
+      ],
+      "estimated_duration_seconds": 22,
+      "transition": "大格逐组点亮，最后高亮总量算式"
+    },
+    {
+      "scene_id": "S005",
+      "title": "回到生活问题",
+      "learning_objective": "将一亿与每天一万的情境建立除法关系",
+      "narration": {
+        "spoken_text": "现在回到开头：每天数一万粒，要数多少天？因为一亿里面有一万个一万，每天数完一个一万，就需要一万天。",
+        "display_text": "1亿粒 ÷ 每天1万粒 = 1万天"
+      },
+      "visual": {
+        "component": "DailyCountCalendar",
+        "props": {
+          "days": 10000,
+          "years": 27.4,
+          "show_years": false
+        },
+        "description": "十段时间条在本幕开始后依次淡入，每一段代表一千天；旁白说到“就需要一万天”时，高亮结论“1亿粒 ÷ 每天1万粒 = 1万天”。"
+      },
+      "animation_plan": [
+        {"action": "reveal", "target": "bar-items", "offset_seconds": 0.4, "duration_seconds": 0.32, "easing": "power2.out", "params": {"distance": 0, "stagger": 0.08}},
+        {"action": "highlight", "target": "display", "trigger_text": "就需要一万天", "duration_seconds": 0.6, "easing": "power2.out", "params": {"scale": 1.05, "color": "#E8B84B"}}
+      ],
+      "estimated_duration_seconds": 15,
+      "transition": "从分组图切换到时间条，结论随旁白高亮"
+    },
+    {
+      "scene_id": "S006",
+      "title": "一万天有多少年？",
+      "learning_objective": "在365天每年的假设下进行时间估算",
+      "narration": {
+        "spoken_text": "一万天大约是多少年呢？我们先估一估。按一年365天算，27年大约有9855天，离一万天还差145天。145天大约是0.4年，所以一万天大约是27.4年。这里忽略了闰年，也假设每天都数、不间断。",
+        "display_text": "27年 ≈ 9,855天，还差145天"
+      },
+      "visual": {
+        "component": "DailyCountCalendar",
+        "props": {
+          "days": 10000,
+          "years": 27.4
+        },
+        "description": "十段时间条在本幕开始后依次淡入；显示一万天约等于27.4年，以27年约9855天作参照，并标注按365天/年估算、忽略闰年；旁白说到“一万天大约是27.4年”时，高亮算式“10,000天 ≈ 27.4 年”。"
+      },
+      "animation_plan": [
+        {"action": "reveal", "target": "bar-items", "offset_seconds": 0.4, "duration_seconds": 0.32, "easing": "power2.out", "params": {"distance": 0, "stagger": 0.08}},
+        {"action": "highlight", "target": "formula", "trigger_text": "一万天大约是27.4年", "duration_seconds": 0.6, "easing": "power2.out", "params": {"scale": 1.06, "color": "#E8B84B"}}
+      ],
+      "estimated_duration_seconds": 20,
+      "transition": "时间条依次出现，结论算式随旁白高亮"
+    },
+    {
+      "scene_id": "S007",
+      "title": "每秒数一个数呢？",
+      "learning_objective": "迁移数量级估算并进行暂停互动",
+      "narration": {
+        "spoken_text": "再来一道挑战：如果每秒数一个数，而且一秒也不停，数到一亿大约需要多少年？是三天、三年，还是三十年？暂停视频，自己选一选。",
+        "display_text": "1亿秒，大约需要多少年？"
+      },
+      "visual": {
+        "component": "QuizPrompt",
+        "props": {
+          "question": "每秒数一个数，数到1亿要多久？",
+          "options": [
+            "约3天",
+            "约3年",
+            "约30年"
+          ]
+        },
+        "description": "三个选项依次出现，保留停顿时间。"
+      },
+      "estimated_duration_seconds": 17,
+      "pause_after_seconds": 3,
+      "transition": "选项出现后停留，本幕后停顿3秒再进入答案"
+    },
+    {
+      "scene_id": "S008",
+      "title": "答案揭晓与知识回顾",
+      "learning_objective": "理解一亿秒的估算并巩固三个核心结论",
+      "narration": {
+        "spoken_text": "答案是三年多！一亿秒大约是三点一七年，这是假设每秒数一个数，而且一秒也不停。今天我们知道了，一亿是一后面八个零，也等于一万个一万。以后看到很大的数，就试着分组理解它。",
+        "display_text": "1亿秒 ≈ 3.17年（连续计数）"
+      },
+      "visual": {
+        "component": "SummaryCard",
+        "props": {
+          "items": [
+            "1亿秒约3.17年（连续计数）",
+            "1亿写作100,000,000",
+            "1亿 = 10,000个1万"
+          ]
+        },
+        "description": "依次回顾挑战答案、一亿的写法和数量关系。"
+      },
+      "estimated_duration_seconds": 25,
+      "transition": "依次呈现三个结论"
+    }
+  ]
+}

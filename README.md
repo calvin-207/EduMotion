@@ -33,6 +33,10 @@ Human approval gates:
 
 The manifest enforces dependency state, approval gates, output hashes, input hashes, artifact existence and configured JSON Schemas. Upstream changes invalidate the changed stage and all downstream stages.
 
+Scene pacing: a storyboard scene may set `pause_after_seconds` (0–8) to hold silence after its narration. The picture starts at 0 s and every scene stays on screen until the next one starts, so pauses never show a blank frame. Character and caption timestamps always come from the provider.
+
+Teaching motion: a scene's `animation_plan` binds whitelisted events to exact narration phrases (`trigger_text`, see `docs/MOTION_EVENTS.md`). The storyboard preview page lists each scene's animation so a reviewer can approve motion from a static page. Compose refuses an event whose target does not exist in the scene instead of silently animating nothing.
+
 ## CLI production loop
 
 Run commands from the repository root. WorkBuddy should orchestrate the stages and never bypass human gates.
@@ -50,7 +54,8 @@ edumotion approve projects/MATH-G4-001 review
 
 # Complete and approve final_script before storyboard.
 edumotion start projects/MATH-G4-001 storyboard
-# Create/update 07_分镜.json, then generate the no-audio review page:
+# Create/update 07_分镜.json, then generate the no-audio review page.
+# It uses the task's style_id, the same style the composition renders (override with --style-id).
 edumotion storyboard-preview projects/MATH-G4-001
 # Open 07_分镜预览.html; edit 07_分镜审核.json after a human review.
 edumotion complete projects/MATH-G4-001 storyboard
@@ -103,7 +108,8 @@ The sample project is intentionally **not approved** because human review has no
 - `motions/` (timeline contract in `docs/MOTION_EVENTS.md`): whitelisted, seekable motion events bound to exact narration words.
 
 The HyperFrames composition is split into one subcomposition per shot. The real render smoke workflow checks CJK font embedding, HyperFrames lint/check, and a synthetic MP4 render. It does not call ElevenLabs or approve a lesson.
-- `examples/`: non-approved sample project; `projects/`: working production projects.
+- `scripts/lesson_render_smoke.py`: drives the real `edumotion` command bodies (voice merge → alignment → timeline → composition → lint/check → render → inspect → deliver) on a real storyboard with synthetic silent narration, with a relative project path, and extracts one frame per scene. It found a text overflow that blocked rendering of the sample lesson and a relative output path that buried the rendered MP4; neither unit tests nor the three-scene smoke could see them. It writes only under `build/`, never calls the paid provider, runs no pipeline state machine, and is a technical test, not an approval.
+- `examples/`: non-approved sample project; `projects/`: working production projects (create one with `edumotion init-demo`).
 
 ## Providers
 
@@ -117,4 +123,4 @@ HyperFrames CLI and GSAP versions are pinned in generated projects. The first CL
 
 ## Test boundaries
 
-`pytest` and GitHub Actions test the Python workflow, JSON contracts, provider adapters with mocked HTTP/process boundaries, timeline generation, composition output and media-check logic. A mock test is not proof that an actual ElevenLabs account, local font, HyperFrames/Chrome/FFmpeg installation or provider quota works. A real production render must be smoke-tested on the target machine and visually reviewed frame by frame.
+`pytest` and GitHub Actions test the Python workflow, JSON contracts, provider adapters with mocked HTTP/process boundaries, timeline generation, composition output and media-check logic. A mock test is not proof that an actual ElevenLabs account, local font, HyperFrames/Chrome/FFmpeg installation or provider quota works. The two real-toolchain smokes (`scripts/real_render_smoke.py`, `scripts/lesson_render_smoke.py`) exercise the local render chain with synthetic silence only. A real production render must be smoke-tested on the target machine and visually reviewed frame by frame.

@@ -14,6 +14,9 @@ projects/*/output/*.mp4
 # EduMotion generated workspaces and media
 node_modules/
 projects/*/.edumotion.lock
+# The examples/ sample stays pristine and unapproved: run the production loop under projects/
+examples/*/manifest.json
+examples/*/.edumotion.lock
 projects/*/manifest.json
 projects/*/08_旁白.mp3
 projects/*/08_旁白原始对齐.json
@@ -23,3 +26,6 @@ projects/*/11_封面.png
 projects/*/10_hyperframes/node_modules/
 projects/*/10_hyperframes/.hyperframes/
 projects/*/output/
+# Paid narration segments and the narration/font copies inside a composition are generated media
+projects/*/08_旁白分段/
+projects/*/10_hyperframes/assets/

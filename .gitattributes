@@ -1,0 +1,4 @@
+# Pipeline artifacts are hashed byte for byte in each project's manifest.json.
+# With core.autocrlf=true git would rewrite their line endings on checkout and every
+# recorded hash (including approvals) would stop matching. Never convert them.
+projects/** -text

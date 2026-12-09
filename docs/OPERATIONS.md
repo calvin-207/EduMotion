@@ -22,6 +22,7 @@
 - Correct the cause, then `edumotion invalidate <project> <stage>` and rerun.
 - If a process crashed and left `.edumotion.lock`, verify no EduMotion process is running before removing the stale lock file.
 - Never overwrite the last approved artifact. TTS refuses overwrite unless the explicit overwrite flag is supplied.
+- After `edumotion render` / `snapshot` / `preview`, HyperFrames keeps a warm-check process (Node plus a headless Chrome) alive for about five minutes with `10_hyperframes/` as its working directory. While it lives, that directory cannot be moved or deleted. It exits on its own; CI disables it automatically. Do not kill unrelated processes to free the directory.
 
 ## Provider outage
 Keep provider-dependent stages blocked; do not create fake MP3/MP4 placeholders. Continue only with independent research/script work where dependencies permit.

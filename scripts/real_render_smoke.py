@@ -10,9 +10,12 @@ from edumotion.composition import HyperFramesCompositionBuilder
 from edumotion.providers.hyperframes import HyperFramesRunner
 from edumotion.providers.elevenlabs import ElevenLabsTTS
 from edumotion.media import inspect_video, extract_cover
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/render-smoke"
+# Same local settings as the CLI (e.g. EDUMOTION_CJK_FONT on Windows); CI has no .env file.
+load_dotenv(ROOT / ".env", override=False)
 
 
 def _resolve_cjk_font_source() -> Path:
@@ -65,6 +68,10 @@ def main():
             return {"audio_path": str(audio_path), "alignment_path": str(alignment_path)}
 
     fake_tts = FakeTTS(api_key="synthetic-test-key", voice_id="synthetic-test-voice")
+    # A leftover merge from an older code version (other pause plan/format) is stale by
+    # design; rebuild it from scratch so a local re-run never fails on old build output.
+    for stale in (OUT / "voice-segment-smoke.mp3", OUT / "voice-segment-smoke.json"):
+        stale.unlink(missing_ok=True)
     voice_result = fake_tts.synthesize_segments(
         [
             {"scene_id": "S001", "narration": {"spoken_text": "你好"}},

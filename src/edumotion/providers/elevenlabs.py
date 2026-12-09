@@ -194,6 +194,59 @@ class ElevenLabsTTS:
             raise ProviderError(f"audio duration is invalid for {path.name}")
         return duration
 
+    MAX_PAUSE_AFTER_SECONDS = 8
+
+    @staticmethod
+    def _bounded_number(value: Any, low: float, high: float) -> float | None:
+        """Return value as a finite float inside [low, high], or None when it is not one."""
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        if not math.isfinite(value) or not low <= value <= high:
+            return None
+        return float(value)
+
+    @staticmethod
+    def _output_format_shape(output_format: Any) -> tuple[str, int, int]:
+        """Validate the ElevenLabs output_format and derive the merge sample rate and bitrate."""
+        if not isinstance(output_format, str):
+            raise ProviderError("unsupported ElevenLabs output format: output_format must be a string")
+        parts = output_format.split("_")
+        try:
+            sample_rate = int(parts[1]) if len(parts) > 1 else 44100
+            bitrate = int(parts[2]) if len(parts) > 2 else 128
+        except ValueError as exc:
+            raise ProviderError(f"unsupported ElevenLabs output format: {output_format}") from exc
+        if sample_rate not in {22050, 24000, 44100, 48000} or not 32 <= bitrate <= 320:
+            raise ProviderError(f"unsupported ElevenLabs output format: {output_format}")
+        return output_format, sample_rate, bitrate
+
+    def _merged_narration_is_current(
+        self,
+        existing: Any,
+        full_text: str,
+        applied_pauses: list[float | None],
+        output_format: str,
+        sample_rate: int,
+        bitrate: int,
+    ) -> bool:
+        """True when cached metadata was merged from the same text, voice, model, pauses and format."""
+        if not isinstance(existing, dict):
+            return False
+        segments = existing.get("segments")
+        if not isinstance(segments, list) or len(segments) != len(applied_pauses):
+            return False
+        if not all(isinstance(segment, dict) for segment in segments):
+            return False
+        return (
+            existing.get("text") == full_text
+            and existing.get("voice_id") == self.voice_id
+            and existing.get("model_id") == self.model_id
+            and existing.get("output_format") == output_format
+            and existing.get("sample_rate") == sample_rate
+            and existing.get("bitrate_kbps") == bitrate
+            and [segment.get("pause_after_seconds") for segment in segments] == applied_pauses
+        )
+
     def synthesize_segments(
         self,
         scenes: list[dict[str, Any]],
@@ -205,18 +258,26 @@ class ElevenLabsTTS:
         ffmpeg_bin: str = "ffmpeg",
         ffprobe_bin: str = "ffprobe",
     ) -> dict[str, Any]:
-        """Generate/cache one voice segment per scene and merge exact character timings."""
+        """Generate/cache one voice segment per scene and merge exact character timings.
+
+        A scene may carry ``pause_after_seconds`` (0..8): silence inserted into the merged
+        narration after that scene, replacing the default inter-scene ``pause_seconds``.
+        Nothing is inserted after the last scene. The pause plan and the output format are
+        part of the merged-narration cache key; scene segments are cached independently.
+        """
         if not scenes:
             raise ProviderError("storyboard must contain at least one scene")
-        if not 0 <= pause_seconds <= 1:
+        default_pause = self._bounded_number(pause_seconds, 0, 1)
+        if default_pause is None:
             raise ProviderError("pause_seconds must be between zero and one")
+        output_format, sample_rate, bitrate = self._output_format_shape(output_format)
         audio_path, alignment_path = Path(audio_path), Path(alignment_path)
         if audio_path.resolve() == alignment_path.resolve():
             raise ProviderError("audio and alignment outputs must be different files")
         if not self.api_key or not self.voice_id:
             raise ProviderError("ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID are required")
 
-        scene_rows: list[tuple[str, str]] = []
+        scene_rows: list[tuple[str, str, float | None]] = []
         seen_ids: set[str] = set()
         for index, scene in enumerate(scenes, start=1):
             scene_id = str(scene.get("scene_id") or f"S{index:03d}")
@@ -229,17 +290,27 @@ class ElevenLabsTTS:
             if slug in seen_ids:
                 raise ProviderError(f"duplicate scene id for voice segment: {scene_id}")
             seen_ids.add(slug)
-            scene_rows.append((slug, text))
-        full_text = "\n".join(text for _, text in scene_rows)
+            pause_after = default_pause
+            if "pause_after_seconds" in scene:
+                pause_after = self._bounded_number(scene["pause_after_seconds"], 0, self.MAX_PAUSE_AFTER_SECONDS)
+            if pause_after is None:
+                raise ProviderError(
+                    f"scene {scene_id} has an invalid pause_after_seconds: expected a finite number "
+                    f"between 0 and {self.MAX_PAUSE_AFTER_SECONDS}"
+                )
+            scene_rows.append((slug, text, pause_after))
+        full_text = "\n".join(text for _, text, _ in scene_rows)
+        # Silence actually merged after each scene: one value per scene, none after the last one.
+        applied_pauses: list[float | None] = [pause for _, _, pause in scene_rows[:-1]] + [None]
 
         if audio_path.exists() or alignment_path.exists():
             if audio_path.is_file() and alignment_path.is_file():
                 try:
                     existing = json.loads(alignment_path.read_text(encoding="utf-8"))
                     if (
-                        existing.get("text") == full_text
-                        and existing.get("voice_id") == self.voice_id
-                        and existing.get("model_id") == self.model_id
+                        self._merged_narration_is_current(
+                            existing, full_text, applied_pauses, output_format, sample_rate, bitrate
+                        )
                         and existing.get("audio_sha256") == self._file_sha256(audio_path)
                     ):
                         duration = self._probe_duration(audio_path, ffprobe_bin)
@@ -253,14 +324,17 @@ class ElevenLabsTTS:
                 except (OSError, KeyError, TypeError, json.JSONDecodeError, ProviderError):
                     pass
             if not overwrite:
-                raise ProviderError("existing combined narration is stale or incomplete; use overwrite to rebuild")
+                raise ProviderError(
+                    "existing combined narration is stale or was merged with a different pause plan "
+                    "or output format; rerun with overwrite to rebuild (cached scene segments are reused)"
+                )
 
         segment_dir = audio_path.parent / "08_旁白分段"
         segment_dir.mkdir(parents=True, exist_ok=True)
         segment_paths: list[Path] = []
         segment_meta: list[dict[str, Any]] = []
         segment_durations: list[float] = []
-        for slug, text in scene_rows:
+        for slug, text, _pause_after in scene_rows:
             segment_audio = segment_dir / f"{slug}.mp3"
             segment_alignment = segment_dir / f"{slug}.json"
             metadata: dict[str, Any] | None = None
@@ -291,15 +365,6 @@ class ElevenLabsTTS:
             segment_meta.append(metadata)
             segment_durations.append(duration)
 
-        parts = output_format.split("_")
-        try:
-            sample_rate = int(parts[1]) if len(parts) > 1 else 44100
-            bitrate = int(parts[2]) if len(parts) > 2 else 128
-        except ValueError as exc:
-            raise ProviderError(f"unsupported ElevenLabs output format: {output_format}") from exc
-        if sample_rate not in {22050, 24000, 44100, 48000} or not 32 <= bitrate <= 320:
-            raise ProviderError(f"unsupported ElevenLabs output format: {output_format}")
-
         audio_path.parent.mkdir(parents=True, exist_ok=True)
         descriptor, temporary_name = tempfile.mkstemp(
             prefix=f".{audio_path.stem}.", suffix=audio_path.suffix or ".mp3", dir=audio_path.parent
@@ -319,13 +384,14 @@ class ElevenLabsTTS:
                 )
                 concat_inputs.append(f"[a{index}]")
                 input_index += 1
-                if index < len(segment_paths) - 1 and pause_seconds:
+                pause_after = applied_pauses[index]
+                if pause_after:
                     command.extend([
-                        "-f", "lavfi", "-t", f"{pause_seconds:.3f}",
+                        "-f", "lavfi", "-t", f"{pause_after:.3f}",
                         "-i", f"anullsrc=r={sample_rate}:cl=stereo",
                     ])
                     filter_parts.append(
-                        f"[{input_index}:a]atrim=duration={pause_seconds:.3f},"
+                        f"[{input_index}:a]atrim=duration={pause_after:.3f},"
                         f"asetpts=PTS-STARTPTS[s{index}]"
                     )
                     concat_inputs.append(f"[s{index}]")
@@ -343,7 +409,7 @@ class ElevenLabsTTS:
             except (OSError, subprocess.SubprocessError) as exc:
                 raise ProviderError(f"could not merge scene voice segments: {exc}") from exc
             final_duration = self._probe_duration(temporary_audio, ffprobe_bin)
-            expected_duration = sum(segment_durations) + pause_seconds * max(0, len(segment_durations) - 1)
+            expected_duration = sum(segment_durations) + sum(pause or 0.0 for pause in applied_pauses)
             if expected_duration <= 0:
                 raise ProviderError("expected merged narration duration is invalid")
             time_scale = final_duration / expected_duration
@@ -365,11 +431,13 @@ class ElevenLabsTTS:
                 combined_starts.extend((offset + float(value)) * time_scale for value in alignment["character_start_times_seconds"])
                 combined_ends.extend((offset + float(value)) * time_scale for value in alignment["character_end_times_seconds"])
                 offset += duration
-                if index < len(segment_meta) - 1:
+                pause_after = applied_pauses[index]
+                if pause_after is not None:
+                    offset += pause_after
+                    # Zero-length scene separator at the end of the pause, i.e. where the next scene starts.
                     combined_characters.append("\n")
                     combined_starts.append(offset * time_scale)
                     combined_ends.append(offset * time_scale)
-                    offset += pause_seconds
 
             combined_alignment = {
                 "characters": combined_characters,
@@ -394,6 +462,9 @@ class ElevenLabsTTS:
                 "normalized_alignment": None,
                 "audio_duration_seconds": final_duration,
                 "audio_sha256": digest,
+                "output_format": output_format,
+                "sample_rate": sample_rate,
+                "bitrate_kbps": bitrate,
                 "segments": [
                     {
                         "scene_id": scene_rows[index][0],
@@ -401,10 +472,11 @@ class ElevenLabsTTS:
                         "audio_sha256": segment_meta[index]["audio_sha256"],
                         "duration_seconds": segment_durations[index],
                         "start_seconds": offsets[index],
+                        "pause_after_seconds": applied_pauses[index],
                     }
                     for index in range(len(scene_rows))
                 ],
-                "pause_seconds": pause_seconds,
+                "pause_seconds": default_pause,
             }
             alignment_bytes = (
                 json.dumps(combined_metadata, ensure_ascii=False, indent=2) + "\n"

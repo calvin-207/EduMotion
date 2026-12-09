@@ -10,13 +10,24 @@ from .pipeline import PipelineError
 from .validators import validate_alignment_payload
 
 
-PUNCTUATION = set("，。！？；：,.!?;:")
+# Caption boundaries. Sentence punctuation always ends a caption line. Clause punctuation
+# is only a mergeable boundary: clause units are packed onto the open line while the result
+# stays within SRT_MAX_CHARS and SRT_MAX_SECONDS. ASCII ".", ",", ";", ":" are boundaries
+# as well, except between two digits: the "." of "3.17" and the "," of "1,000" are part of
+# the number and never split a caption.
 SRT_MAX_CHARS = 18
 SRT_MAX_SECONDS = 4.5
+SENTENCE_PUNCTUATION = set("。！？!?；")
+CLAUSE_PUNCTUATION = set("，、：")
+ASCII_PUNCTUATION = set(".,;:")
+ASCII_DIGITS = frozenset("0123456789")
+CAPTION_SEPARATORS = {"\n", "\r"}
 
 ANIMATION_ACTIONS = {"reveal", "highlight", "pulse", "draw", "split", "merge"}
+# Mirrors the composition's selector table: the film renders no learning objective, so an
+# event that targets "objective" is rejected here instead of failing later at compose time.
 ANIMATION_TARGETS = {
-    "scene", "visual", "title", "display", "objective", "visual-items",
+    "scene", "visual", "title", "display", "visual-items",
     "grid-items", "bar-items", "choice-items", "list-items", "formula",
     "svg-paths", "area-parts", "chart-bars",
 }
@@ -46,55 +57,145 @@ def normalize_alignment(raw_path: Path, output_path: Path, audio_duration_second
     return payload
 
 
-def _caption_cues(alignment: dict[str, Any]) -> list[dict[str, Any]]:
-    data = alignment["alignment"]
+def _boundary_kind(previous: str | None, character: str, following: str | None) -> str | None:
+    """Classify one aligned character as a "sentence" or "clause" boundary, or None."""
+    if character in SENTENCE_PUNCTUATION:
+        return "sentence"
+    if character in CLAUSE_PUNCTUATION:
+        return "clause"
+    if character in ASCII_PUNCTUATION:
+        if previous in ASCII_DIGITS and following in ASCII_DIGITS:
+            return None
+        return "sentence" if character == "." else "clause"
+    return None
+
+
+def _caption_units(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Split the aligned characters into units that each end at a boundary.
+
+    A unit keeps the provider start of its first character and the end of its last one.
+    ``mergeable`` is True only when the unit ends with clause punctuation, meaning the next
+    unit may be packed onto the same caption line. Everything else is a hard boundary: a
+    scene separator, sentence punctuation, the end of the alignment, or a cut where a run
+    without punctuation reached a caption limit. Closing punctuation is never cut off from
+    the text it closes, so a limit never leaves a caption that is only a bare "，".
+    """
     chars = data["characters"]
     starts = data["character_start_times_seconds"]
     ends = data["character_end_times_seconds"]
-    cues: list[dict[str, Any]] = []
-    text_parts: list[str] = []
-    cue_start: float | None = None
-    cue_end = 0.0
+    units: list[dict[str, Any]] = []
+    parts: list[str] = []
+    unit_start: float | None = None
+    unit_end = 0.0
+    closing: str | None = None  # boundary kind of the punctuation that already closed this unit
 
-    def flush() -> None:
-        nonlocal text_parts, cue_start, cue_end
-        text = "".join(text_parts).strip()
-        if text and cue_start is not None and cue_end > cue_start:
-            cues.append({"start_seconds": cue_start, "end_seconds": cue_end, "text": text})
-        text_parts = []
-        cue_start = None
-        cue_end = 0.0
+    def emit(mergeable: bool) -> None:
+        nonlocal parts, unit_start, unit_end, closing
+        text = "".join(parts).strip()
+        if text and unit_start is not None and unit_end > unit_start:
+            units.append({"start": unit_start, "end": unit_end, "text": text, "mergeable": mergeable})
+        parts = []
+        unit_start = None
+        unit_end = 0.0
+        closing = None
 
-    for character, start, end in zip(chars, starts, ends, strict=True):
-        if character in {"\n", "\\r"}:
-            flush()
+    last = len(chars) - 1
+    for index, (character, start, end) in enumerate(zip(chars, starts, ends, strict=True)):
+        if character in CAPTION_SEPARATORS:
+            emit(False)  # a scene separator is a hard boundary even after a clause
             continue
-        if cue_start is None:
-            cue_start = float(start)
-        text_parts.append(character)
-        cue_end = float(end)
-        current_text = "".join(text_parts)
-        if (
-            character in PUNCTUATION
-            or len(current_text) >= SRT_MAX_CHARS
-            or cue_end - cue_start >= SRT_MAX_SECONDS
+        start, end = float(start), float(end)
+        kind = _boundary_kind(
+            chars[index - 1] if index else None,
+            character,
+            chars[index + 1] if index < last else None,
+        )
+        if closing is not None:
+            if kind is None:
+                emit(closing == "clause")
+            else:
+                # Consecutive punctuation ("？！") stays with the clause it closes; the
+                # stronger boundary wins.
+                parts.append(character)
+                unit_end = end
+                closing = "sentence" if "sentence" in (closing, kind) else "clause"
+                continue
+        if parts and kind is None and (
+            len(parts) >= SRT_MAX_CHARS or end - unit_start > SRT_MAX_SECONDS
         ):
-            flush()
-    flush()
+            emit(False)
+        if unit_start is None:
+            unit_start = start
+        parts.append(character)
+        unit_end = end
+        if kind is not None:
+            closing = kind
+    emit(False)  # end of the alignment
+    return units
+
+
+def _fits_on_line(packed: dict[str, Any], unit: dict[str, Any]) -> bool:
+    """Whether the next clause still fits on the open caption line."""
+    return (
+        len(packed["text"]) + len(unit["text"]) <= SRT_MAX_CHARS
+        and unit["end"] - packed["start_seconds"] <= SRT_MAX_SECONDS
+    )
+
+
+def _caption_cues(alignment: dict[str, Any]) -> list[dict[str, Any]]:
+    """Pack clause units greedily into caption lines.
+
+    Sentence punctuation and scene separators always end a line; a clause unit joins the
+    open line only while both limits hold. Each line starts at the provider start of its
+    first character and ends at the provider end of its last one; nothing is shifted or
+    estimated.
+    """
+    cues: list[dict[str, Any]] = []
+    packed: dict[str, Any] | None = None
+    open_clause = False
+    for unit in _caption_units(alignment["alignment"]):
+        if packed is None or not (open_clause and _fits_on_line(packed, unit)):
+            if packed is not None:
+                cues.append(packed)
+            packed = {"start_seconds": unit["start"], "end_seconds": unit["end"], "text": unit["text"]}
+        else:
+            packed["end_seconds"] = unit["end"]
+            packed["text"] += unit["text"]
+        open_clause = unit["mergeable"]
+    if packed is not None:
+        cues.append(packed)
     return cues
 
 
+def _scene_markup(scene: dict[str, Any]) -> str:
+    """The scene's visual markup, or "" when it cannot be rendered (the default plan then stays generic)."""
+    try:
+        from .composition import _visual_markup  # local import: composition never imports the timeline at module level
+
+        return _visual_markup(scene)
+    except ValueError:
+        return ""
+
 
 def _default_animation_plan(scene: dict[str, Any]) -> list[dict[str, Any]]:
+    """The engine's own plan for a scene without one. It must always be animatable.
+
+    The target is chosen from the scene's real markup, not from the component name
+    alone: an ``AreaModel`` drawn with rectangles has no stroked path to "draw", so
+    a ``svg-paths`` default would match nothing and be rejected at compose time.
+    """
     component = scene.get("visual", {}).get("component", "ConceptCard")
     legacy = {"ConceptCard", "PlaceValue", "TenThousandGrid", "DailyCountCalendar", "Clock", "QuizPrompt", "SummaryCard"}
     if component in legacy:
         return []
+    markup = _scene_markup(scene)
     if component in {"AreaModel", "Triangle", "TriangleAngleSum", "Protractor", "Angle",
-                     "GeometryLine", "ParallelLines", "ArithmeticLongMultiplication"}:
+                     "GeometryLine", "ParallelLines", "ArithmeticLongMultiplication"} and re.search(
+        r"<(?:path|line|polygon|polyline)\b", markup
+    ):
         return [{"action": "draw", "target": "svg-paths", "offset_seconds": 0.35,
                  "duration_seconds": 0.7, "easing": "power2.out"}]
-    if component in {"BarChart", "MeanModel"}:
+    if component in {"BarChart", "MeanModel"} and re.search(r'class="(?:[^"]*\s)?bar(?:\s[^"]*)?"', markup):
         return [{"action": "reveal", "target": "chart-bars", "offset_seconds": 0.35,
                  "duration_seconds": 0.45, "params": {"stagger": 0.08}}]
     return [{"action": "reveal", "target": "visual", "offset_seconds": 0.3,
@@ -216,7 +317,10 @@ def build_timeline(
         raise PipelineError("cannot build timeline from invalid alignment: " + "; ".join(errors))
     if fps < 1 or fps > 120:
         raise PipelineError("fps must be between 1 and 120")
-    if hold_seconds < 0 or hold_seconds > 3:
+    if (
+        isinstance(hold_seconds, bool) or not isinstance(hold_seconds, (int, float))
+        or not math.isfinite(hold_seconds) or not 0 <= hold_seconds <= 3
+    ):
         raise PipelineError("hold_seconds must be between 0 and 3")
 
     data = alignment["alignment"]
@@ -254,16 +358,24 @@ def build_timeline(
         cursor = index + len(spoken_text)
 
     audio_duration = float(alignment.get("audio_duration_seconds") or max(ends) + hold_seconds)
+    # Picture rule (no blank frames): the first picture starts at 0.0 even when the first
+    # spoken character is later; every other picture starts at its own first spoken character
+    # and holds until the next picture starts. Provider character timestamps are never shifted;
+    # only the last picture is trimmed by the audio end.
     timeline_scenes = []
     for index, scene in enumerate(matches):
-        next_start = matches[index + 1]["start_seconds"] if index + 1 < len(matches) else audio_duration
-        end = min(max(scene["speech_end_seconds"] + hold_seconds, scene["start_seconds"] + 0.2), next_start)
-        if end <= scene["start_seconds"]:
+        start = 0.0 if index == 0 else scene["start_seconds"]
+        if index + 1 < len(matches):
+            end = matches[index + 1]["start_seconds"]
+        else:
+            end = min(scene["speech_end_seconds"] + hold_seconds, audio_duration)
+        if end <= start:
             raise PipelineError(f"scene {scene['scene_id']} has an invalid or zero-length time range")
         timeline_scenes.append({
             **scene,
+            "start_seconds": start,
             "end_seconds": end,
-            "duration_seconds": end - scene["start_seconds"],
+            "duration_seconds": end - start,
         })
 
     animation_events = _build_animation_events(scenes, timeline_scenes, starts)

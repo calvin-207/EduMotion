@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +24,128 @@ def _slug(value: str) -> str:
 
 def _fmt(value: float) -> str:
     return f"{float(value):.3f}".rstrip("0").rstrip(".")
+
+
+def _pause_badge(scene: dict[str, Any]) -> str:
+    """Reviewer-only marker for a scene-level ``pause_after_seconds`` (preview page only).
+
+    The field sits at the top level of the scene object and is numeric; when it is
+    absent or not positive nothing is rendered, so a storyboard without pauses
+    looks exactly as before.
+    """
+    pause = scene.get("pause_after_seconds")
+    if isinstance(pause, bool) or not isinstance(pause, (int, float)) or pause <= 0:
+        return ""
+    return f'<span class="pause-badge">本幕后停顿 {_fmt(pause)} 秒</span>'
+
+
+_ANIMATION_VERBS = {
+    "reveal": "淡入",
+    "highlight": "高亮",
+    "pulse": "点亮",
+    "draw": "描画",
+    "split": "拆开",
+    "merge": "合并",
+}
+_ANIMATION_TARGETS = {
+    "scene": "整幕画面",
+    "visual": "图示区域",
+    "title": "标题",
+    "display": "画面下方的结论文字",
+    "visual-items": "数位分组",
+    "grid-items": "100个大格",
+    "bar-items": "时间条",
+    "choice-items": "选项",
+    "list-items": "总结条目",
+    "formula": "图中的算式",
+    "svg-paths": "图形线条",
+    "area-parts": "面积图的两部分",
+    "chart-bars": "统计图的柱条",
+}
+# Built-in entrance of a scene without a plan, for the preview page. The first
+# group is animated by HyperFramesCompositionBuilder; every other component
+# receives the default plan of timeline._default_animation_plan. Keep these
+# sentences in step with those two places: the preview must describe what the
+# film really does.
+_BUILTIN_ENTRANCE_NOTES = {
+    "PlaceValue": "本幕开始0.35秒后，三个数位分组依次淡入（内置入场）",
+    "TenThousandGrid": "本幕开始后，100个大格由浅到深依次亮起，随后放大图中的小点依次出现（内置入场）",
+    "DailyCountCalendar": "本幕开始0.4秒后，十段时间条从左向右依次展开（内置入场）",
+    "Clock": "本幕开始0.35秒后，数字由小放大出现（内置入场）",
+    "QuizPrompt": "本幕开始0.5秒后，选项依次淡入（内置入场）",
+    "SummaryCard": "本幕开始0.4秒后，总结条目依次从左滑入（内置入场）",
+}
+
+
+def _number(value: Any, default: float) -> float:
+    """A plan number for display; anything unreadable falls back to ``default``."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return default
+    return float(value)
+
+
+def _describe_animation(plan: dict[str, Any]) -> str:
+    """One plan entry as a plain sentence for the reviewer.
+
+    ``旁白说到“每四个数位分成一级”时 → 依次高亮 数位分组（每个约0.6秒，依次相隔0.6秒）``
+    for a text-bound event, ``本幕开始0.35秒后 → 淡入 图中的算式（约0.6秒）`` for an offset
+    one. ``依次`` appears only when the plan sets a stagger; a plan without one is
+    described plainly even though the engine applies its small default stagger.
+    """
+    action = plan.get("action", "reveal")
+    target = plan.get("target", "visual")
+    params = plan.get("params", {})
+    params = params if isinstance(params, dict) else {}
+    verb = _ANIMATION_VERBS.get(action, str(action))
+    stagger = _number(params.get("stagger", 0), 0)
+    sequential = action in {"reveal", "highlight", "pulse", "draw"} and stagger > 0
+    if sequential:
+        verb = "依次" + verb
+    what = f"{verb} {_ANIMATION_TARGETS.get(target, str(target))}"
+    trigger = plan.get("trigger_text")
+    if trigger:
+        when = f"旁白说到“{trigger}”时"
+    else:
+        offset = _number(plan.get("offset_seconds", 0), 0)
+        when = "本幕一开始" if offset <= 0 else f"本幕开始{_fmt(offset)}秒后"
+    duration = _number(plan.get("duration_seconds", 0.4), 0.4)
+    # A sequential event takes duration + stagger x (elements - 1); the element
+    # count is not known here, so both numbers are stated for the reviewer.
+    pace = f"每个约{_fmt(duration)}秒，依次相隔{_fmt(stagger)}秒" if sequential else f"约{_fmt(duration)}秒"
+    return f"{when} → {what}（{pace}）"
+
+
+def _animation_notes(scene: dict[str, Any]) -> tuple[list[str], bool]:
+    """Plain-Chinese animation notes for one scene and whether it has its own plan.
+
+    The truthiness test mirrors ``has_custom_plan`` in the composition builder:
+    a scene with a (non-empty) plan gets no built-in entrance, so its notes are
+    the plan itself; any other scene is described by its built-in entrance.
+    """
+    plans = scene.get("animation_plan") or scene.get("visual", {}).get("animation_plan")
+    if plans:
+        return [_describe_animation(plan) for plan in plans if isinstance(plan, dict)], True
+    component = scene.get("visual", {}).get("component", "ConceptCard")
+    if component in _BUILTIN_ENTRANCE_NOTES:
+        return [_BUILTIN_ENTRANCE_NOTES[component]], False
+    # Same resolver as the timeline (it looks at the real markup), so the page describes
+    # the default the film really gets: an AreaModel drawn with rectangles has no line to draw.
+    from .timeline import _default_animation_plan  # local import: the timeline owns the default plan
+
+    resolved = {(plan.get("action"), plan.get("target")) for plan in _default_animation_plan(scene)}
+    if ("draw", "svg-paths") in resolved:
+        return ["本幕开始0.35秒后，图形线条像手绘一样依次描出（内置入场）"], False
+    if ("reveal", "chart-bars") in resolved:
+        return ["本幕开始0.35秒后，柱条依次淡入（内置入场）"], False
+    return ["本幕开始0.3秒后，图示区域淡入（内置入场）"], False
+
+
+def _animation_notes_markup(scene: dict[str, Any]) -> str:
+    """Static ``本幕动画`` block of the preview page (never rendered into the film)."""
+    notes, has_plan = _animation_notes(scene)
+    plan_note = '<p class="plan-note">本幕已指定动画计划，替代组件的内置入场。</p>' if has_plan else ""
+    items = "".join(f"<li>{_esc(note)}</li>" for note in notes)
+    return f'<section class="animation-notes"><h3>本幕动画</h3><ul>{items}</ul>{plan_note}</section>'
 
 
 def _visual_markup(scene: dict[str, Any]) -> str:
@@ -69,7 +192,11 @@ def _visual_markup(scene: dict[str, Any]) -> str:
         expected = {"groups": 100, "items_per_group": 100, "value_per_item": 10000, "total": 100000000}
         if any(props.get(key, value) != value for key, value in expected.items()):
             raise CompositionError("TenThousandGrid represents exactly one hundred million")
-        clusters = "".join('<div class="cluster">100万</div>' for _ in range(100))
+        # Each cell carries its meaning from the caption line below the grid
+        # ("每个大格代表100万，一共100个大格"); a 100-times repeated 14px label
+        # was unreadable on a phone. The `cluster` class stays: the stagger
+        # animation and the tests target it.
+        clusters = "".join('<div class="cluster"></div>' for _ in range(100))
         dots = "".join('<i class="mini-dot"></i>' for _ in range(100))
         return (
             '<div class="big-number-model"><div class="cluster-area">'
@@ -162,11 +289,12 @@ def build_storyboard_preview(
         cards.append(
             '<article class="scene-card">'
             f'<header><span class="scene-number">{index:02d}</span><div><h2>{_esc(scene.get("title", ""))}</h2>'
-            f'<p class="objective">{_esc(scene.get("learning_objective", ""))}</p></div></header>'
+            f'<p class="objective">{_esc(scene.get("learning_objective", ""))}</p></div>{_pause_badge(scene)}</header>'
             f'<div class="visual-stage">{_visual_markup(scene)}</div>'
             f'<p class="display-text">{_esc(narration.get("display_text", ""))}</p>'
             f'<details><summary>查看本幕旁白</summary><p class="spoken-text">{_esc(narration.get("spoken_text", ""))}</p></details>'
             f'<p class="visual-note">{_esc(visual.get("description", ""))}</p>'
+            f'{_animation_notes_markup(scene)}'
             '</article>'
         )
     tokens = style_tokens or {}
@@ -202,11 +330,16 @@ h1{font-size:calc(30px * var(--type-scale));margin:0 0 8px}
 .scene-card header{display:flex;align-items:center;gap:16px}
 .scene-number{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--panel-border);color:var(--primary);font-weight:900}
 h2{margin:0;font-size:calc(23px * var(--type-scale))}.objective{margin:4px 0 0;color:var(--muted)}
+.pause-badge{flex:none;margin-left:auto;padding:4px 12px;border:2px solid var(--accent);border-radius:10px;background:var(--panel);color:var(--ink);font-size:15px;font-weight:800;white-space:nowrap}
 .visual-stage{min-height:290px;margin:20px 0 12px;padding:24px;border-radius:var(--panel-radius);border:1px solid var(--panel-border);background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .display-text{font-size:calc(26px * var(--type-scale));font-weight:900;color:var(--primary);text-align:center}
 details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--primary)}
 .spoken-text{line-height:1.8;background:var(--panel-border);padding:14px;border-radius:var(--panel-radius)}
 .visual-note{font-size:14px;color:var(--muted)}
+.animation-notes{margin:12px 0 0;padding:12px 16px;border-left:3px solid var(--primary);background:var(--panel);border-radius:var(--panel-radius)}
+.animation-notes h3{margin:0 0 6px;font-size:15px;color:var(--primary)}
+.animation-notes ul{margin:0;padding-left:1.3em;line-height:1.75;font-size:15px}
+.animation-notes .plan-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .place-groups{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap}
 .number-group{min-width:150px;padding:18px;border-radius:var(--panel-radius);background:var(--panel-border);display:flex;flex-direction:column;gap:8px;text-align:center}
@@ -217,7 +350,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--prima
 .big-number-model{flex-direction:row;justify-content:center;gap:30px;flex-wrap:wrap}
 .cluster-area{display:flex;flex-direction:column;align-items:center;gap:12px}
 .cluster-grid{display:grid;grid-template-columns:repeat(10,minmax(32px,48px));gap:4px}
-.cluster{height:32px;border-radius:5px;background:var(--primary);color:white;display:grid;place-items:center;font-size:11px;font-weight:800}
+.cluster{height:32px;border-radius:5px;background:var(--primary)}
 .model-math{font-size:24px;font-weight:900}
 .zoom-panel{min-width:190px;padding:18px;border:2px solid var(--panel-border);border-radius:var(--panel-radius);background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:10px}
 .zoom-title{font-size:16px;font-weight:800;color:var(--muted)}
@@ -241,10 +374,14 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--prima
 .practice{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--panel-radius);box-shadow:var(--panel-shadow)}
 body[data-style-id="marker-sketch-v1"]{background-image:radial-gradient(rgba(38,54,74,.035) .6px,transparent .6px);background-size:6px 6px}
 body[data-style-id="marker-sketch-v1"] .scene-card{box-shadow:2px 3px 0 rgba(80,65,42,.08)}
-body[data-style-id="marker-sketch-v1"] .visual-stage{border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}
+body[data-style-id="marker-sketch-v1"] .visual-stage{border:2px solid var(--panel-border);box-shadow:2px 3px 0 rgba(80,65,42,.08)}
 body[data-style-id="marker-sketch-v1"] .visual-stage svg{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}
 body[data-style-id="marker-sketch-v1"] .visual-stage{border-radius:8px 12px 10px 9px}
 body[data-style-id="marker-sketch-v1"] .number-group,body[data-style-id="marker-sketch-v1"] .quiz-choice{background:var(--panel);border:2px solid var(--primary);border-radius:8px 11px 9px 10px;box-shadow:1px 2px 0 rgba(80,65,42,.08)}
+body[data-style-id="marker-sketch-v1"] .cluster{background:var(--panel);border:2px solid var(--primary);border-radius:4px 5px 4px 5px}
+body[data-style-id="marker-sketch-v1"] .time-bars i{background:var(--panel);border:2px solid var(--primary)}
+body[data-style-id="marker-sketch-v1"] .zoom-panel{border-color:var(--primary);border-radius:8px 12px 10px 9px;box-shadow:1px 2px 0 rgba(80,65,42,.08)}
+body[data-style-id="marker-sketch-v1"] .mini-grid{background:var(--panel);border:1.5px solid var(--panel-border)}
 body[data-style-id="marker-sketch-v1"] .scene-number{background:var(--panel);border:2px solid var(--primary)}
 body[data-style-id="marker-sketch-v1"] .display-text{text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
 body[data-style-id="marker-sketch-v1"] .spoken-text{background:var(--panel);border-left:3px solid var(--accent)}
@@ -257,7 +394,7 @@ body[data-style-id="chalkboard-v1"] .number-group{background:#2b5548}
 body[data-style-id="math-visualization-v1"]{background:#142337;color:#e1e8f5}
 body[data-style-id="math-visualization-v1"] .scene-card,body[data-style-id="math-visualization-v1"] .practice{background:#1b2f4a;border-color:#365074;color:#e1e8f5}
 body[data-style-id="math-visualization-v1"] .visual-stage{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}
-@media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{font-size:8px;height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
+@media(max-width:700px){body{padding:12px}.scene-card{padding:16px}.visual-stage{padding:12px}.cluster-grid{grid-template-columns:repeat(10,minmax(18px,1fr))}.cluster{height:24px}.number-digits{font-size:30px}.quiz-question{font-size:21px}.display-text{font-size:21px}}
 """.replace("__BG__", background).replace("__PRIMARY__", primary).replace("__ACCENT__", accent).replace("__INK__", ink).replace("__PANEL__", panel).replace("__BORDER__", panel_border).replace("__MUTED__", muted).replace("__RADIUS__", panel_radius).replace("__SHADOW__", panel_shadow).replace("__SCALE__", str(scale)).replace("__FONT__", font)
     learning_header = ""
     learning_footer = ""
@@ -281,7 +418,7 @@ body{padding:24px 16px}.scene-card[hidden],.practice[hidden]{display:none}
 .visual-stage{min-height:230px}.visual-stage svg{max-width:100%;height:auto}
 .cluster-area{max-width:100%}.cluster-grid{grid-template-columns:repeat(10,minmax(0,1fr));width:min(480px,100%)}
 .time-bars{grid-template-columns:repeat(10,minmax(0,1fr));width:min(480px,100%)}
-@media(max-width:700px){.number-group{min-width:84px;padding:10px}.number-digits{font-size:24px}.place-groups{gap:6px}.visual-stage{min-height:150px}.time-number,.clock-number{font-size:36px}.time-equation{font-size:20px}.cluster{font-size:8px}.model-math{font-size:18px}.scene-card h2{font-size:20px}.summary-card li{font-size:17px}.clock-result{font-size:24px}}
+@media(max-width:700px){.number-group{min-width:84px;padding:10px}.number-digits{font-size:24px}.place-groups{gap:6px}.visual-stage{min-height:150px}.time-number,.clock-number{font-size:36px}.time-equation{font-size:20px}.model-math{font-size:18px}.scene-card h2{font-size:20px}.summary-card li{font-size:17px}.clock-result{font-size:24px}.pause-badge{font-size:13px;padding:3px 8px}}
 """
     document = (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
@@ -304,6 +441,51 @@ class HyperFramesCompositionBuilder:
 
     HYPERFRAMES_VERSION = "0.10.13"
     GSAP_VERSION = "3.13.0"
+
+    # "objective" is deliberately absent: the film renders no learning
+    # objective, so an event that targets it fails loudly at compose time
+    # instead of animating nothing.
+    TARGET_SELECTORS = {
+        "scene": "",
+        "visual": ".visual-stage",
+        "title": "h1",
+        "display": ".display-text",
+        "visual-items": ".visual-stage .number-group",
+        "grid-items": ".visual-stage .cluster",
+        "bar-items": ".visual-stage .time-bars i",
+        "choice-items": ".visual-stage .quiz-choice",
+        "list-items": ".visual-stage .summary-card li",
+        "formula": ".visual-stage .model-math, .visual-stage .time-equation, .visual-stage .clock-number",
+        "svg-paths": ".visual-stage svg path, .visual-stage svg line, .visual-stage svg polygon, .visual-stage svg polyline",
+        "area-parts": ".visual-stage",
+        "chart-bars": ".visual-stage .bar",
+    }
+
+    @classmethod
+    def _target_present(cls, target: str, action: str, markup: str) -> bool:
+        """Whether the whitelist selector for ``target`` matches anything in ``markup``.
+
+        GSAP animates nothing when a selector matches no element and HyperFrames
+        reports no error, so a plan that targets, say, ``formula`` in a scene
+        without a formula would promise an animation the film never shows. The
+        test is derived from the same selector table the GSAP is generated from.
+        """
+        if target == "scene":
+            return True
+        classes: set[str] = set()
+        for value in re.findall(r'class="([^"]*)"', markup):
+            classes.update(value.split())
+        tags = set(re.findall(r"<([A-Za-z][A-Za-z0-9]*)", markup))
+        if action in {"split", "merge"}:
+            return {"area-part-left", "area-part-right"} <= classes
+        for alternative in cls.TARGET_SELECTORS[target].split(","):
+            tokens = alternative.split()
+            if tokens and all(
+                (token[1:] in classes) if token.startswith(".") else (token in tags)
+                for token in tokens
+            ):
+                return True
+        return False
 
     def build(
         self,
@@ -345,9 +527,12 @@ class HyperFramesCompositionBuilder:
         panel_radius = str(layout_tokens.get("panel_radius", "2.2vw"))
         panel_shadow = str(layout_tokens.get("panel_shadow", "0 1.2vw 3vw rgba(40,70,130,.10)"))
         type_scale = float(tokens.get("typography", {}).get("scale", 1.0))
-        if not re.fullmatch(r"[0-9]+(?:\\.[0-9]+)?(?:vw|px|rem)", panel_radius):
+        # Same validation as build_storyboard_preview. The patterns are raw strings:
+        # a decimal radius ("0.8vw") and a spaced shadow must pass, otherwise the
+        # style tokens were silently replaced by the math-lab defaults.
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?:vw|px|rem)", panel_radius):
             panel_radius = "2.2vw"
-        if not re.fullmatch(r"[A-Za-z0-9#(),.%\\s-]+", panel_shadow):
+        if not re.fullmatch(r"[A-Za-z0-9#(),.%\s-]+", panel_shadow):
             panel_shadow = "0 1.2vw 3vw rgba(40,70,130,.10)"
         if not 0.7 <= type_scale <= 1.5:
             type_scale = 1.0
@@ -402,15 +587,15 @@ class HyperFramesCompositionBuilder:
             if start < 0 or end <= start or end > duration + 0.25:
                 raise CompositionError(f"invalid scene timing for {scene_id}")
             title = scene.get("title", timed.get("title", ""))
-            objective = scene.get("learning_objective", "")
             display_text = scene.get("narration", {}).get("display_text", "")
+            # learning_objective is reviewer metadata: it stays on the storyboard
+            # preview page and is deliberately not rendered into the film.
             scene_documents[composition_id] = (
                 f'<section id="{element_id}" class="scene">'
                 f'<div class="scene-kicker">EDUMOTION · 第 {index:02d} 幕</div>'
                 f'<h1>{_esc(title)}</h1>'
                 f'<div class="visual-stage">{_visual_markup(scene)}</div>'
                 f'<div class="display-text">{_esc(display_text)}</div>'
-                f'<div class="objective">{_esc(objective)}</div>'
                 '</section>'
             )
             scene_markup.append(
@@ -462,22 +647,7 @@ class HyperFramesCompositionBuilder:
                 )
             scene_animation_lines[composition_id] = scene_lines
 
-        target_selectors = {
-            "scene": "",
-            "visual": ".visual-stage",
-            "title": "h1",
-            "display": ".display-text",
-            "objective": ".objective",
-            "visual-items": ".visual-stage .number-group",
-            "grid-items": ".visual-stage .cluster",
-            "bar-items": ".visual-stage .time-bars i",
-            "choice-items": ".visual-stage .quiz-choice",
-            "list-items": ".visual-stage .summary-card li",
-            "formula": ".visual-stage .model-math, .visual-stage .time-equation, .visual-stage .clock-number",
-            "svg-paths": ".visual-stage svg path, .visual-stage svg line, .visual-stage svg polygon, .visual-stage svg polyline",
-            "area-parts": ".visual-stage",
-            "chart-bars": ".visual-stage .bar",
-        }
+        target_selectors = self.TARGET_SELECTORS
         for event in timeline.get("animation_events", []):
             source_scene_id = str(event.get("scene_id"))
             element_id = scene_element_ids.get(source_scene_id)
@@ -489,7 +659,24 @@ class HyperFramesCompositionBuilder:
             action = event.get("action")
             if target not in target_selectors or action not in {"reveal", "highlight", "pulse", "draw", "split", "merge"}:
                 raise CompositionError("animation event has an unsupported target or action")
-            selector = f"#{element_id}" + (f" {target_selectors[target]}" if target_selectors[target] else "")
+            # Checked against the whole scene document, not only the component:
+            # every whitelist selector lives under .visual-stage, and the title
+            # and display targets live outside it.
+            if not self._target_present(target, action, scene_documents[composition_id]):
+                raise CompositionError(
+                    f"animation target {target} matches nothing in scene {source_scene_id}; "
+                    "the film would not show it"
+                )
+            # Every alternative of a multi-part selector ("formula", "svg-paths")
+            # gets the scene id: a bare ".visual-stage .time-equation" would also
+            # reach the same class in any other scene that shares the document.
+            if target_selectors[target]:
+                selector = ", ".join(
+                    f"#{element_id} {alternative.strip()}"
+                    for alternative in target_selectors[target].split(",")
+                )
+            else:
+                selector = f"#{element_id}"
             start = _fmt(float(event["start_seconds"]) - scene_start_times[source_scene_id])
             event_duration = _fmt(float(event["duration_seconds"]))
             easing = event.get("easing", "power2.out")
@@ -508,14 +695,31 @@ class HyperFramesCompositionBuilder:
                     f'{{opacity:1,y:0,duration:{event_duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
                 )
             elif action == "highlight":
+                # Amber halo plus a slight scale-up, then back to rest. Both tweens
+                # carry the stagger so every element holds for the whole duration and
+                # hands over to the next one; an un-staggered reset used to cut the
+                # later elements short and leave any element whose delay reached past
+                # the duration highlighted for the rest of the scene. The halo fades
+                # back to a zero drop-shadow rather than to "none": GSAP cannot
+                # interpolate a complex string to "none" and would switch the glow off
+                # in a single frame while the scale was still easing back.
+                release = _fmt(
+                    float(event["start_seconds"]) - scene_start_times[source_scene_id]
+                    + float(event["duration_seconds"])
+                )
                 scene_lines.append(
-                    f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",duration:{event_duration},ease:"{easing}"}},{start});'
-                    f'tl.to("{selector}",{{scale:1,filter:"none",duration:0.2,ease:"power1.out"}},{_fmt(float(event["start_seconds"])-scene_start_times[source_scene_id]+float(event["duration_seconds"]))});'
+                    f'tl.to("{selector}",{{scale:{_fmt(scale)},filter:"drop-shadow(0 0 14px {color})",'
+                    f'duration:{event_duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
+                    f'tl.to("{selector}",{{scale:1,filter:"drop-shadow(0 0 0px rgba(0,0,0,0))",'
+                    f'duration:0.2,stagger:{_fmt(stagger)},ease:"power1.out"}},{release});'
                 )
             elif action == "pulse":
+                # The from-state (slightly small and dim) is applied from the
+                # start of the scene, so a pulse on a grid reads as cells waiting
+                # to be lit; the stagger walks the light across them.
                 scene_lines.append(
                     f'tl.fromTo("{selector}",{{scale:0.88,opacity:0.55}},'
-                    f'{{scale:1,opacity:1,duration:{event_duration},ease:"{easing}"}},{start});'
+                    f'{{scale:1,opacity:1,duration:{event_duration},stagger:{_fmt(stagger)},ease:"{easing}"}},{start});'
                 )
             elif action == "draw":
                 scene_lines.append(
@@ -550,20 +754,42 @@ class HyperFramesCompositionBuilder:
             child_html = f'<template id="{composition_id}-template">{child_root}</template>'
             (compositions_dir / f"{composition_id}.html").write_text(child_html, encoding="utf-8")
 
+        # Each caption stays on screen until the next one starts, so punctuation
+        # pauses no longer blank the caption line. A caption never extends past
+        # the end of the scene it belongs to; the last one keeps its own end.
+        cues = [
+            cue for cue in timeline.get("captions", [])
+            if float(cue["end_seconds"]) > float(cue["start_seconds"])
+        ]
         caption_markup = []
-        for index, cue in enumerate(timeline.get("captions", []), start=1):
+        for index, cue in enumerate(cues, start=1):
             start = float(cue["start_seconds"])
             end = float(cue["end_seconds"])
-            if end <= start:
-                continue
+            if index < len(cues):
+                hold_until = float(cues[index]["start_seconds"])
+                scene_end = next(
+                    (offset + scene_durations[scene_id] for scene_id, offset in scene_start_times.items()
+                     if offset <= start < offset + scene_durations[scene_id]),
+                    None,
+                )
+                if scene_end is not None:
+                    hold_until = min(hold_until, scene_end)
+                end = max(end, hold_until)
             caption_id = f"caption-{index:04d}"
+            # Full-width clip for positioning; the inner span hugs the text so
+            # the caption box is only as wide as the line it shows. The clip
+            # itself only animates opacity (HyperFrames lint), the slide is on
+            # the child span.
             caption_markup.append(
                 f'<div id="{caption_id}" class="clip caption" data-start="{_fmt(start)}" '
-                f'data-duration="{_fmt(end - start)}" data-track-index="2">{_esc(cue["text"])}</div>'
+                f'data-duration="{_fmt(end - start)}" data-track-index="2">'
+                f'<span class="caption-text">{_esc(cue["text"])}</span></div>'
             )
             root_animation_lines.append(
-                f'tl.fromTo("#{caption_id}",{{opacity:0,y:12}},'
-                f'{{opacity:1,y:0,duration:0.12,ease:"power1.out"}},{_fmt(start)});'
+                f'tl.fromTo("#{caption_id}",{{opacity:0}},'
+                f'{{opacity:1,duration:0.12,ease:"power1.out"}},{_fmt(start)});'
+                f'tl.fromTo("#{caption_id} .caption-text",{{y:12}},'
+                f'{{y:0,duration:0.12,ease:"power1.out"}},{_fmt(start)});'
             )
 
         # HyperFrames derives render duration from the root GSAP timeline. Scene
@@ -583,40 +809,46 @@ class HyperFramesCompositionBuilder:
 <title>{_esc(storyboard.get("project_id", "EduMotion"))}</title>
 <style>
 {font_css}
+/* Layout: a scene is a flex column (kicker, title, visual stage, display
+   line). The stage takes all the height left between the title and the
+   display line (flex:1 1 0; min-height:0) instead of a fixed percentage, and
+   the bottom padding reserves the caption band. Component sizes are in vw/vh
+   so they scale with the frame at any 16:9 resolution. Nothing is clipped
+   with overflow:hidden: a component that does not fit shows up as a
+   HyperFrames check error rather than being silently cut. */
 :root{{--bg:{_esc(background)};--primary:{_esc(primary)};--accent:{_esc(accent)};--ink:{_esc(text_color)};--panel:{_esc(panel)};--panel-border:{_esc(panel_border)};--caption-bg:{_esc(caption_background)};--muted:{_esc(muted_text)};--panel-radius:{_esc(panel_radius)};--panel-shadow:{_esc(panel_shadow)};--type-scale:{_fmt(type_scale)};}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
 #root{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}}
  .scene-host{{position:absolute;inset:0;width:100%;height:100%}}
 .scene-composition{{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"{_esc(font_family)}",sans-serif}}
-.scene{{position:relative;width:100%;height:100%;padding:7.5% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}}
+.scene{{position:relative;width:100%;height:100%;padding:7vh 8% 18vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:1}}
  .scene-kicker{{font-size:1.6vw;letter-spacing:.16em;color:var(--primary);font-weight:800;margin-bottom:2.1vh}}
 h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;font-weight:850;letter-spacing:.02em}}
-.visual-stage{{width:88%;height:54%;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw;margin-bottom:2.4vh}}
-.display-text{{font-size:calc(2.8vw * var(--type-scale));line-height:1.35;font-weight:800;color:var(--primary);max-width:88%}}
-.objective{{position:absolute;bottom:4.5%;font-size:1.25vw;color:#66718a}}
+.visual-stage{{width:88%;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:var(--panel-radius);background:var(--panel);border:1px solid var(--panel-border);box-shadow:var(--panel-shadow);padding:2.2vw}}
+.display-text{{font-size:calc(2.8vw * var(--type-scale));line-height:1.35;font-weight:800;color:var(--primary);max-width:88%;margin-top:2.4vh}}
 .place-value,.big-number-model,.time-model,.quiz-card,.summary-card{{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh}}
 .place-groups{{display:flex;align-items:stretch;justify-content:center;gap:1vw}}
 .number-group{{min-width:10vw;padding:1vw 1.2vw;border-radius:1vw;background:var(--panel-border);display:flex;flex-direction:column;gap:.8vh}}
- .group-label{{font-size:1.6vw;color:#65728c;font-weight:700}}
+.group-label{{font-size:1.6vw;color:var(--muted);font-weight:700}}
 .number-digits{{font-size:3.6vw;letter-spacing:.12em;color:var(--primary);font-weight:900}}
 .number-meaning{{font-size:1.7vw;color:var(--ink);font-weight:750}}
- .visual-caption{{font-size:1.6vw;color:#66718a;margin-top:.5vh}}
+.visual-caption{{font-size:1.6vw;color:var(--muted);margin-top:.5vh}}
 .big-number-model{{flex-direction:row;justify-content:center;gap:2.5vw}}
 .cluster-area{{display:flex;flex-direction:column;align-items:center;gap:.8vh}}
 .cluster-grid{{display:grid;grid-template-columns:repeat(10,3.4vw);gap:.22vw}}
-.cluster{{height:1.55vw;border-radius:.28vw;background:linear-gradient(145deg,#4779e8,#2e5dc5);color:white;display:grid;place-items:center;font-size:.82vw;font-weight:800}}
+.cluster{{height:1.4vw;border-radius:.28vw;background:var(--primary)}}
 .model-math{{font-size:2vw;font-weight:900;color:var(--ink)}}
-.zoom-panel{{min-width:14vw;padding:1.2vw;border:2px solid #e5eaf5;border-radius:1vw;background:#fff;display:flex;flex-direction:column;align-items:center;gap:.8vh}}
- .zoom-title{{font-size:1.6vw;font-weight:800;color:#66718a}}
-.mini-grid{{display:grid;grid-template-columns:repeat(10,.42vw);gap:.13vw;padding:.5vw;background:#eef3ff;border-radius:.5vw}}
+.zoom-panel{{min-width:14vw;padding:1.2vw;border:2px solid var(--panel-border);border-radius:1vw;background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:.8vh}}
+.zoom-title{{font-size:1.6vw;font-weight:800;color:var(--muted)}}
+.mini-grid{{display:grid;grid-template-columns:repeat(10,.42vw);gap:.13vw;padding:.5vw;background:var(--panel-border);border-radius:.5vw}}
 .mini-dot{{width:.42vw;height:.42vw;border-radius:50%;background:var(--accent)}}
 .zoom-panel strong{{font-size:1.5vw;color:var(--primary)}}
- .zoom-panel span{{font-size:1.6vw;color:#66718a}}
+.zoom-panel span{{font-size:1.6vw;color:var(--muted)}}
 .time-number{{font-size:5vw;font-weight:900;color:var(--primary);line-height:1}}
 .time-number small{{font-size:1.8vw;margin-left:.5vw}}
 .time-bars{{display:grid;grid-template-columns:repeat(10,4.2vw);gap:.45vw}}
-.time-bars i{{height:2vw;border-radius:.35vw;background:linear-gradient(90deg,#356ae6,#83a4f5)}}
+.time-bars i{{height:2vw;border-radius:.35vw;background:var(--primary)}}
 .time-equation{{font-size:2.1vw;font-weight:850;color:var(--ink)}}
 .clock-model{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.8vw;color:var(--primary)}}
 .clock-number{{font-size:4.2vw;font-weight:900}}
@@ -626,11 +858,11 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 .quiz-label{{font-size:1.5vw;color:var(--primary);font-weight:900;letter-spacing:.12em}}
 .quiz-question{{font-size:2.4vw;line-height:1.35;font-weight:850;max-width:90%}}
 .quiz-choices{{display:flex;justify-content:center;gap:1.2vw;flex-wrap:wrap}}
-.quiz-choice{{padding:.8vw 1.5vw;border-radius:1vw;background:#edf2ff;color:var(--primary);font-size:1.6vw;font-weight:850}}
+.quiz-choice{{padding:.8vw 1.5vw;border-radius:1vw;background:var(--panel-border);color:var(--primary);font-size:1.6vw;font-weight:850}}
 .quiz-answer{{font-size:1.8vw;color:#16865c;font-weight:900}}
 .summary-card ol{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:1.1vh;text-align:left}}
 .summary-card li{{display:flex;align-items:center;gap:1vw;font-size:1.8vw;font-weight:800}}
-.summary-card li span{{display:grid;place-items:center;width:2.7vw;height:2.7vw;border-radius:50%;background:#edf2ff;color:var(--primary);font-size:1.2vw}}
+.summary-card li span{{display:grid;place-items:center;width:2.7vw;height:2.7vw;border-radius:50%;background:var(--panel-border);color:var(--primary);font-size:1.5vw}}
 .concept-visual{{display:flex;flex-direction:column;align-items:center;gap:1.5vh}}
 .concept-icon{{font-size:3vw;font-weight:900;color:var(--primary)}}
 [data-style-id="math-lab-v1"] .group-label{{color:#4B5A73!important}}
@@ -638,15 +870,22 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 [data-style-id="math-visualization-v1"] .group-label{{color:#E1E8F5!important}}
 [data-style-id="children-illustration-v1"] .group-label{{color:#5C4B53!important}}
 [data-style-id="chalkboard-v1"] .group-label{{color:#E1E9DF!important}}
-[data-style-id="marker-sketch-v1"] .visual-stage{{background:#fffdf7;border:2px solid #d8d0c0;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
+/* marker-sketch-v1: paper ground, dark grey-blue marker outlines, slightly
+   uneven corners, amber for the one emphasis per shot. Same language for every
+   component (number groups, quiz choices, grid cells, time bars, zoom panel)
+   and for the caption: a light paper note with a narrow amber bar, never a
+   full-width dark subtitle box. */
+[data-style-id="marker-sketch-v1"] .visual-stage{{background:var(--panel);border:2px solid var(--panel-border);border-radius:.65vw .9vw .7vw .8vw;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
 [data-style-id="marker-sketch-v1"] .visual-stage svg{{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 rgba(38,54,74,.10))}}
 [data-style-id="marker-sketch-v1"] .scene-kicker{{letter-spacing:.12em}}
-[data-style-id="marker-sketch-v1"] .number-group{{background:#fffdf7!important;border:2px solid #26364A;border-radius:.65vw .9vw .7vw .8vw;box-shadow:1px 2px 0 rgba(80,65,42,.08)}}
-[data-style-id="marker-sketch-v1"] .quiz-choice{{background:#fffdf7!important;border:2px solid #26364A;border-radius:.65vw .9vw .7vw .8vw;box-shadow:1px 2px 0 rgba(80,65,42,.08)}}
-[data-style-id="marker-sketch-v1"] .scene-number{{background:#fffdf7;border:2px solid #26364A}}
-[data-style-id="marker-sketch-v1"] .display-text{{text-decoration:underline wavy #E8B84B;text-decoration-thickness:2px;text-underline-offset:.3em}}
-[data-style-id="marker-sketch-v1"] .spoken-text{{background:#fffdf7;border-left:3px solid #E8B84B}}
-[data-style-id="marker-sketch-v1"] .summary-card li span{{background:#fffdf7;border:1.5px solid #26364A}}
+[data-style-id="marker-sketch-v1"] .number-group,[data-style-id="marker-sketch-v1"] .quiz-choice{{background:var(--panel);border:2px solid var(--primary);border-radius:.65vw .9vw .7vw .8vw;box-shadow:1px 2px 0 rgba(80,65,42,.08)}}
+[data-style-id="marker-sketch-v1"] .cluster{{background:var(--panel);border:2px solid var(--primary);border-radius:.28vw .4vw .3vw .36vw}}
+[data-style-id="marker-sketch-v1"] .time-bars i{{background:var(--panel);border:2px solid var(--primary)}}
+[data-style-id="marker-sketch-v1"] .zoom-panel{{border-color:var(--primary);border-radius:.65vw .9vw .7vw .8vw;box-shadow:1px 2px 0 rgba(80,65,42,.08)}}
+[data-style-id="marker-sketch-v1"] .mini-grid{{background:var(--panel);border:1.5px solid var(--panel-border)}}
+[data-style-id="marker-sketch-v1"] .display-text{{text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:.3em}}
+[data-style-id="marker-sketch-v1"] .summary-card li span{{background:var(--panel);border:1.5px solid var(--primary)}}
+[data-style-id="marker-sketch-v1"] .caption-text{{background:var(--panel);color:var(--ink);border:2px solid var(--panel-border);border-left:.45vw solid var(--accent);border-radius:.4vw .6vw .5vw .55vw;box-shadow:2px 3px 0 rgba(80,65,42,.08)}}
 [data-style-id="math-visualization-v1"] .visual-stage{{background:radial-gradient(circle at 50% 45%,#233a5a 0%,var(--panel) 72%);border-color:#365074}}
 [data-style-id="math-visualization-v1"] .visual-stage svg{{filter:drop-shadow(0 0 12px rgba(112,215,255,.18))}}
 [data-style-id="children-illustration-v1"] .visual-stage{{border-width:2px;border-radius:2.8vw}}
@@ -654,7 +893,8 @@ h1{{font-size:calc(4.1vw * var(--type-scale));line-height:1.15;margin:0 0 2.4vh;
 [data-style-id="chalkboard-v1"] .visual-stage{{background:repeating-linear-gradient(0deg,rgba(255,255,255,.018),rgba(255,255,255,.018) 1px,transparent 1px,transparent 5px),#21483d;border-color:#42685a;box-shadow:inset 0 0 28px rgba(0,0,0,.16)}}
 [data-style-id="chalkboard-v1"] .number-group{{background:#2b5548}}
 [data-style-id="chalkboard-v1"] .group-label,[data-style-id="chalkboard-v1"] .visual-caption{{color:#d5e3d7}}
-.caption{{position:absolute;left:12%;right:12%;bottom:8%;z-index:20;text-align:center;padding:1.2vh 2vw;border-radius:1vw;background:var(--caption-bg);color:#fff;font-size:2.1vw;line-height:1.35;font-weight:700;opacity:0}}
+.caption{{position:absolute;left:12%;right:12%;bottom:8%;z-index:20;text-align:center;opacity:0}}
+.caption-text{{display:inline-block;max-width:100%;padding:1.2vh 2vw;border-radius:1vw;background:var(--caption-bg);color:#fff;font-size:2.1vw;line-height:1.35;font-weight:700}}
 </style>
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>

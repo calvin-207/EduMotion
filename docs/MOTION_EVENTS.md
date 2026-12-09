@@ -4,7 +4,7 @@ Each storyboard scene may contain an `animation_plan` array. Every plan is resol
 
 Supported actions: `reveal`, `highlight`, `pulse`, `draw`, `split`, `merge`.
 
-Supported targets: `scene`, `visual`, `title`, `display`, `objective`, `visual-items`, `grid-items`, `bar-items`, `choice-items`, `list-items`, `formula`, `svg-paths`, `area-parts`, `chart-bars`.
+Supported targets: `scene`, `visual`, `title`, `display`, `visual-items`, `grid-items`, `bar-items`, `choice-items`, `list-items`, `formula`, `svg-paths`, `area-parts`, `chart-bars`. The film renders no learning objective, so `objective` is not a target; a plan that uses it fails at the timeline stage with `unsupported animation target`.
 
 Example:
 

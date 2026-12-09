@@ -9,9 +9,9 @@
 | review | 05_改稿.html, 05_审核意见.json | human approval; approved=true; blocking empty |
 | final_script | 06_定稿.md | explicit human approval |
 | storyboard | 07_分镜.json, 07_分镜预览.html, 07_分镜审核.json | schema validation and human approval before TTS |
-| voice | 08_旁白.mp3, 08_旁白原始对齐.json, 08_旁白分段/*.mp3, 08_旁白分段/*.json | per-scene cache, provider output, exact original-text alignment |
+| voice | 08_旁白.mp3, 08_旁白原始对齐.json, 08_旁白分段/*.mp3, 08_旁白分段/*.json | per-scene cache, scene-level pauses validated before any paid call, provider output, exact original-text alignment |
 | alignment | 08_旁白对齐.json | measured audio duration and monotonic timestamps |
-| timeline | 09_时间轴.json, 09_字幕.srt | timeline schema; scenes mapped to exact narration text; animation events anchored to character timestamps |
+| timeline | 09_时间轴.json, 09_字幕.srt | timeline schema; pictures contiguous from 0.0 to the audio end; scenes mapped to exact narration text; animation events anchored to character timestamps |
 | animation | 10_hyperframes/index.html, compositions/*.html, package.json, assets/voiceover.mp3, assets/fonts/* | HyperFrames root timeline plus one seekable subcomposition per shot; human preview approval |
 | render | 11_预览.mp4 | HyperFrames lint/check and render success |
 | inspection | 11_质检.json | ffprobe checks pass; status needs_human_review |
@@ -28,6 +28,16 @@ A changed artifact must invalidate its stage and every downstream stage. Do not 
 ## Timeline truth
 
 Provider-returned character timestamps are authoritative. Do not estimate word timing from character count or storyboard estimates. EduMotion maps each scene's exact spoken text into the original-text alignment and fails closed if the text cannot be found. Captions are derived from those timestamps.
+
+Captions are cut by clause packing, not at every punctuation mark. Sentence punctuation (。！？!?； and a `.` outside a number) and the separators between scenes always end a caption. Clause punctuation (，、： and `,` `;` `:` outside a number) is only a mergeable boundary: clauses are packed greedily onto one line while the line stays within 18 characters and 4.5 s. A run without punctuation is cut at those same limits, and a `.` or `,` inside a number (`3.17`, `1,000`) never breaks a line. Each caption starts at the provider start of its first character and ends at the provider end of its last one; no timestamp is shifted or estimated.
+
+Scene pictures never leave a blank frame. Only picture boundaries are derived; the timestamps underneath keep the provider's values:
+
+- The first picture starts at 0.0 even when the first spoken character starts later.
+- Every other picture starts at its own first spoken character and holds until the next picture starts, so the picture that precedes a scene covers any silence after its speech: an explicit `pause_after_seconds` or provider leading/trailing silence.
+- Only the last picture is trimmed: it holds `hold_seconds` (default 0.6) after its speech ends and stops at the measured audio duration.
+
+A scene may declare `pause_after_seconds` (0 to 8) in the storyboard: silence merged into the narration after that scene instead of the default 0.12 s inter-scene gap. Nothing is inserted after the final scene. See the voice stage in the provider contracts.
 
 ## Animation event timing
 

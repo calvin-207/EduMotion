@@ -238,10 +238,16 @@ def create_timeline(project: Path, fps: int = typer.Option(30, min=1, max=120)):
 
 
 @app.command("storyboard-preview")
-def storyboard_preview(project: Path):
+def storyboard_preview(
+    project: Path,
+    style_id: str | None = typer.Option(None, help="Visual style profile; defaults to 01_任务.json style_id, matching compose."),
+):
     _require_running(project, "storyboard")
     storyboard = _read_json(project / "07_分镜.json")
-    tokens = _read_json(_style_tokens_path())
+    task = _read_json(project / "01_任务.json")
+    # The approval page must show the same style the composition will use,
+    # otherwise a human approves a look that the render never produces.
+    tokens = _read_json(_style_tokens_path(style_id or task.get("style_id") or "math-lab-v1"))
     preview_path = build_storyboard_preview(
         storyboard, project / "07_分镜预览.html", style_tokens=tokens
     )
@@ -327,9 +333,11 @@ def render(
     runner = HyperFramesRunner()
     try:
         checks = runner.lint_and_check(project / "10_hyperframes")
+        # The runner rebases a relative --output onto the composition directory, which
+        # would bury the MP4 under 10_hyperframes/ whenever PROJECT is given relatively.
         result = runner.render(
             project / "10_hyperframes",
-            project / "11_预览.mp4",
+            (project / "11_预览.mp4").resolve(),
             fps=int(timeline.get("fps", 30)),
             quality=quality,
         )

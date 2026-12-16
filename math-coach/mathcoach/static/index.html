@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MathCoach · 数学教练</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          <span class="mark">∑</span>
+          <div>MathCoach<small>高考数学私人教练</small></div>
+        </div>
+        <nav>
+          <button data-page="overview" class="active">学习总览</button
+          ><button data-page="map">知识图谱</button
+          ><button data-page="diagnosis">错题诊断</button
+          ><button data-page="training">个性化训练</button
+          ><button data-page="teacher">教研工作台</button>
+        </nav>
+        <div class="aside-foot">
+          <span id="modelStatus">检查模型配置…</span
+          ><small>本机版 · 单教师工作台</small>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <p class="eyebrow">学生工作台</p>
+            <h1 id="pageTitle">学习总览</h1>
+          </div>
+          <div class="student">
+            <label for="studentSelect">当前学生</label
+            ><select id="studentSelect">
+              <option value="">选择学生</option></select
+            ><button id="newStudent" class="secondary">新增学生</button>
+          </div>
+        </header>
+        <div id="message" role="status" aria-live="polite"></div>
+        <section id="overview" class="page">
+          <div class="intro">
+            <div>
+              <p id="heroLabel">高考数学 · 自适应训练</p>
+              <h2 id="heroTitle">先找出卡在哪里</h2>
+              <span id="heroSubtitle"
+                >从一道错题出发，沿知识图谱验证前置能力。</span
+              >
+              <div class="actions">
+                <button id="heroAction">体验一次诊断</button
+                ><button class="ghost" data-open="map">浏览知识图谱</button>
+              </div>
+            </div>
+            <div class="plot" aria-hidden="true">
+              <canvas id="plot" width="630" height="390"></canvas>
+            </div>
+          </div>
+          <div class="stats">
+            <div>
+              <small>训练目标</small><strong id="activeCount">—</strong>
+            </div>
+            <div>
+              <small>无提示通过</small><strong id="passCount">—</strong>
+            </div>
+            <div><small>待复测</small><strong id="reviewCount">—</strong></div>
+          </div>
+          <div class="section-head">
+            <h2>训练路径</h2>
+            <button class="secondary" data-open="training">开始练习</button>
+          </div>
+          <div id="plans"></div>
+          <div class="section-head">
+            <h2>专题训练</h2>
+            <span class="muted">每个专题含 6 个阶段</span>
+          </div>
+          <div id="catalog" class="cards"></div>
+        </section>
+        <section id="map" class="page hidden">
+          <div class="panel">
+            <div class="section-head">
+              <h2>查找知识点</h2>
+              <small id="mapMeta"></small>
+            </div>
+            <div class="actions">
+              <input
+                id="topicSearch"
+                placeholder="输入知识点、章节或编号"
+                aria-label="搜索知识点"
+              />
+              <select id="topicScope" aria-label="筛选来源">
+                <option value="all">全部知识点</option>
+                <option value="native">自编诊断库</option>
+              </select>
+            </div>
+            <div class="map-layout">
+              <div class="topic-list" id="topicList"></div>
+              <div id="topicDetail"></div>
+            </div>
+            <div class="muted" id="credit"></div>
+          </div>
+          <div id="probe"></div>
+          <div id="probeHistory"></div>
+        </section>
+        <section id="diagnosis" class="page hidden">
+          <div class="panel">
+            <h2>还原学生错题</h2>
+            <p class="muted">
+              可提交题目和原始草稿。启用模型后，题目与作答会发往配置的模型服务，请先去除个人信息。如没有草稿，系统不会虚构错因。
+            </p>
+            <form id="diagnosisForm">
+              <label
+                >题目<textarea
+                  required
+                  name="problem"
+                  rows="5"
+                  placeholder="输入完整题目及条件"
+                ></textarea></label
+              ><label
+                >学生原始作答<textarea
+                  name="attempt"
+                  rows="5"
+                  placeholder="粘贴原始步骤（可留空）"
+                ></textarea>
+              </label>
+              <div class="actions">
+                <button type="submit">分析错题</button
+                ><button type="button" id="example" class="secondary">
+                  载入示例
+                </button>
+              </div>
+            </form>
+          </div>
+          <div id="diagnosisResult"></div>
+          <div class="panel">
+            <h2>历史诊断</h2>
+            <div id="diagnosisHistory" class="muted">暂无记录</div>
+          </div>
+        </section>
+        <section id="training" class="page hidden">
+          <div class="panel">
+            <h2>训练任务</h2>
+            <p class="muted">
+              教师选择目标后，从诊断开始。系统根据短答与关键量、提示依赖和复测结果动态决定下一题。
+            </p>
+            <form id="planForm" class="actions">
+              <select
+                id="targetSelect"
+                aria-label="选择训练知识路径"
+                required
+              ></select
+              ><button type="submit">添加训练目标</button>
+            </form>
+            <div id="trainingPlans"></div>
+          </div>
+          <div id="task" class="panel hidden"></div>
+          <div id="feedback"></div>
+        </section>
+        <section id="teacher" class="page hidden">
+          <div class="panel">
+            <h2>原创综合题草案</h2>
+            <p class="muted">
+              需配置模型。生成后仅作为待教师审核的草案，不自动进入正式训练题库。
+            </p>
+            <form id="draftForm">
+              <label>知识路径<select id="draftTarget" required></select></label
+              ><label
+                >具体命题需求<textarea
+                  name="instruction"
+                  rows="3"
+                  placeholder="例如：训练知识连接，避免单纯改数字"
+                ></textarea></label
+              ><button type="submit">生成教师草案</button>
+            </form>
+          </div>
+          <div id="draftResult"></div>
+          <div id="draftList"></div>
+          <div id="reviewList"></div>
+          <div class="panel">
+            <h2>工程接口与边界</h2>
+            <p>
+              当前为本地单教师原型，不提供身份认证，不适合公网部署或存放真实身份信息。短答自动评分不等价于过程证明评价，模型诊断也需要教师审核。
+            </p>
+            <a href="/docs" target="_blank" rel="noopener"
+              >查看 OpenAPI 接口文档</a
+            >
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="studentDialog">
+      <form id="studentForm">
+        <h2>新增学生</h2>
+        <label
+          >昵称（不用真实姓名）<input
+            name="name"
+            required
+            maxlength="60" /></label
+        ><label
+          >年级<select name="grade">
+            <option>高一</option>
+            <option selected>高二</option>
+            <option>高三</option>
+          </select></label
+        ><label
+          >学习目标<input
+            name="goal"
+            maxlength="200"
+            placeholder="例如：强化函数综合应用"
+        /></label>
+        <div class="actions">
+          <button type="submit">创建</button
+          ><button type="button" class="secondary" id="cancelStudent">
+            取消
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script src="/assets/app.js" defer></script>
+    <script src="/assets/graph.js" defer></script>
+  </body>
+</html>

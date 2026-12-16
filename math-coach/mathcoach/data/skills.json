@@ -1,0 +1,506 @@
+[
+  {
+    "id": "quadratic.expand",
+    "name": "完全平方展开",
+    "track": "quadratic",
+    "requires": [],
+    "criterion": "能由中间项还原平方结构",
+    "probes": [
+      [
+        "(x+3)² 展开后，x 的系数是多少？",
+        "6"
+      ],
+      [
+        "(x−5)² 中 x 的系数是多少？",
+        "-10"
+      ]
+    ],
+    "explain": "(x+a)²=x²+2ax+a²，交叉项要算两次。"
+  },
+  {
+    "id": "quadratic.square",
+    "name": "配方与顶点",
+    "track": "quadratic",
+    "requires": [
+      "quadratic.expand"
+    ],
+    "criterion": "能把二次式写成顶点式",
+    "probes": [
+      [
+        "x²−8x+1=(x−4)²+k，k 是多少？",
+        "-15"
+      ],
+      [
+        "x²+6x+2=(x+3)²+k，求 k。",
+        "-7"
+      ]
+    ],
+    "explain": "补上一次项系数一半的平方，再减去同一个量。"
+  },
+  {
+    "id": "quadratic.range",
+    "name": "区间最值",
+    "track": "quadratic",
+    "requires": [
+      "quadratic.square"
+    ],
+    "criterion": "能先判断顶点是否落在定义域内",
+    "probes": [
+      [
+        "(x−2)²+3 在 [4,7] 上的最小值是多少？",
+        "7"
+      ],
+      [
+        "(x+1)²−2 在 [−4,−3] 上的最小值是多少？",
+        "2"
+      ]
+    ],
+    "explain": "将顶点与区间比较。开口向上且顶点在区间外时，离顶点最近的端点取最小值。"
+  },
+  {
+    "id": "quadratic.bound",
+    "name": "恒成立与参数上界",
+    "track": "quadratic",
+    "requires": [
+      "quadratic.range"
+    ],
+    "criterion": "能把对所有自变量成立化为最值约束",
+    "probes": [
+      [
+        "若 x²+4≥a 对每个实数 x 成立，a 最大是多少？",
+        "4"
+      ],
+      [
+        "若 x²−2x+6≥b 恒成立，求 b 的最大值。",
+        "5"
+      ]
+    ],
+    "explain": "对所有 x 成立时，常数不能超过函数下确界。此处最小值可取到。"
+  },
+  {
+    "id": "derivative.power",
+    "name": "幂函数求导",
+    "track": "derivative",
+    "requires": [],
+    "criterion": "能用幂函数求导公式求指定点斜率",
+    "probes": [
+      [
+        "f(x)=x³，求 f′(2)。",
+        "12"
+      ],
+      [
+        "f(x)=x⁴，求 f′(−1)。",
+        "-4"
+      ]
+    ],
+    "explain": "对正整数 n，xⁿ 的导数是 n 乘 x 的 n−1 次方，再代入指定点。"
+  },
+  {
+    "id": "derivative.zero",
+    "name": "导数零点",
+    "track": "derivative",
+    "requires": [
+      "derivative.power"
+    ],
+    "criterion": "能求导并筛选区间内的零点",
+    "probes": [
+      [
+        "f(x)=x²−8x，求导数为零处的 x。",
+        "4"
+      ],
+      [
+        "f(x)=x³−12x，求正的导数零点。",
+        "2"
+      ]
+    ],
+    "explain": "求导再解 f′(x)=0，同时保留题目规定范围内的根。"
+  },
+  {
+    "id": "derivative.sign",
+    "name": "导数符号与单调性",
+    "track": "derivative",
+    "requires": [
+      "derivative.zero"
+    ],
+    "criterion": "能利用导数在区间上的符号判断增减",
+    "probes": [
+      [
+        "已知 f′(x)=x−3，在 (0,2) 上 f 递增填 1，递减填 −1。",
+        "-1"
+      ],
+      [
+        "f′(x)=x²−4，在 (3,4) 上 f 递增填 1，递减填 −1。",
+        "1"
+      ]
+    ],
+    "explain": "区间内导数恒正则函数递增，恒负则递减。孤立零点本身不足以判断极值。"
+  },
+  {
+    "id": "derivative.extreme",
+    "name": "闭区间极值与最值",
+    "track": "derivative",
+    "requires": [
+      "derivative.sign"
+    ],
+    "criterion": "能把区间端点和驻点的函数值一起比较",
+    "probes": [
+      [
+        "f(x)=x³−3x 在 [0,3] 上的最大值是多少？",
+        "18"
+      ],
+      [
+        "f(x)=x³−12x 在 [0,3] 上最小值是多少？",
+        "-16"
+      ]
+    ],
+    "explain": "区间内可导的多项式只需要比较端点及区间内部驻点的函数值，驻点未必是最大值点。"
+  },
+  {
+    "id": "probability.count",
+    "name": "无序抽样计数",
+    "track": "probability",
+    "requires": [],
+    "criterion": "能从有序结果转换为无序结果",
+    "probes": [
+      [
+        "从 5 名同学中选 2 人，不计顺序共几种？",
+        "10"
+      ],
+      [
+        "8 人中无序选 2 人共几种？",
+        "28"
+      ]
+    ],
+    "explain": "先后选人有 n(n−1) 种，每一无序对被算两次，要除以 2。"
+  },
+  {
+    "id": "probability.ratio",
+    "name": "等可能样本空间",
+    "track": "probability",
+    "requires": [
+      "probability.count"
+    ],
+    "criterion": "能用有利样本点数与总数求概率",
+    "probes": [
+      [
+        "从编号 1 至 4 的球中等可能无序抽两个，含编号 1 的概率是多少？",
+        "1/2"
+      ],
+      [
+        "从编号 1 至 5 中等可能无序抽两个，含 2 的概率是多少？",
+        "2/5"
+      ]
+    ],
+    "explain": "抽两球时，包含指定球的选法有 n−1 种，所有选法有 n(n−1)/2 种。"
+  },
+  {
+    "id": "probability.conditional",
+    "name": "条件概率与样本空间缩减",
+    "track": "probability",
+    "requires": [
+      "probability.ratio"
+    ],
+    "criterion": "能把分母换成满足条件的结果数",
+    "probes": [
+      [
+        "投一枚公平骰子，已知为偶数，点数大于 3 的概率是多少？",
+        "2/3"
+      ],
+      [
+        "在 1 到 8 中等可能选一个整数，已知其大于 4，选到 6 的概率是多少？",
+        "1/4"
+      ]
+    ],
+    "explain": "已知条件会缩小样本空间，分母只保留符合条件的结果数。"
+  },
+  {
+    "id": "vector.coords",
+    "name": "向量坐标差",
+    "track": "vector",
+    "requires": [],
+    "criterion": "能按终点减起点写坐标",
+    "probes": [
+      [
+        "A(−1,2)，B(3,0)，向量 AB 的横坐标为多少？",
+        "4"
+      ],
+      [
+        "A(2,5)，B(4,−1)，向量 AB 的纵坐标为多少？",
+        "-6"
+      ]
+    ],
+    "explain": "向量 AB 对应位移，坐标由 B 的坐标减 A 的坐标得到。"
+  },
+  {
+    "id": "vector.dot",
+    "name": "平面向量数量积",
+    "track": "vector",
+    "requires": [
+      "vector.coords"
+    ],
+    "criterion": "能计算对应分量乘积之和",
+    "probes": [
+      [
+        "(1,−2) 与 (3,4) 的数量积是多少？",
+        "-5"
+      ],
+      [
+        "(2,3) 与 (−4,2) 的数量积是多少？",
+        "-2"
+      ]
+    ],
+    "explain": "数量积是对应坐标乘积的和，结果为实数。"
+  },
+  {
+    "id": "vector.length",
+    "name": "向量长度平方与最值",
+    "track": "vector",
+    "requires": [
+      "vector.dot",
+      "quadratic.square"
+    ],
+    "criterion": "会将几何距离的平方转成二次函数",
+    "probes": [
+      [
+        "点 P(t,2) 到点 (3,−1) 的距离平方最小值是多少？",
+        "9"
+      ],
+      [
+        "点 P(4,t) 到点 (−1,6) 的距离平方最小值是多少？",
+        "25"
+      ]
+    ],
+    "explain": "向量与自身的数量积等于长度平方，可变的平方项取零时距离最小。"
+  },
+  {
+    "id": "sequence.diff",
+    "name": "项差与公差",
+    "track": "sequence",
+    "requires": [],
+    "criterion": "能根据序号间隔计算公差",
+    "probes": [
+      [
+        "等差数列第 2 项为 3，第 5 项为 15，公差是多少？",
+        "4"
+      ],
+      [
+        "等差数列第 3 项为 7，第 7 项为 −1，公差是多少？",
+        "-2"
+      ]
+    ],
+    "explain": "两项之差等于序号差乘公差。"
+  },
+  {
+    "id": "sequence.term",
+    "name": "等差数列通项",
+    "track": "sequence",
+    "requires": [
+      "sequence.diff"
+    ],
+    "criterion": "能识别从首项起的步数",
+    "probes": [
+      [
+        "等差数列首项 5，公差 −2，第 6 项是多少？",
+        "-5"
+      ],
+      [
+        "等差数列首项 1，公差 4，第 8 项是多少？",
+        "29"
+      ]
+    ],
+    "explain": "从首项走到第 n 项共走 n−1 步。"
+  },
+  {
+    "id": "sequence.sum",
+    "name": "等差数列求和",
+    "track": "sequence",
+    "requires": [
+      "sequence.term"
+    ],
+    "criterion": "能由首项与末项确定总和",
+    "probes": [
+      [
+        "等差数列首项 3，第 8 项 17，前 8 项和是多少？",
+        "80"
+      ],
+      [
+        "等差数列首项 −3，第 5 项 9，前 5 项和是多少？",
+        "15"
+      ]
+    ],
+    "explain": "把数列倒序写一遍相加，每对的和都等于首项加末项，总和再除以 2。"
+  },
+  {
+    "id": "circle.radius",
+    "name": "圆的标准方程",
+    "track": "circle",
+    "requires": [],
+    "criterion": "能区分半径和半径平方",
+    "probes": [
+      [
+        "圆 (x−1)²+y²=49 的半径是多少？",
+        "7"
+      ],
+      [
+        "圆 x²+(y+2)²=81 的半径是多少？",
+        "9"
+      ]
+    ],
+    "explain": "标准方程右侧为半径的平方，半径取正值。"
+  },
+  {
+    "id": "circle.distance",
+    "name": "圆心到直线的距离",
+    "track": "circle",
+    "requires": [],
+    "criterion": "能从直线方程求垂距",
+    "probes": [
+      [
+        "点 (1,2) 到直线 y=−3 的距离是多少？",
+        "5"
+      ],
+      [
+        "原点到 3x+4y=30 的距离是多少？",
+        "6"
+      ]
+    ],
+    "explain": "把点坐标代入直线一般式，取绝对值再除以法向量的长度。"
+  },
+  {
+    "id": "circle.chord",
+    "name": "垂径定理与弦长",
+    "track": "circle",
+    "requires": [
+      "circle.distance",
+      "circle.radius"
+    ],
+    "criterion": "能由垂距和半径求整条弦长",
+    "probes": [
+      [
+        "半径 5，圆心到弦的距离为 4，弦长是多少？",
+        "6"
+      ],
+      [
+        "半径 13，弦到圆心的距离为 5，弦长是多少？",
+        "24"
+      ]
+    ],
+    "explain": "圆心垂线平分弦。半弦长为半径平方减垂距平方的算术平方根。"
+  },
+  {
+    "id": "trig.sign",
+    "name": "象限与三角函数符号",
+    "track": "trig",
+    "requires": [],
+    "criterion": "能判断指定象限的符号",
+    "probes": [
+      [
+        "第二象限角的余弦为正填 1，为负填 −1。",
+        "-1"
+      ],
+      [
+        "第四象限角的正弦为正填 1，为负填 −1。",
+        "-1"
+      ]
+    ],
+    "explain": "单位圆上横坐标对应余弦，纵坐标对应正弦。"
+  },
+  {
+    "id": "trig.identity",
+    "name": "同角平方关系",
+    "track": "trig",
+    "requires": [
+      "trig.sign"
+    ],
+    "criterion": "能结合象限确定开平方的符号",
+    "probes": [
+      [
+        "sin α=3/5，α 为第二象限角，cos α 是多少？",
+        "-4/5"
+      ],
+      [
+        "cos α=5/13，α 为第四象限角，sin α 是多少？",
+        "-12/13"
+      ]
+    ],
+    "explain": "用正弦与余弦平方和为 1 求绝对值，再按象限选正负号。"
+  },
+  {
+    "id": "trig.double",
+    "name": "二倍角与恒等变换",
+    "track": "trig",
+    "requires": [
+      "trig.identity"
+    ],
+    "criterion": "能识别平方展开中的二倍角",
+    "probes": [
+      [
+        "若 sin α cos α=−1/4，求 sin 2α。",
+        "-1/2"
+      ],
+      [
+        "若 sin 2α=1/3，求 (sin α+cos α)²。",
+        "4/3"
+      ]
+    ],
+    "explain": "平方展开的交叉项 2sin α cos α 等于 sin 2α。"
+  },
+  {
+    "id": "log.domain",
+    "name": "对数真数条件",
+    "track": "log",
+    "requires": [],
+    "criterion": "能写出真数的严格正值条件",
+    "probes": [
+      [
+        "log₂(x−5) 的定义域是 x>c，求 c。",
+        "5"
+      ],
+      [
+        "log₃(8−2x) 的定义域是 x<c，求 c。",
+        "4"
+      ]
+    ],
+    "explain": "每一个对数的真数都必须严格大于 0。"
+  },
+  {
+    "id": "log.rule",
+    "name": "同底对数合并",
+    "track": "log",
+    "requires": [
+      "log.domain"
+    ],
+    "criterion": "能用乘积的对数化简和式",
+    "probes": [
+      [
+        "log₂3+log₂(8/3) 等于多少？",
+        "3"
+      ],
+      [
+        "log₃18−log₃2 等于多少？",
+        "2"
+      ]
+    ],
+    "explain": "同底对数相加对应真数相乘，相减对应相除，原真数均要为正。"
+  },
+  {
+    "id": "log.check",
+    "name": "对数方程验根",
+    "track": "log",
+    "requires": [
+      "log.rule"
+    ],
+    "criterion": "能回代原始定义域排除增根",
+    "probes": [
+      [
+        "方程 log₂(x−1)+log₂(x+1)=3 的解是多少？",
+        "3"
+      ],
+      [
+        "方程 log₃(x−2)+log₃(x+2)=1 的有效解的平方是多少？",
+        "7"
+      ]
+    ],
+    "explain": "先记下两个真数同时为正的范围，合并对数化为乘积后，只保留满足原定义域的根。"
+  }
+]

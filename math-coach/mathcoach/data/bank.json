@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "quadratic-diagnostic-1",
+    "target": "quadratic",
+    "stage": "diagnostic",
+    "stem": "函数 f(x)=(x−2)²+3，x 为任意实数。求最小值，并写出取得最小值的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "3"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "平方项的最小值是多少？",
+      "令括号内等于 0。"
+    ],
+    "solution": "平方项非负，在 x=2 时取 0，故最小值为 3。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "quadratic-diagnostic-2",
+    "target": "quadratic",
+    "stage": "diagnostic",
+    "stem": "函数 f(x)=(x−3)²+2，x 为任意实数。求最小值，并写出取得最小值的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "2"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "平方项的最小值是多少？",
+      "令括号内等于 0。"
+    ],
+    "solution": "平方项非负，在 x=3 时取 0，故最小值为 2。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "quadratic-repair-1",
+    "target": "quadratic",
+    "stage": "repair",
+    "stem": "函数 f(x)=(x−1)²+4，x 为任意实数。求最小值，并写出取得最小值的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "4"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "1"
+    ],
+    "hints": [
+      "平方项的最小值是多少？",
+      "令括号内等于 0。"
+    ],
+    "solution": "平方项非负，在 x=1 时取 0，故最小值为 4。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "quadratic-repair-2",
+    "target": "quadratic",
+    "stage": "repair",
+    "stem": "函数 f(x)=(x+2)²+1，x 为任意实数。求最小值，并写出取得最小值的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "1"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "-2"
+    ],
+    "hints": [
+      "平方项的最小值是多少？",
+      "令括号内等于 0。"
+    ],
+    "solution": "平方项非负，在 x=-2 时取 0，故最小值为 1。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "quadratic-independent-1",
+    "target": "quadratic",
+    "stage": "independent",
+    "stem": "函数 f(x)=(x−4)²−2，x 为任意实数。求最小值，并写出取得最小值的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "-2"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "4"
+    ],
+    "hints": [
+      "平方项的最小值是多少？",
+      "令括号内等于 0。"
+    ],
+    "solution": "平方项非负，在 x=4 时取 0，故最小值为 -2。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "quadratic-independent-2",
+    "target": "quadratic",
+    "stage": "independent",
+    "stem": "函数 f(x)=(x+3)²+5，x 为任意实数。求最小值，并写出取得最小值的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "5"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "-3"
+    ],
+    "hints": [
+      "平方项的最小值是多少？",
+      "令括号内等于 0。"
+    ],
+    "solution": "平方项非负，在 x=-3 时取 0，故最小值为 5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "quadratic-connection-1",
+    "target": "quadratic",
+    "stage": "connection",
+    "stem": "f(x)=(x−2)²−3，x∈[3,5]。求区间最小值及取到它的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "-2"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "先看顶点是否在区间内。",
+      "区间位于顶点右侧；函数在该区间递增。"
+    ],
+    "solution": "顶点 x=2 不在区间内，右侧递增；x=3 时最小值 -2。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "quadratic-connection-2",
+    "target": "quadratic",
+    "stage": "connection",
+    "stem": "f(x)=(x+2)²−5，x∈[-1,1]。求区间最小值及取到它的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "-4"
+    ],
+    "check_label": "取到最小值的 x",
+    "check": [
+      "-1"
+    ],
+    "hints": [
+      "先看顶点是否在区间内。",
+      "区间位于顶点右侧；函数在该区间递增。"
+    ],
+    "solution": "顶点 x=-2 不在区间内，右侧递增；x=-1 时最小值 -4。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "quadratic-transfer-1",
+    "target": "quadratic",
+    "stage": "transfer",
+    "stem": "设函数 C(x)=x²-10x+27。若要求对所有实数 x 均有 C(x)≥a，求 a 的最大值及达到该值的 x。",
+    "answer_label": "a 的最大值",
+    "answer": [
+      "2"
+    ],
+    "check_label": "等号成立的 x",
+    "check": [
+      "5"
+    ],
+    "hints": [
+      "将恒成立条件与函数最小值联系起来。",
+      "配方后观察顶点。"
+    ],
+    "solution": "C(x)=(x−5)²+2≥2，等号在 x=5。因此 a≤2，最大值 2。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "quadratic-review-1",
+    "target": "quadratic",
+    "stage": "review",
+    "stem": "设函数 C(x)=x²-12x+35。若要求对所有实数 x 均有 C(x)≥a，求 a 的最大值及达到该值的 x。",
+    "answer_label": "a 的最大值",
+    "answer": [
+      "-1"
+    ],
+    "check_label": "等号成立的 x",
+    "check": [
+      "6"
+    ],
+    "hints": [
+      "将恒成立条件与函数最小值联系起来。",
+      "配方后观察顶点。"
+    ],
+    "solution": "C(x)=(x−6)²−1≥-1，等号在 x=6。因此 a≤-1，最大值 -1。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "derivative-diagnostic-1",
+    "target": "derivative",
+    "stage": "diagnostic",
+    "stem": "设 f(x)=x³/3−2x²。求正的驻点 x，并计算 f'(1)。",
+    "answer_label": "正驻点 x",
+    "answer": [
+      "4"
+    ],
+    "check_label": "f'(1)",
+    "check": [
+      "-3"
+    ],
+    "hints": [
+      "先对两个幂函数分别求导。",
+      "把导数中的公因式 x 提出来，分别求零点。"
+    ],
+    "solution": "f'(x)=x²−4x；正根为 4，f'(1)=-3。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "derivative-diagnostic-2",
+    "target": "derivative",
+    "stage": "diagnostic",
+    "stem": "设 f(x)=x³/3−3x²。求正的驻点 x，并计算 f'(1)。",
+    "answer_label": "正驻点 x",
+    "answer": [
+      "6"
+    ],
+    "check_label": "f'(1)",
+    "check": [
+      "-5"
+    ],
+    "hints": [
+      "先对两个幂函数分别求导。",
+      "把导数中的公因式 x 提出来，分别求零点。"
+    ],
+    "solution": "f'(x)=x²−6x；正根为 6，f'(1)=-5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "derivative-repair-1",
+    "target": "derivative",
+    "stage": "repair",
+    "stem": "设 f(x)=x³/3−x²。求正的驻点 x，并计算 f'(1)。",
+    "answer_label": "正驻点 x",
+    "answer": [
+      "2"
+    ],
+    "check_label": "f'(1)",
+    "check": [
+      "-1"
+    ],
+    "hints": [
+      "先对两个幂函数分别求导。",
+      "把导数中的公因式 x 提出来，分别求零点。"
+    ],
+    "solution": "f'(x)=x²−2x；正根为 2，f'(1)=-1。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "derivative-repair-2",
+    "target": "derivative",
+    "stage": "repair",
+    "stem": "设 f(x)=x³/3−4x²。求正的驻点 x，并计算 f'(1)。",
+    "answer_label": "正驻点 x",
+    "answer": [
+      "8"
+    ],
+    "check_label": "f'(1)",
+    "check": [
+      "-7"
+    ],
+    "hints": [
+      "先对两个幂函数分别求导。",
+      "把导数中的公因式 x 提出来，分别求零点。"
+    ],
+    "solution": "f'(x)=x²−8x；正根为 8，f'(1)=-7。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "derivative-independent-1",
+    "target": "derivative",
+    "stage": "independent",
+    "stem": "设 f(x)=x³/3−5x²。求正的驻点 x，并计算 f'(1)。",
+    "answer_label": "正驻点 x",
+    "answer": [
+      "10"
+    ],
+    "check_label": "f'(1)",
+    "check": [
+      "-9"
+    ],
+    "hints": [
+      "先对两个幂函数分别求导。",
+      "把导数中的公因式 x 提出来，分别求零点。"
+    ],
+    "solution": "f'(x)=x²−10x；正根为 10，f'(1)=-9。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "derivative-independent-2",
+    "target": "derivative",
+    "stage": "independent",
+    "stem": "设 f(x)=x³/3−6x²。求正的驻点 x，并计算 f'(1)。",
+    "answer_label": "正驻点 x",
+    "answer": [
+      "12"
+    ],
+    "check_label": "f'(1)",
+    "check": [
+      "-11"
+    ],
+    "hints": [
+      "先对两个幂函数分别求导。",
+      "把导数中的公因式 x 提出来，分别求零点。"
+    ],
+    "solution": "f'(x)=x²−12x；正根为 12，f'(1)=-11。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "derivative-connection-1",
+    "target": "derivative",
+    "stage": "connection",
+    "stem": "函数 f(x)=x³−147x，x∈[0,8]。求最小值及其对应 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "-686"
+    ],
+    "check_label": "取得最小值的 x",
+    "check": [
+      "7"
+    ],
+    "hints": [
+      "比较导数在区间内的符号。",
+      "区间内只有一个导数零点，符号由负变正。"
+    ],
+    "solution": "f'=3(x−7)(x+7)，区间内先减后增，在 x=7 取最小值 -686。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "derivative-connection-2",
+    "target": "derivative",
+    "stage": "connection",
+    "stem": "函数 f(x)=x³−192x，x∈[0,9]。求最小值及其对应 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "-1024"
+    ],
+    "check_label": "取得最小值的 x",
+    "check": [
+      "8"
+    ],
+    "hints": [
+      "比较导数在区间内的符号。",
+      "区间内只有一个导数零点，符号由负变正。"
+    ],
+    "solution": "f'=3(x−8)(x+8)，区间内先减后增，在 x=8 取最小值 -1024。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "derivative-transfer-1",
+    "target": "derivative",
+    "stage": "transfer",
+    "stem": "求实数 a 的最大值，使 x³−243x≥a 对所有 x≥0 恒成立。写出等号成立的 x。",
+    "answer_label": "a 的最大值",
+    "answer": [
+      "-1458"
+    ],
+    "check_label": "等号成立的 x",
+    "check": [
+      "9"
+    ],
+    "hints": [
+      "转化为函数在半轴上的最小值。",
+      "比较非负半轴上导数零点两侧的符号。"
+    ],
+    "solution": "令 g(x)=x³−243x，g'=3(x²−81)，在 [0,9] 递减、[9,∞) 递增。最小值 -1458 在 x=9 取得。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "derivative-review-1",
+    "target": "derivative",
+    "stage": "review",
+    "stem": "求实数 a 的最大值，使 x³−363x≥a 对所有 x≥0 恒成立。写出等号成立的 x。",
+    "answer_label": "a 的最大值",
+    "answer": [
+      "-2662"
+    ],
+    "check_label": "等号成立的 x",
+    "check": [
+      "11"
+    ],
+    "hints": [
+      "转化为函数在半轴上的最小值。",
+      "比较非负半轴上导数零点两侧的符号。"
+    ],
+    "solution": "令 g(x)=x³−363x，g'=3(x²−121)，在 [0,11] 递减、[11,∞) 递增。最小值 -2662 在 x=11 取得。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "probability-diagnostic-1",
+    "target": "probability",
+    "stage": "diagnostic",
+    "stem": "袋中有 2 个红球、3 个蓝球，每个球均有独立编号。等可能地不放回抽取 2 个，不计顺序。求恰好一红一蓝的概率及全部可能的抽法数。",
+    "answer_label": "概率（分数）",
+    "answer": [
+      "3/5"
+    ],
+    "check_label": "全部抽法数",
+    "check": [
+      "10"
+    ],
+    "hints": [
+      "分母是所有二元无序组合数。",
+      "有利抽法有 r×b 种。"
+    ],
+    "solution": "所有抽法 C(5,2)=10；有利抽法 2×3=6，概率 3/5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "probability-diagnostic-2",
+    "target": "probability",
+    "stage": "diagnostic",
+    "stem": "袋中有 3 个红球、4 个蓝球，每个球均有独立编号。等可能地不放回抽取 2 个，不计顺序。求恰好一红一蓝的概率及全部可能的抽法数。",
+    "answer_label": "概率（分数）",
+    "answer": [
+      "4/7"
+    ],
+    "check_label": "全部抽法数",
+    "check": [
+      "21"
+    ],
+    "hints": [
+      "分母是所有二元无序组合数。",
+      "有利抽法有 r×b 种。"
+    ],
+    "solution": "所有抽法 C(7,2)=21；有利抽法 3×4=12，概率 4/7。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "probability-repair-1",
+    "target": "probability",
+    "stage": "repair",
+    "stem": "袋中有 1 个红球、3 个蓝球，每个球均有独立编号。等可能地不放回抽取 2 个，不计顺序。求恰好一红一蓝的概率及全部可能的抽法数。",
+    "answer_label": "概率（分数）",
+    "answer": [
+      "1/2"
+    ],
+    "check_label": "全部抽法数",
+    "check": [
+      "6"
+    ],
+    "hints": [
+      "分母是所有二元无序组合数。",
+      "有利抽法有 r×b 种。"
+    ],
+    "solution": "所有抽法 C(4,2)=6；有利抽法 1×3=3，概率 1/2。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "probability-repair-2",
+    "target": "probability",
+    "stage": "repair",
+    "stem": "袋中有 2 个红球、2 个蓝球，每个球均有独立编号。等可能地不放回抽取 2 个，不计顺序。求恰好一红一蓝的概率及全部可能的抽法数。",
+    "answer_label": "概率（分数）",
+    "answer": [
+      "2/3"
+    ],
+    "check_label": "全部抽法数",
+    "check": [
+      "6"
+    ],
+    "hints": [
+      "分母是所有二元无序组合数。",
+      "有利抽法有 r×b 种。"
+    ],
+    "solution": "所有抽法 C(4,2)=6；有利抽法 2×2=4，概率 2/3。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "probability-independent-1",
+    "target": "probability",
+    "stage": "independent",
+    "stem": "袋中有 4 个红球、3 个蓝球，每个球均有独立编号。等可能地不放回抽取 2 个，不计顺序。求恰好一红一蓝的概率及全部可能的抽法数。",
+    "answer_label": "概率（分数）",
+    "answer": [
+      "4/7"
+    ],
+    "check_label": "全部抽法数",
+    "check": [
+      "21"
+    ],
+    "hints": [
+      "分母是所有二元无序组合数。",
+      "有利抽法有 r×b 种。"
+    ],
+    "solution": "所有抽法 C(7,2)=21；有利抽法 4×3=12，概率 4/7。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "probability-independent-2",
+    "target": "probability",
+    "stage": "independent",
+    "stem": "袋中有 5 个红球、2 个蓝球，每个球均有独立编号。等可能地不放回抽取 2 个，不计顺序。求恰好一红一蓝的概率及全部可能的抽法数。",
+    "answer_label": "概率（分数）",
+    "answer": [
+      "10/21"
+    ],
+    "check_label": "全部抽法数",
+    "check": [
+      "21"
+    ],
+    "hints": [
+      "分母是所有二元无序组合数。",
+      "有利抽法有 r×b 种。"
+    ],
+    "solution": "所有抽法 C(7,2)=21；有利抽法 5×2=10，概率 10/21。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "probability-connection-1",
+    "target": "probability",
+    "stage": "connection",
+    "stem": "共有 3 名甲组和 5 名乙组成员。等可能随机选出两位不同成员（不计顺序）。已知至少有一位甲组，求恰好一位甲组的条件概率，并给出条件下的样本数。",
+    "answer_label": "条件概率（分数）",
+    "answer": [
+      "5/6"
+    ],
+    "check_label": "条件样本数",
+    "check": [
+      "18"
+    ],
+    "hints": [
+      "不能仍用全部两人组合数作为分母。",
+      "从所有组合中减去两人均为乙组的组合。"
+    ],
+    "solution": "条件样本数 C(8,2)−C(5,2)=18；交集有 15 种，概率 5/6。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "probability-connection-2",
+    "target": "probability",
+    "stage": "connection",
+    "stem": "共有 4 名甲组和 4 名乙组成员。等可能随机选出两位不同成员（不计顺序）。已知至少有一位甲组，求恰好一位甲组的条件概率，并给出条件下的样本数。",
+    "answer_label": "条件概率（分数）",
+    "answer": [
+      "8/11"
+    ],
+    "check_label": "条件样本数",
+    "check": [
+      "22"
+    ],
+    "hints": [
+      "不能仍用全部两人组合数作为分母。",
+      "从所有组合中减去两人均为乙组的组合。"
+    ],
+    "solution": "条件样本数 C(8,2)−C(4,2)=22；交集有 16 种，概率 8/11。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "probability-transfer-1",
+    "target": "probability",
+    "stage": "transfer",
+    "stem": "共有 4 名甲组和 5 名乙组成员。等可能随机选出两位不同成员（不计顺序）。已知至少有一位甲组，求恰好一位甲组的条件概率，并给出条件下的样本数。",
+    "answer_label": "条件概率（分数）",
+    "answer": [
+      "10/13"
+    ],
+    "check_label": "条件样本数",
+    "check": [
+      "26"
+    ],
+    "hints": [
+      "不能仍用全部两人组合数作为分母。",
+      "从所有组合中减去两人均为乙组的组合。"
+    ],
+    "solution": "条件样本数 C(9,2)−C(5,2)=26；交集有 20 种，概率 10/13。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "probability-review-1",
+    "target": "probability",
+    "stage": "review",
+    "stem": "共有 6 名甲组和 3 名乙组成员。等可能随机选出两位不同成员（不计顺序）。已知至少有一位甲组，求恰好一位甲组的条件概率，并给出条件下的样本数。",
+    "answer_label": "条件概率（分数）",
+    "answer": [
+      "6/11"
+    ],
+    "check_label": "条件样本数",
+    "check": [
+      "33"
+    ],
+    "hints": [
+      "不能仍用全部两人组合数作为分母。",
+      "从所有组合中减去两人均为乙组的组合。"
+    ],
+    "solution": "条件样本数 C(9,2)−C(3,2)=33；交集有 18 种，概率 6/11。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "vector-diagnostic-1",
+    "target": "vector",
+    "stage": "diagnostic",
+    "stem": "向量 u=(2,1)，v=(3,t)。若 u⊥v，求 t，并写出 u 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "-6"
+    ],
+    "check_label": "|u|²",
+    "check": [
+      "5"
+    ],
+    "hints": [
+      "垂直等价于数量积为零（这里向量均非零）。",
+      "坐标数量积等于对应分量乘积之和。"
+    ],
+    "solution": "u·v=6+t=0，t=-6；|u|²=5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "vector-diagnostic-2",
+    "target": "vector",
+    "stage": "diagnostic",
+    "stem": "向量 u=(3,1)，v=(4,t)。若 u⊥v，求 t，并写出 u 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "-12"
+    ],
+    "check_label": "|u|²",
+    "check": [
+      "10"
+    ],
+    "hints": [
+      "垂直等价于数量积为零（这里向量均非零）。",
+      "坐标数量积等于对应分量乘积之和。"
+    ],
+    "solution": "u·v=12+t=0，t=-12；|u|²=10。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "vector-repair-1",
+    "target": "vector",
+    "stage": "repair",
+    "stem": "向量 u=(1,1)，v=(2,t)。若 u⊥v，求 t，并写出 u 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "-2"
+    ],
+    "check_label": "|u|²",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "垂直等价于数量积为零（这里向量均非零）。",
+      "坐标数量积等于对应分量乘积之和。"
+    ],
+    "solution": "u·v=2+t=0，t=-2；|u|²=2。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "vector-repair-2",
+    "target": "vector",
+    "stage": "repair",
+    "stem": "向量 u=(2,1)，v=(4,t)。若 u⊥v，求 t，并写出 u 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "-8"
+    ],
+    "check_label": "|u|²",
+    "check": [
+      "5"
+    ],
+    "hints": [
+      "垂直等价于数量积为零（这里向量均非零）。",
+      "坐标数量积等于对应分量乘积之和。"
+    ],
+    "solution": "u·v=8+t=0，t=-8；|u|²=5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "vector-independent-1",
+    "target": "vector",
+    "stage": "independent",
+    "stem": "向量 u=(4,1)，v=(5,t)。若 u⊥v，求 t，并写出 u 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "-20"
+    ],
+    "check_label": "|u|²",
+    "check": [
+      "17"
+    ],
+    "hints": [
+      "垂直等价于数量积为零（这里向量均非零）。",
+      "坐标数量积等于对应分量乘积之和。"
+    ],
+    "solution": "u·v=20+t=0，t=-20；|u|²=17。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "vector-independent-2",
+    "target": "vector",
+    "stage": "independent",
+    "stem": "向量 u=(3,1)，v=(2,t)。若 u⊥v，求 t，并写出 u 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "-6"
+    ],
+    "check_label": "|u|²",
+    "check": [
+      "10"
+    ],
+    "hints": [
+      "垂直等价于数量积为零（这里向量均非零）。",
+      "坐标数量积等于对应分量乘积之和。"
+    ],
+    "solution": "u·v=6+t=0，t=-6；|u|²=10。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "vector-connection-1",
+    "target": "vector",
+    "stage": "connection",
+    "stem": "平面动点 P(t,0) 位于 x 轴，定点 A(5,2)。求 |PA|² 的最小值，并写出对应的 t。",
+    "answer_label": "距离平方最小值",
+    "answer": [
+      "4"
+    ],
+    "check_label": "对应的 t",
+    "check": [
+      "5"
+    ],
+    "hints": [
+      "把几何距离转化为坐标差的平方和。",
+      "距离平方是关于 t 的二次函数。"
+    ],
+    "solution": "|PA|²=(t−5)²+4；最小值 4，t=5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "vector-connection-2",
+    "target": "vector",
+    "stage": "connection",
+    "stem": "平面动点 P(t,0) 位于 x 轴，定点 A(6,3)。求 |PA|² 的最小值，并写出对应的 t。",
+    "answer_label": "距离平方最小值",
+    "answer": [
+      "9"
+    ],
+    "check_label": "对应的 t",
+    "check": [
+      "6"
+    ],
+    "hints": [
+      "把几何距离转化为坐标差的平方和。",
+      "距离平方是关于 t 的二次函数。"
+    ],
+    "solution": "|PA|²=(t−6)²+9；最小值 9，t=6。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "vector-transfer-1",
+    "target": "vector",
+    "stage": "transfer",
+    "stem": "平面动点 P(t,0) 位于 x 轴，定点 A(7,3)。求 |PA|² 的最小值，并写出对应的 t。",
+    "answer_label": "距离平方最小值",
+    "answer": [
+      "9"
+    ],
+    "check_label": "对应的 t",
+    "check": [
+      "7"
+    ],
+    "hints": [
+      "把几何距离转化为坐标差的平方和。",
+      "距离平方是关于 t 的二次函数。"
+    ],
+    "solution": "|PA|²=(t−7)²+9；最小值 9，t=7。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "vector-review-1",
+    "target": "vector",
+    "stage": "review",
+    "stem": "平面动点 P(t,0) 位于 x 轴，定点 A(9,4)。求 |PA|² 的最小值，并写出对应的 t。",
+    "answer_label": "距离平方最小值",
+    "answer": [
+      "16"
+    ],
+    "check_label": "对应的 t",
+    "check": [
+      "9"
+    ],
+    "hints": [
+      "把几何距离转化为坐标差的平方和。",
+      "距离平方是关于 t 的二次函数。"
+    ],
+    "solution": "|PA|²=(t−9)²+16；最小值 16，t=9。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "quadratic-transfer-2",
+    "target": "quadratic",
+    "stage": "transfer",
+    "stem": "抛物线 y=x²−6x+5 与水平直线 y=m 至少有一个公共点。求 m 的最小值，并求只产生一个公共点时该点的横坐标。",
+    "answer_label": "m 的最小值",
+    "answer": [
+      "-4"
+    ],
+    "check_label": "唯一交点横坐标",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "公共点对应方程的实数解。",
+      "把二次函数配方，观察值域边界。"
+    ],
+    "solution": "y=(x−3)²−4，值域为 [−4,∞)，因此 m≥−4；m=−4 时仅 x=3。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "quadratic-review-2",
+    "target": "quadratic",
+    "stage": "review",
+    "stem": "矩形周长为 16，设一边长 x，另一边长 8−x，0<x<8。求面积的最大值以及对应的 x。",
+    "answer_label": "最大面积",
+    "answer": [
+      "16"
+    ],
+    "check_label": "对应的 x",
+    "check": [
+      "4"
+    ],
+    "hints": [
+      "用一个变量表示面积。",
+      "A=x(8−x)=−(x−4)²+16。"
+    ],
+    "solution": "面积 A=x(8−x)=−(x−4)²+16，在 x=4（属于定义域）时取最大值 16。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "derivative-transfer-2",
+    "target": "derivative",
+    "stage": "transfer",
+    "stem": "曲线 y=x³−3x 在 x=t (t>0) 处的切线与直线 y=9x+1 平行。求 t；再求切线与 y 轴交点的纵坐标。",
+    "answer_label": "t",
+    "answer": [
+      "2"
+    ],
+    "check_label": "截距",
+    "check": [
+      "-16"
+    ],
+    "hints": [
+      "平行意味着斜率相等。",
+      "先用导数确定切点，然后代入点斜式。"
+    ],
+    "solution": "f'(t)=3t²−3=9，t>0 得 t=2；f(2)=2，切线 y−2=9(x−2)，截距 −16。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "derivative-review-2",
+    "target": "derivative",
+    "stage": "review",
+    "stem": "函数 h(x)=x³−12x+5，x∈[1,3]。求最小值并给出最小值处的 x。",
+    "answer_label": "最小值",
+    "answer": [
+      "-11"
+    ],
+    "check_label": "对应的 x",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "检查端点及区间内导数零点。",
+      "h'(x)=3(x−2)(x+2)。"
+    ],
+    "solution": "h'(x)在[1,2)为负、(2,3]为正，故 x=2 时最小值 8−24+5=−11。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "probability-transfer-2",
+    "target": "probability",
+    "stage": "transfer",
+    "stem": "从编号 1 到 6 的六张卡片中等可能不放回抽取两张，不计顺序。已知两张编号之和为奇数，求其中含编号 1 的概率，并写出条件样本数。",
+    "answer_label": "条件概率",
+    "answer": [
+      "1/3"
+    ],
+    "check_label": "条件样本数",
+    "check": [
+      "9"
+    ],
+    "hints": [
+      "和为奇数意味着一奇一偶。",
+      "条件下共有 3×3 种，其中编号1搭配任一偶数。"
+    ],
+    "solution": "三奇三偶，条件样本数 9；含编号1的有3种，条件概率 1/3。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "probability-review-2",
+    "target": "probability",
+    "stage": "review",
+    "stem": "两枚公平骰子独立投掷各一次。已知点数之和为 8，求至少一枚为 5 的条件概率，并写出和为 8 的有序结果数。",
+    "answer_label": "条件概率",
+    "answer": [
+      "2/5"
+    ],
+    "check_label": "条件样本数",
+    "check": [
+      "5"
+    ],
+    "hints": [
+      "注意两枚骰子可以区分，结果有序。",
+      "和为8的结果为 (2,6)、(3,5)、(4,4)、(5,3)、(6,2)。"
+    ],
+    "solution": "条件样本空间5种，满足至少一枚为5的有2种，概率2/5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "vector-transfer-2",
+    "target": "vector",
+    "stage": "transfer",
+    "stem": "已知 A(0,2)、B(4,0)、P(t,0)。若 PA 与 PB 垂直且 P≠B，求 t，并写出 PA 的长度平方。",
+    "answer_label": "t",
+    "answer": [
+      "0"
+    ],
+    "check_label": "|PA|²",
+    "check": [
+      "4"
+    ],
+    "hints": [
+      "写出 PA 与 PB 的坐标并令数量积为0。",
+      "解出的两个根中需排除 P=B。"
+    ],
+    "solution": "PA=(−t,2), PB=(4−t,0)，数量积 t(t−4)=0，且 P≠B 排除4，故 t=0；|PA|²=4。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "vector-review-2",
+    "target": "vector",
+    "stage": "review",
+    "stem": "已知 u=(2,1)、v=(1,−2)，令 w=u+tv。求 |w|² 的最小值，并写出对应的 t。",
+    "answer_label": "长度平方最小值",
+    "answer": [
+      "5"
+    ],
+    "check_label": "对应的 t",
+    "check": [
+      "0"
+    ],
+    "hints": [
+      "先判断 u·v 是否为0。",
+      "展开 |u+tv|²；交叉项为0。"
+    ],
+    "solution": "u·v=0，|u|²=|v|²=5，故 |w|²=5+5t²，t=0 时最小值5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "sequence-diagnostic-1",
+    "target": "sequence",
+    "stage": "diagnostic",
+    "stem": "等差数列首项为 3，第二项为 5。求第 6 项与公差。",
+    "answer_label": "指定项的值",
+    "answer": [
+      "13"
+    ],
+    "check_label": "公差",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "相邻两项之差相同。",
+      "首项到第 n 项经历 n−1 个间隔。"
+    ],
+    "solution": "公差为 5−3=2，第 6 项为 3+5×2=13。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "circle-diagnostic-1",
+    "target": "circle",
+    "stage": "diagnostic",
+    "stem": "已知圆 (x−2)²+(y−2)²=25，求半径和圆心的横坐标。",
+    "answer_label": "半径",
+    "answer": [
+      "5"
+    ],
+    "check_label": "圆心横坐标",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "将圆方程化为两项平方和。",
+      "右侧等于半径的平方。"
+    ],
+    "solution": "标准方程为 (x−2)²+(y−2)²=25，圆心 (2,2)，半径 5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "trig-diagnostic-1",
+    "target": "trig",
+    "stage": "diagnostic",
+    "stem": "α 为第一象限角，sin α=3/5。求 cos α 和 cos²α。",
+    "answer_label": "cos α",
+    "answer": [
+      "4/5"
+    ],
+    "check_label": "cos²α",
+    "check": [
+      "16/25"
+    ],
+    "hints": [
+      "先用平方关系。",
+      "注意余弦在所在象限的符号。"
+    ],
+    "solution": "cos²α=1−sin²α=16/25。由象限确定符号，cos α=4/5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "log-diagnostic-1",
+    "target": "log",
+    "stage": "diagnostic",
+    "stem": "解 log_3(x−1)=2（下标表示底数）。写出 x 及定义域 x>c 中的 c。",
+    "answer_label": "x",
+    "answer": [
+      "10"
+    ],
+    "check_label": "c",
+    "check": [
+      "1"
+    ],
+    "hints": [
+      "真数必须大于 0。",
+      "把对数式写成指数式。"
+    ],
+    "solution": "x>1，x−1=3 的 2 次方，故 x=10，满足条件。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "sequence-diagnostic-2",
+    "target": "sequence",
+    "stage": "diagnostic",
+    "stem": "等差数列首项为 4，第二项为 7。求第 7 项与公差。",
+    "answer_label": "指定项的值",
+    "answer": [
+      "22"
+    ],
+    "check_label": "公差",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "相邻两项之差相同。",
+      "首项到第 n 项经历 n−1 个间隔。"
+    ],
+    "solution": "公差为 7−4=3，第 7 项为 4+6×3=22。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "circle-diagnostic-2",
+    "target": "circle",
+    "stage": "diagnostic",
+    "stem": "已知圆 (x−3)²+(y−2)²=100，求半径和圆心的横坐标。",
+    "answer_label": "半径",
+    "answer": [
+      "10"
+    ],
+    "check_label": "圆心横坐标",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "将圆方程化为两项平方和。",
+      "右侧等于半径的平方。"
+    ],
+    "solution": "标准方程为 (x−3)²+(y−2)²=100，圆心 (3,2)，半径 10。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "trig-diagnostic-2",
+    "target": "trig",
+    "stage": "diagnostic",
+    "stem": "α 为第二象限角，sin α=3/5。求 cos α 和 cos²α。",
+    "answer_label": "cos α",
+    "answer": [
+      "-4/5"
+    ],
+    "check_label": "cos²α",
+    "check": [
+      "16/25"
+    ],
+    "hints": [
+      "先用平方关系。",
+      "注意余弦在所在象限的符号。"
+    ],
+    "solution": "cos²α=1−sin²α=16/25。由象限确定符号，cos α=-4/5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "log-diagnostic-2",
+    "target": "log",
+    "stage": "diagnostic",
+    "stem": "解 log_4(x−1)=3（下标表示底数）。写出 x 及定义域 x>c 中的 c。",
+    "answer_label": "x",
+    "answer": [
+      "65"
+    ],
+    "check_label": "c",
+    "check": [
+      "1"
+    ],
+    "hints": [
+      "真数必须大于 0。",
+      "把对数式写成指数式。"
+    ],
+    "solution": "x>1，x−1=4 的 3 次方，故 x=65，满足条件。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "sequence-repair-1",
+    "target": "sequence",
+    "stage": "repair",
+    "stem": "等差数列首项为 4，第二项为 6。求第 7 项与公差。",
+    "answer_label": "指定项的值",
+    "answer": [
+      "16"
+    ],
+    "check_label": "公差",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "相邻两项之差相同。",
+      "首项到第 n 项经历 n−1 个间隔。"
+    ],
+    "solution": "公差为 6−4=2，第 7 项为 4+6×2=16。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "circle-repair-1",
+    "target": "circle",
+    "stage": "repair",
+    "stem": "已知圆 (x−2)²+(y−3)²=225，求半径和圆心的横坐标。",
+    "answer_label": "半径",
+    "answer": [
+      "15"
+    ],
+    "check_label": "圆心横坐标",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "将圆方程化为两项平方和。",
+      "右侧等于半径的平方。"
+    ],
+    "solution": "标准方程为 (x−2)²+(y−3)²=225，圆心 (2,3)，半径 15。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "trig-repair-1",
+    "target": "trig",
+    "stage": "repair",
+    "stem": "α 为第一象限角，sin α=5/13。求 cos α 和 cos²α。",
+    "answer_label": "cos α",
+    "answer": [
+      "12/13"
+    ],
+    "check_label": "cos²α",
+    "check": [
+      "144/169"
+    ],
+    "hints": [
+      "先用平方关系。",
+      "注意余弦在所在象限的符号。"
+    ],
+    "solution": "cos²α=1−sin²α=144/169。由象限确定符号，cos α=12/13。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "log-repair-1",
+    "target": "log",
+    "stage": "repair",
+    "stem": "解 log_3(x−2)=2（下标表示底数）。写出 x 及定义域 x>c 中的 c。",
+    "answer_label": "x",
+    "answer": [
+      "11"
+    ],
+    "check_label": "c",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "真数必须大于 0。",
+      "把对数式写成指数式。"
+    ],
+    "solution": "x>2，x−2=3 的 2 次方，故 x=11，满足条件。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "sequence-repair-2",
+    "target": "sequence",
+    "stage": "repair",
+    "stem": "等差数列首项为 5，第二项为 8。求第 8 项与公差。",
+    "answer_label": "指定项的值",
+    "answer": [
+      "26"
+    ],
+    "check_label": "公差",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "相邻两项之差相同。",
+      "首项到第 n 项经历 n−1 个间隔。"
+    ],
+    "solution": "公差为 8−5=3，第 8 项为 5+7×3=26。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "circle-repair-2",
+    "target": "circle",
+    "stage": "repair",
+    "stem": "已知圆 (x−3)²+(y−3)²=400，求半径和圆心的横坐标。",
+    "answer_label": "半径",
+    "answer": [
+      "20"
+    ],
+    "check_label": "圆心横坐标",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "将圆方程化为两项平方和。",
+      "右侧等于半径的平方。"
+    ],
+    "solution": "标准方程为 (x−3)²+(y−3)²=400，圆心 (3,3)，半径 20。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "trig-repair-2",
+    "target": "trig",
+    "stage": "repair",
+    "stem": "α 为第二象限角，sin α=5/13。求 cos α 和 cos²α。",
+    "answer_label": "cos α",
+    "answer": [
+      "-12/13"
+    ],
+    "check_label": "cos²α",
+    "check": [
+      "144/169"
+    ],
+    "hints": [
+      "先用平方关系。",
+      "注意余弦在所在象限的符号。"
+    ],
+    "solution": "cos²α=1−sin²α=144/169。由象限确定符号，cos α=-12/13。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "log-repair-2",
+    "target": "log",
+    "stage": "repair",
+    "stem": "解 log_4(x−2)=3（下标表示底数）。写出 x 及定义域 x>c 中的 c。",
+    "answer_label": "x",
+    "answer": [
+      "66"
+    ],
+    "check_label": "c",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "真数必须大于 0。",
+      "把对数式写成指数式。"
+    ],
+    "solution": "x>2，x−2=4 的 3 次方，故 x=66，满足条件。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 1
+  },
+  {
+    "id": "sequence-independent-1",
+    "target": "sequence",
+    "stage": "independent",
+    "stem": "等差数列首项为 5，公差为 2。求前 8 项的和及公差。",
+    "answer_label": "前 8 项和",
+    "answer": [
+      "96"
+    ],
+    "check_label": "公差",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 2，首项 5，第 8 项为 19。和为 8×(5+19)/2=96。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "circle-independent-1",
+    "target": "circle",
+    "stage": "independent",
+    "stem": "已知圆 x²+y²−4x−8y+(-605)=0，求半径和圆心的横坐标。",
+    "answer_label": "半径",
+    "answer": [
+      "25"
+    ],
+    "check_label": "圆心横坐标",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "将圆方程化为两项平方和。",
+      "右侧等于半径的平方。"
+    ],
+    "solution": "标准方程为 (x−2)²+(y−4)²=625，圆心 (2,4)，半径 25。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "trig-independent-1",
+    "target": "trig",
+    "stage": "independent",
+    "stem": "α 为第一象限角，sin α=8/17。求 cos α 和 cos²α。",
+    "answer_label": "cos α",
+    "answer": [
+      "15/17"
+    ],
+    "check_label": "cos²α",
+    "check": [
+      "225/289"
+    ],
+    "hints": [
+      "先用平方关系。",
+      "注意余弦在所在象限的符号。"
+    ],
+    "solution": "cos²α=1−sin²α=225/289。由象限确定符号，cos α=15/17。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "log-independent-1",
+    "target": "log",
+    "stage": "independent",
+    "stem": "解 log_3(x−3)=2（下标表示底数）。写出 x 及定义域 x>c 中的 c。",
+    "answer_label": "x",
+    "answer": [
+      "12"
+    ],
+    "check_label": "c",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "真数必须大于 0。",
+      "把对数式写成指数式。"
+    ],
+    "solution": "x>3，x−3=3 的 2 次方，故 x=12，满足条件。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "sequence-independent-2",
+    "target": "sequence",
+    "stage": "independent",
+    "stem": "等差数列首项为 6，公差为 3。求前 9 项的和及公差。",
+    "answer_label": "前 9 项和",
+    "answer": [
+      "162"
+    ],
+    "check_label": "公差",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 3，首项 6，第 9 项为 30。和为 9×(6+30)/2=162。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "circle-independent-2",
+    "target": "circle",
+    "stage": "independent",
+    "stem": "已知圆 x²+y²−6x−8y+(-875)=0，求半径和圆心的横坐标。",
+    "answer_label": "半径",
+    "answer": [
+      "30"
+    ],
+    "check_label": "圆心横坐标",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "将圆方程化为两项平方和。",
+      "右侧等于半径的平方。"
+    ],
+    "solution": "标准方程为 (x−3)²+(y−4)²=900，圆心 (3,4)，半径 30。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "trig-independent-2",
+    "target": "trig",
+    "stage": "independent",
+    "stem": "α 为第二象限角，sin α=8/17。求 cos α 和 cos²α。",
+    "answer_label": "cos α",
+    "answer": [
+      "-15/17"
+    ],
+    "check_label": "cos²α",
+    "check": [
+      "225/289"
+    ],
+    "hints": [
+      "先用平方关系。",
+      "注意余弦在所在象限的符号。"
+    ],
+    "solution": "cos²α=1−sin²α=225/289。由象限确定符号，cos α=-15/17。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "log-independent-2",
+    "target": "log",
+    "stage": "independent",
+    "stem": "解 log_4(x−3)=3（下标表示底数）。写出 x 及定义域 x>c 中的 c。",
+    "answer_label": "x",
+    "answer": [
+      "67"
+    ],
+    "check_label": "c",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "真数必须大于 0。",
+      "把对数式写成指数式。"
+    ],
+    "solution": "x>3，x−3=4 的 3 次方，故 x=67，满足条件。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 2
+  },
+  {
+    "id": "sequence-connection-1",
+    "target": "sequence",
+    "stage": "connection",
+    "stem": "等差数列第二项为 8，第五项为 14。求前 9 项的和及公差。",
+    "answer_label": "前 9 项和",
+    "answer": [
+      "126"
+    ],
+    "check_label": "公差",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 2，首项 6，第 9 项为 22。和为 9×(6+22)/2=126。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "circle-connection-1",
+    "target": "circle",
+    "stage": "connection",
+    "stem": "直线 y=26 与圆 (x−2)²+(y−5)²=1225 相交。求截得的弦长及圆心到直线的距离。",
+    "answer_label": "长度",
+    "answer": [
+      "56"
+    ],
+    "check_label": "垂距",
+    "check": [
+      "21"
+    ],
+    "hints": [
+      "连接圆心和弦中点。",
+      "垂径定理与勾股定理给出半弦长。"
+    ],
+    "solution": "点到直线距离为 21，小于半径 35。半弦长为 √(35²−21²)=28，故长度为 56。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "trig-connection-1",
+    "target": "trig",
+    "stage": "connection",
+    "stem": "α 为第一象限角，sin α=7/25。求 sin 2α 及 cos α。",
+    "answer_label": "sin 2α",
+    "answer": [
+      "336/625"
+    ],
+    "check_label": "cos α",
+    "check": [
+      "24/25"
+    ],
+    "hints": [
+      "平方关系和象限先确定余弦。",
+      "sin 2α=2sin α cos α，平方和为 1。"
+    ],
+    "solution": "cos α=24/25，2sin α cos α=336/625，故 sin 2α=336/625。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "log-connection-1",
+    "target": "log",
+    "stage": "connection",
+    "stem": "解方程 log_3(x−4)+log_3(x−4+8)=2（下标表示底数）。写出有效解及合并对数后所得二次方程中被舍弃的 x。",
+    "answer_label": "有效解",
+    "answer": [
+      "5"
+    ],
+    "check_label": "舍弃的根",
+    "check": [
+      "-5"
+    ],
+    "hints": [
+      "先取两个真数条件的交集。",
+      "令 t=x−k，得到 t(t+b²−1)=b²。"
+    ],
+    "solution": "设 t=x−4>0，合并后 (t−1)(t+9)=0，保留 t=1，故 x=5，舍弃 x=-5。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "sequence-connection-2",
+    "target": "sequence",
+    "stage": "connection",
+    "stem": "等差数列第二项为 10，第五项为 19。求前 10 项的和及公差。",
+    "answer_label": "前 10 项和",
+    "answer": [
+      "205"
+    ],
+    "check_label": "公差",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 3，首项 7，第 10 项为 34。和为 10×(7+34)/2=205。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "circle-connection-2",
+    "target": "circle",
+    "stage": "connection",
+    "stem": "直线 y=29 与圆 (x−3)²+(y−5)²=1600 相交。求截得的弦长及圆心到直线的距离。",
+    "answer_label": "长度",
+    "answer": [
+      "64"
+    ],
+    "check_label": "垂距",
+    "check": [
+      "24"
+    ],
+    "hints": [
+      "连接圆心和弦中点。",
+      "垂径定理与勾股定理给出半弦长。"
+    ],
+    "solution": "点到直线距离为 24，小于半径 40。半弦长为 √(40²−24²)=32，故长度为 64。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "trig-connection-2",
+    "target": "trig",
+    "stage": "connection",
+    "stem": "α 为第二象限角，sin α=7/25。求 sin 2α 及 cos α。",
+    "answer_label": "sin 2α",
+    "answer": [
+      "-336/625"
+    ],
+    "check_label": "cos α",
+    "check": [
+      "-24/25"
+    ],
+    "hints": [
+      "平方关系和象限先确定余弦。",
+      "sin 2α=2sin α cos α，平方和为 1。"
+    ],
+    "solution": "cos α=-24/25，2sin α cos α=-336/625，故 sin 2α=-336/625。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "log-connection-2",
+    "target": "log",
+    "stage": "connection",
+    "stem": "解方程 log_4(x−4)+log_4(x−4+15)=2（下标表示底数）。写出有效解及合并对数后所得二次方程中被舍弃的 x。",
+    "answer_label": "有效解",
+    "answer": [
+      "5"
+    ],
+    "check_label": "舍弃的根",
+    "check": [
+      "-12"
+    ],
+    "hints": [
+      "先取两个真数条件的交集。",
+      "令 t=x−k，得到 t(t+b²−1)=b²。"
+    ],
+    "solution": "设 t=x−4>0，合并后 (t−1)(t+16)=0，保留 t=1，故 x=5，舍弃 x=-12。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "sequence-transfer-1",
+    "target": "sequence",
+    "stage": "transfer",
+    "stem": "剧场有 10 排座位，第一排 7 座，末排 25 座，每排比上一排多出同样数量的座位。求总座位数和相邻两排座位数的增量。",
+    "answer_label": "总座位数",
+    "answer": [
+      "160"
+    ],
+    "check_label": "公差",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 2，首项 7，第 10 项为 25。和为 10×(7+25)/2=160。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "circle-transfer-1",
+    "target": "circle",
+    "stage": "transfer",
+    "stem": "一条直路 3x+4y=135 穿过圆形园区 x²+y²≤2025，单位为米。求园区内路段长度和园心到直路的距离。",
+    "answer_label": "长度",
+    "answer": [
+      "72"
+    ],
+    "check_label": "垂距",
+    "check": [
+      "27"
+    ],
+    "hints": [
+      "连接圆心和弦中点。",
+      "垂径定理与勾股定理给出半弦长。"
+    ],
+    "solution": "点到直线距离为 27，小于半径 45。半弦长为 √(45²−27²)=36，故长度为 72。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "trig-transfer-1",
+    "target": "trig",
+    "stage": "transfer",
+    "stem": "α 为第一象限角，sin α=20/29。求 (sin α+cos α)² 及 cos α。",
+    "answer_label": "(sin α+cos α)²",
+    "answer": [
+      "1681/841"
+    ],
+    "check_label": "cos α",
+    "check": [
+      "21/29"
+    ],
+    "hints": [
+      "平方关系和象限先确定余弦。",
+      "sin 2α=2sin α cos α，平方和为 1。"
+    ],
+    "solution": "cos α=21/29，2sin α cos α=840/841，故 (sin α+cos α)²=1681/841。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "log-transfer-1",
+    "target": "log",
+    "stage": "transfer",
+    "stem": "解方程 log_3(x−5)=2−log_3(x−5+8)（下标表示底数）。写出有效解及合并对数后所得二次方程中被舍弃的 x。",
+    "answer_label": "有效解",
+    "answer": [
+      "6"
+    ],
+    "check_label": "舍弃的根",
+    "check": [
+      "-4"
+    ],
+    "hints": [
+      "先取两个真数条件的交集。",
+      "令 t=x−k，得到 t(t+b²−1)=b²。"
+    ],
+    "solution": "设 t=x−5>0，合并后 (t−1)(t+9)=0，保留 t=1，故 x=6，舍弃 x=-4。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "sequence-transfer-2",
+    "target": "sequence",
+    "stage": "transfer",
+    "stem": "剧场有 11 排座位，第一排 8 座，末排 38 座，每排比上一排多出同样数量的座位。求总座位数和相邻两排座位数的增量。",
+    "answer_label": "总座位数",
+    "answer": [
+      "253"
+    ],
+    "check_label": "公差",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 3，首项 8，第 11 项为 38。和为 11×(8+38)/2=253。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "circle-transfer-2",
+    "target": "circle",
+    "stage": "transfer",
+    "stem": "一条直路 3x+4y=150 穿过圆形园区 x²+y²≤2500，单位为米。求园区内路段长度和园心到直路的距离。",
+    "answer_label": "长度",
+    "answer": [
+      "80"
+    ],
+    "check_label": "垂距",
+    "check": [
+      "30"
+    ],
+    "hints": [
+      "连接圆心和弦中点。",
+      "垂径定理与勾股定理给出半弦长。"
+    ],
+    "solution": "点到直线距离为 30，小于半径 50。半弦长为 √(50²−30²)=40，故长度为 80。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "trig-transfer-2",
+    "target": "trig",
+    "stage": "transfer",
+    "stem": "α 为第二象限角，sin α=20/29。求 (sin α+cos α)² 及 cos α。",
+    "answer_label": "(sin α+cos α)²",
+    "answer": [
+      "1/841"
+    ],
+    "check_label": "cos α",
+    "check": [
+      "-21/29"
+    ],
+    "hints": [
+      "平方关系和象限先确定余弦。",
+      "sin 2α=2sin α cos α，平方和为 1。"
+    ],
+    "solution": "cos α=-21/29，2sin α cos α=-840/841，故 (sin α+cos α)²=1/841。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "log-transfer-2",
+    "target": "log",
+    "stage": "transfer",
+    "stem": "解方程 log_4(x−5)=2−log_4(x−5+15)（下标表示底数）。写出有效解及合并对数后所得二次方程中被舍弃的 x。",
+    "answer_label": "有效解",
+    "answer": [
+      "6"
+    ],
+    "check_label": "舍弃的根",
+    "check": [
+      "-11"
+    ],
+    "hints": [
+      "先取两个真数条件的交集。",
+      "令 t=x−k，得到 t(t+b²−1)=b²。"
+    ],
+    "solution": "设 t=x−5>0，合并后 (t−1)(t+16)=0，保留 t=1，故 x=6，舍弃 x=-11。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 4
+  },
+  {
+    "id": "sequence-review-1",
+    "target": "sequence",
+    "stage": "review",
+    "stem": "等差数列第二项为 10，第五项为 16。求前 11 项的和及公差。",
+    "answer_label": "前 11 项和",
+    "answer": [
+      "198"
+    ],
+    "check_label": "公差",
+    "check": [
+      "2"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 2，首项 8，第 11 项为 28。和为 11×(8+28)/2=198。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "circle-review-1",
+    "target": "circle",
+    "stage": "review",
+    "stem": "直线 y=40 与圆 (x−2)²+(y−7)²=3025 相交。求截得的弦长及圆心到直线的距离。",
+    "answer_label": "长度",
+    "answer": [
+      "88"
+    ],
+    "check_label": "垂距",
+    "check": [
+      "33"
+    ],
+    "hints": [
+      "连接圆心和弦中点。",
+      "垂径定理与勾股定理给出半弦长。"
+    ],
+    "solution": "点到直线距离为 33，小于半径 55。半弦长为 √(55²−33²)=44，故长度为 88。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "trig-review-1",
+    "target": "trig",
+    "stage": "review",
+    "stem": "α 为第一象限角，sin α=12/37。求 sin 2α 及 cos α。",
+    "answer_label": "sin 2α",
+    "answer": [
+      "840/1369"
+    ],
+    "check_label": "cos α",
+    "check": [
+      "35/37"
+    ],
+    "hints": [
+      "平方关系和象限先确定余弦。",
+      "sin 2α=2sin α cos α，平方和为 1。"
+    ],
+    "solution": "cos α=35/37，2sin α cos α=840/1369，故 sin 2α=840/1369。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "log-review-1",
+    "target": "log",
+    "stage": "review",
+    "stem": "解方程 log_3(x−6)+log_3(x−6+8)=2（下标表示底数）。写出有效解及合并对数后所得二次方程中被舍弃的 x。",
+    "answer_label": "有效解",
+    "answer": [
+      "7"
+    ],
+    "check_label": "舍弃的根",
+    "check": [
+      "-3"
+    ],
+    "hints": [
+      "先取两个真数条件的交集。",
+      "令 t=x−k，得到 t(t+b²−1)=b²。"
+    ],
+    "solution": "设 t=x−6>0，合并后 (t−1)(t+9)=0，保留 t=1，故 x=7，舍弃 x=-3。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "sequence-review-2",
+    "target": "sequence",
+    "stage": "review",
+    "stem": "等差数列第二项为 12，第五项为 21。求前 12 项的和及公差。",
+    "answer_label": "前 12 项和",
+    "answer": [
+      "306"
+    ],
+    "check_label": "公差",
+    "check": [
+      "3"
+    ],
+    "hints": [
+      "项的差除以序号差可得公差。",
+      "首尾配对求和。"
+    ],
+    "solution": "公差 3，首项 9，第 12 项为 42。和为 12×(9+42)/2=306。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "circle-review-2",
+    "target": "circle",
+    "stage": "review",
+    "stem": "直线 y=43 与圆 (x−3)²+(y−7)²=3600 相交。求截得的弦长及圆心到直线的距离。",
+    "answer_label": "长度",
+    "answer": [
+      "96"
+    ],
+    "check_label": "垂距",
+    "check": [
+      "36"
+    ],
+    "hints": [
+      "连接圆心和弦中点。",
+      "垂径定理与勾股定理给出半弦长。"
+    ],
+    "solution": "点到直线距离为 36，小于半径 60。半弦长为 √(60²−36²)=48，故长度为 96。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "trig-review-2",
+    "target": "trig",
+    "stage": "review",
+    "stem": "α 为第二象限角，sin α=12/37。求 sin 2α 及 cos α。",
+    "answer_label": "sin 2α",
+    "answer": [
+      "-840/1369"
+    ],
+    "check_label": "cos α",
+    "check": [
+      "-35/37"
+    ],
+    "hints": [
+      "平方关系和象限先确定余弦。",
+      "sin 2α=2sin α cos α，平方和为 1。"
+    ],
+    "solution": "cos α=-35/37，2sin α cos α=-840/1369，故 sin 2α=-840/1369。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  },
+  {
+    "id": "log-review-2",
+    "target": "log",
+    "stage": "review",
+    "stem": "解方程 log_4(x−6)+log_4(x−6+15)=2（下标表示底数）。写出有效解及合并对数后所得二次方程中被舍弃的 x。",
+    "answer_label": "有效解",
+    "answer": [
+      "7"
+    ],
+    "check_label": "舍弃的根",
+    "check": [
+      "-10"
+    ],
+    "hints": [
+      "先取两个真数条件的交集。",
+      "令 t=x−k，得到 t(t+b²−1)=b²。"
+    ],
+    "solution": "设 t=x−6>0，合并后 (t−1)(t+16)=0，保留 t=1，故 x=7，舍弃 x=-10。",
+    "source": "原创训练题（参数化构造）",
+    "difficulty": 3
+  }
+]
